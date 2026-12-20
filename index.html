@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>MOTOR HN | Tu mundo automotor</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101113;--panel:#1a1c20;--panel2:#22252a;--yellow:#f5c400;--white:#f7f7f5;--muted:#a7a9ad;--line:#34373d}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
+    button{font:inherit;cursor:pointer}
+    .top{padding:23px 18px 18px;background:linear-gradient(135deg,#25282d,#111214 68%);border-bottom:2px solid var(--yellow)}
+    .brand{font-size:clamp(30px,8vw,43px);font-weight:1000;letter-spacing:1.5px;line-height:1}
+    .brand span{color:var(--yellow)}
+    .tag{margin-top:7px;color:#d2d2d2;font-size:11px;font-weight:700;letter-spacing:3px}
+    main{max-width:900px;margin:auto;padding:18px 15px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 14px}
+    h2{font-size:18px;margin:0;font-weight:900;letter-spacing:.4px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .service{min-height:82px;border:1px solid #41444a;border-radius:12px;background:linear-gradient(145deg,#26292e,#191b1f);color:white;padding:13px 6px;font-weight:800;font-size:12px}
+    .service .ico{display:block;font-size:25px;margin-bottom:7px}
+    .service:active,.action:active,.nav button:active{transform:scale(.98)}
+    .service:hover{border-color:var(--yellow)}
+    .section{margin-top:28px}
+    .action{border:0;border-radius:9px;padding:11px 15px;background:var(--yellow);color:#111;font-weight:900}
+    .action.secondary{background:#292c31;color:var(--white);border:1px solid #555a62}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .vehicle{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    .photo{height:125px;background:linear-gradient(135deg,#292c31,#17191c);display:grid;place-items:center;color:#777;font-size:34px}
+    .vehicle-info{padding:11px}
+    .vehicle-info strong{display:block;font-size:14px;line-height:1.35}
+    .price{color:var(--yellow);font-weight:900;margin-top:7px}
+    .place{font-size:11px;color:var(--muted);margin-top:5px}
+    .empty{grid-column:1/-1;padding:24px 15px;text-align:center;border:1px dashed #555a62;border-radius:12px;color:var(--muted);line-height:1.5}
+    .publish{width:100%;margin-top:23px;padding:16px;font-size:15px}
+    .accordion{display:none;margin-top:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    .accordion.open{display:block}
+    .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .categories button{padding:12px;border-radius:8px;border:1px solid #444951;background:#24272c;color:white;text-align:left}
+    .status{font-size:11px;color:var(--muted);margin-top:12px;text-align:center}
+    .nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#17191d;border-top:1px solid #3b3e44;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+    .nav button{border:0;background:transparent;color:#c7c8ca;font-size:11px;font-weight:700;padding:6px 2px}
+    .nav button span{display:block;font-size:19px;margin-bottom:4px}
+    .nav button.active{color:var(--yellow)}
+    @media(min-width:650px){.services{grid-template-columns:repeat(6,1fr)}.vehicle-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:145px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">MOTOR <span>HN</span></div>
+    <div class="tag">TU MUNDO AUTOMOTOR</div>
+  </header>
+  <main>
+    <section aria-labelledby="services-title">
+      <div class="section-head"><h2 id="services-title">SERVICIOS AUTOMOTORES</h2></div>
+      <div class="services">
+        <button class="service" data-service="TALLERES"><span class="ico">🔧</span>TALLERES</button>
+        <button class="service" data-service="REPUESTOS"><span class="ico">⚙️</span>REPUESTOS</button>
+        <button class="service" data-service="FLETES"><span class="ico">🚚</span>FLETES</button>
+        <button class="service" data-service="GRUAS"><span class="ico">🛻</span>GRÚAS</button>
+        <button class="service" data-service="UBER"><span class="ico">🚕</span>UBER</button>
+        <button class="service" data-service="CARWASH"><span class="ico">🚿</span>CARWASH</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title">VEHÍCULOS RECIENTES</h2>
+        <div class="actions">
+          <button class="action secondary" id="moreBtn">Ver más</button>
+          <button class="action secondary" id="categoriesBtn">Categorías</button>
+        </div>
+      </div>
+      <div id="vehicleGrid" class="vehicle-grid">
+        <div class="empty">Las publicaciones recientes aparecerán aquí cuando conectemos MOTOR HN con la hoja de vehículos.</div>
+      </div>
+      <div id="categoryPanel" class="accordion">
+        <h2 style="margin-bottom:12px">ELIGE UNA CATEGORÍA</h2>
+        <div class="categories">
+          <button data-category="AUTOMÓVILES">🚗 Automóviles</button>
+          <button data-category="MOTOCICLETAS">🏍️ Motocicletas</button>
+          <button data-category="CAMIONETAS">🚙 Camionetas</button>
+          <button data-category="BUSES">🚌 Buses</button>
+          <button data-category="CAMIONES">🚛 Camiones</button>
+          <button data-category="OTROS">🚜 Otros transportes</button>
+        </div>
+      </div>
+    </section>
+
+    <button class="action publish" id="publishBtn">＋ PUBLICAR VEHÍCULO</button>
+    <p class="status" id="connectionStatus">Interfaz inicial · conexión de datos pendiente</p>
+  </main>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <button class="active" data-nav="inicio"><span>⌂</span>Inicio</button>
+    <button data-nav="publicar"><span>＋</span>Publicar</button>
+    <button data-nav="mis-anuncios"><span>▤</span>Mis anuncios</button>
+    <button data-nav="soporte"><span>ⓘ</span>Soporte</button>
+  </nav>
+
+  <script>
+    // Se agregará aquí la URL real del despliegue de Google Apps Script.
+    // No colocar contraseñas ni claves privadas en este archivo público.
+    const MOTOR_HN_API_URL = "";
+
+    const categoryPanel = document.getElementById("categoryPanel");
+    function toggleCategories(){ categoryPanel.classList.toggle("open"); }
+    document.getElementById("moreBtn").addEventListener("click", toggleCategories);
+    document.getElementById("categoriesBtn").addEventListener("click", toggleCategories);
+
+    document.querySelectorAll("[data-service]").forEach(button => {
+      button.addEventListener("click", () => {
+        alert("La sección " + button.dataset.service + " se conectará cuando integremos los datos de servicios.");
+      });
+    });
+    document.querySelectorAll("[data-category]").forEach(button => {
+      button.addEventListener("click", () => {
+        alert("Categoría seleccionada: " + button.dataset.category + ". El filtro se conectará con las publicaciones.");
+      });
+    });
+    document.getElementById("publishBtn").addEventListener("click", () => {
+      alert("El formulario para publicar vehículos es el siguiente módulo que integraremos.");
+    });
+    document.querySelectorAll("[data-nav]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const section = button.dataset.nav;
+        if(section === "publicar") document.getElementById("publishBtn").scrollIntoView({behavior:"smooth",block:"center"});
+        else if(section === "inicio") window.scrollTo({top:0,behavior:"smooth"});
+        else alert("La sección " + (section === "mis-anuncios" ? "Mis anuncios" : "Soporte") + " se integrará en su siguiente etapa.");
+      });
+    });
+
+    // La lectura real se activará al disponer de la URL del Apps Script desplegado.
+    if (MOTOR_HN_API_URL) {
+      document.getElementById("connectionStatus").textContent = "URL de conexión configurada; falta validar la respuesta del servidor.";
+    }
+  </script>
+</body>
+</html>
