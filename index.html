@@ -37,12 +37,12 @@
     .category:active .category-icon{background:#5a4900}
     /* Seis accesos circulares: doble aro dorado, brillo cálido y símbolos blancos */
     .service-circle{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:0 1px;border:0;background:transparent;color:#fff;text-align:center;font-size:10px;line-height:1.15;font-weight:700}
-    .service-icon{position:relative;width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:2px solid #FFD700;border-radius:50%;background:#0A0A0A;box-shadow:0 0 7px #FFD70055,0 0 12px #D99B1828}
-    .service-icon svg{position:relative;z-index:1;display:block;width:29px;height:29px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .service-icon .uber-wordmark{position:relative;z-index:1;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1;font-weight:800;letter-spacing:-1px}
+    .service-icon{position:relative;width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1.5px solid #FFD700;border-radius:50%;background:#0A0A0A;box-shadow:0 0 7px #FFD70055,0 0 12px #D99B1828}
+    .service-icon svg{position:relative;z-index:1;display:block;width:31px;height:31px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    
     .service-circle:active .service-icon{background:#171717}
-    @media(min-width:650px){.service-icon{width:62px;height:62px;flex-basis:62px}.service-icon svg{width:33px;height:33px}.service-icon .uber-wordmark{font-size:20px}.service-circle{font-size:12px}}
-    @media(max-width:370px){.service-icon{width:47px;height:47px;flex-basis:47px}.service-icon svg{width:25px;height:25px}.service-icon .uber-wordmark{font-size:15px}.service-circle{font-size:9px}}
+    @media(min-width:650px){.service-icon{width:62px;height:62px;flex-basis:62px}.service-icon svg{width:33px;height:33px}.service-circle{font-size:12px}}
+    @media(max-width:370px){.service-icon{width:47px;height:47px;flex-basis:47px}.service-icon svg{width:25px;height:25px}.service-circle{font-size:9px}}
     .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 13px}
     h2{font-size:20px;line-height:1.1;margin:0;font-weight:1000;letter-spacing:.2px}
     .section-title{display:flex;align-items:center;gap:9px}
@@ -100,14 +100,40 @@
   <main>
     <section aria-label="Categorías de vehículos">
       <div class="category-row" aria-label="Servicios automotores">
-        <button class="service-circle" data-service="TALLERES"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M8 7c7-4 16-1 19 6 2 4 1 8-1 11L54 52c3 3 3 7 0 10s-7 3-10 0L16 34c-3 1-7 1-10-1C0 29-2 20 3 14l9 9 7-7L8 7Z"/><path d="M50 5c4-4 10-4 13 0l-9 9 2 5 5 2 9-9c3 5 2 11-2 15-4 4-9 5-14 3L35 49l-8-8 19-19c-2-6-1-12 4-17Z" transform="translate(-4 3) scale(.92)"/></g></svg></span>Talleres</button>
-        <button class="service-circle" data-service="REPUESTOS"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path fill-rule="evenodd" d="M27 5h10l3 7 7 3 7-2 5 9-5 6v10l5 6-5 9-7-2-7 3-3 7H27l-3-7-7-3-7 2-5-9 5-6V28l-5-6 5-9 7 2 7-3 3-7Zm5 12a15 15 0 1 0 0 30 15 15 0 0 0 0-30Z"/><path d="M45 15h9v13h-7l-5 7-7-5 5-10Z"/></g><circle cx="32" cy="32" r="6" fill="#0A0A0A"/></svg></span>Repuestos</button>
-        <button class="service-circle" data-service="FLETES"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M4 13h37v34H4z"/><path d="M41 25h11l9 11v11H41z"/><path d="M46 29h6l6 7H46z" fill="#0A0A0A"/><path d="M9 19h27v4H9zm0 8h27v4H9zm0 8h27v4H9z" fill="#0A0A0A"/><circle cx="17" cy="49" r="7"/><circle cx="49" cy="49" r="7"/></g><circle cx="17" cy="49" r="3" fill="#0A0A0A"/><circle cx="49" cy="49" r="3" fill="#0A0A0A"/></svg></span>Fletes</button>
-        <button class="service-circle" data-service="GRUAS"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M3 39h58v7H3z"/><path d="M7 39 14 29h17l11 10z"/><path d="M14 29 20 24h12l7 15H14z"/><path d="M6 39 14 12l5 2-7 25z"/><path d="m14 12-7-5 3-4 10 6z"/><path d="M22 25 34 10l5 4-10 16z"/><path d="M35 11 45 7l2 4-10 6z"/><path d="M43 39h13v-5H43z"/><circle cx="15" cy="49" r="6"/><circle cx="49" cy="49" r="6"/></g><g fill="#0A0A0A"><circle cx="15" cy="49" r="2.5"/><circle cx="49" cy="49" r="2.5"/></g></svg></span>Grúas</button>
-        <button class="service-circle" data-service="UBER"><span class="service-icon"><span class="uber-wordmark">Uber</span></span>Uber</button>
-        <button class="service-circle" data-service="CARWASH"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M5 7h54v50H5z"/><path d="M12 9h7v46h-7zM45 9h7v46h-7z"/><path d="M20 42 24 28q2-6 8-6t8 6l4 14v8H20z"/><path d="M26 31h12l3 9H23z" fill="#0A0A0A"/><circle cx="25" cy="50" r="3"/><circle cx="39" cy="50" r="3"/></g><g fill="#0A0A0A"><path d="M13 15h5v3h-5zm0 9h5v3h-5zm0 9h5v3h-5zm27-18h5v3h-5zm0 9h5v3h-5zm0 9h5v3h-5z"/></g></svg></span>Carwash</button>
-      </div>
-    </section>
+        <button class="service-circle" data-service="TALLERES"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 49 37 22M32 12a15 15 0 0 0 19 19L29 53a7 7 0 0 1-10-10l22-22A15 15 0 0 0 22 2l9 9-9 9-9-9A15 15 0 0 0 32 12Z"/>
+          <path d="m8 56 5-5m35-34 8-8M39 37l15 15"/>
+        </svg></span>Talleres</button>
+        <button class="service-circle" data-service="REPUESTOS"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M7 22h50v31H7zM12 22l5-11h30l5 11M7 31h50M17 11v11m30-11v11"/>
+          <circle cx="22" cy="41" r="7"/><circle cx="22" cy="41" r="2"/>
+          <path d="M38 37h12v9H38zM40 37v-4h8v4"/>
+          <path d="M14 53v5m36-5v5"/>
+        </svg></span>Repuestos</button>
+        <button class="service-circle" data-service="FLETES"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M5 17h34v29H5zM39 27h11l9 11v8H39zM43 31v8h12"/>
+          <circle cx="17" cy="49" r="6"/><circle cx="48" cy="49" r="6"/>
+          <path d="M11 25h21M11 32h21M11 39h14M3 10h17M2 15h9"/>
+        </svg></span>Fletes</button>
+        <button class="service-circle" data-service="GRUAS"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M4 39h56v8H4zM8 39l7-12h15l9 12M15 27l7-6h9l6 18H15z"/>
+          <path d="M38 38 25 12l4-3 16 25M27 10l-8-5m12 9 12-7"/>
+          <path d="M43 37h11v-5H43zM47 32l-3-7 4-2 4 9"/>
+          <circle cx="16" cy="50" r="6"/><circle cx="49" cy="50" r="6"/>
+        </svg></span>Grúas</button>
+        <button class="service-circle" data-service="UBER"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 35 17 23q2-5 8-5h14q6 0 8 5l5 12v12H12z"/>
+          <path d="M18 34h28l-4-10H22zM12 39h40M18 47v5m28-5v5"/>
+          <circle cx="20" cy="47" r="4"/><circle cx="44" cy="47" r="4"/>
+          <path d="M8 14c-5 5-5 12 0 17m48-17c5 5 5 12 0 17M4 9c-8 8-8 19 0 27m56-27c8 8 8 19 0 27"/>
+        </svg></span>Uber</button>
+        <button class="service-circle" data-service="CARWASH"><span class="service-icon"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 47V35l5-4 5-13q2-5 8-5h12q6 0 8 5l5 13 5 4v12H8z"/>
+          <path d="M18 31h28l-4-12H22zM13 37h38M15 47v5m34-5v5"/>
+          <circle cx="17" cy="47" r="4"/><circle cx="47" cy="47" r="4"/>
+          <path d="M12 8c-4 4-4 7 0 10m16-13c-4 4-4 7 0 10m17-9c-4 4-4 7 0 10M55 17c-3 3-3 5 0 8"/>
+        </svg></span>Carwash</button>
+      </div>    </section>
 
     <section aria-labelledby="recent-title">
       <div class="section-head">
