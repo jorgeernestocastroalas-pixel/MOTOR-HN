@@ -11,7 +11,11 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
     button{font:inherit;cursor:pointer}
-    .ad-slot{width:100%;height:90px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:relative}\n    .ad-slot iframe{display:block;flex:0 0 728px;width:728px!important;height:90px!important;max-width:none!important;transform-origin:top center}\n    @media(max-width:600px){.ad-slot{height:calc(90px * .5)}.ad-slot iframe{transform:scale(.5)}}\n    @media(max-width:380px){.ad-slot{height:40px}.ad-slot iframe{transform:scale(.44)}}
+    .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:relative}
+    .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
+    .ad-inner iframe{display:block;width:728px!important;height:90px!important;max-width:none!important}
+    @media(min-width:600px){.ad-slot{height:54px}.ad-inner{transform:scale(.6)}}
+    @media(min-width:900px){.ad-slot{height:68px}.ad-inner{transform:scale(.76)}}
     .ad-slot.footer-ad{border-top:1px solid #202b39;border-bottom:0;margin-top:24px}
     .top{position:relative;overflow:hidden;padding:22px 16px 20px;text-align:center;background:radial-gradient(ellipse at 50% 8%,#164b80 0,#0b1b30 42%,#080b10 78%);border-bottom:3px solid var(--yellow)}
     .top:before,.top:after{content:"";position:absolute;left:-8%;right:-8%;height:3px;background:linear-gradient(90deg,transparent,#087ce2,#fff,#087ce2,transparent);transform:rotate(-9deg);opacity:.75}
@@ -68,10 +72,10 @@
 </head>
 <body>
   <!-- ADSTERRA HEADER 728x90 -->
-  <div class="ad-slot" id="adsterra-home-header">
+  <div class="ad-slot" id="adsterra-home-header"><div class="ad-inner">
     <script>atOptions = {'key':'94a60368d80726e04cbdceea35d7410e','format':'iframe','height':90,'width':728,'params':{}};</script>
     <script data-cfasync="false" src="https://bicea.org/22/94a60368d80726e04cbdceea35d7410e"></script>
-  </div>
+  </div></div>
 
   <header class="top">
     <div class="brand-art">
@@ -84,12 +88,12 @@
   <main>
     <section aria-label="Categorías de vehículos">
       <div class="category-row" aria-label="Servicios automotores">
-        <button class="service-circle" data-service="TALLERES"><span class="service-icon">🔧</span>Talleres</button>
-        <button class="service-circle" data-service="REPUESTOS"><span class="service-icon">⚙️</span>Repuestos</button>
-        <button class="service-circle" data-service="FLETES"><span class="service-icon">🚚</span>Fletes</button>
-        <button class="service-circle" data-service="GRUAS"><span class="service-icon">🛻</span>Grúas</button>
-        <button class="service-circle" data-service="UBER"><span class="service-icon">🚕</span>Uber</button>
-        <button class="service-circle" data-service="CARWASH"><span class="service-icon">🚿</span>Carwash</button>
+        <button class="service-circle" data-service="TALLERES"><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5a8 8 0 0 0-9 10L4 22l6 6 7-7a8 8 0 0 0 10-9l-5 5-5-5z"/><path d="m7 25 3-3"/></svg></span>Talleres</button>
+        <button class="service-circle" data-service="REPUESTOS"><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8l1 5 4 2 4-2 3 7-4 3v5l4 3-4 6-5-2-4 2-1 5h-8l-1-5-4-2-4 2-3-7 4-3v-5l-4-3 4-6 5 2 4-2z" transform="translate(1 -2) scale(.9)"/><circle cx="16" cy="16" r="4"/></svg></span>Repuestos</button>
+        <button class="service-circle" data-service="FLETES"><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h16v14H3zM19 13h6l4 5v4H19z"/><circle cx="9" cy="24" r="3"/><circle cx="24" cy="24" r="3"/><path d="M22 13v5h7"/></svg></span>Fletes</button>
+        <button class="service-circle" data-service="GRUAS"><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24h24M8 24V8h8v16M16 10h8l3 5M24 15l-4 5M20 20h7"/><path d="M6 8h12M12 8V4"/></svg></span>Grúas</button>
+        <button class="service-circle" data-service="UBER"><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 21V12l3-6h16l3 6v9H5z"/><path d="M8 13h16M9 21v4M23 21v4"/><circle cx="10" cy="18" r="1"/><circle cx="22" cy="18" r="1"/></svg></span>Uber</button>
+        <button class="service-circle" data-service="CARWASH"><span class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19h22l-2-8H7zM8 19v5M24 19v5M10 7l2-3M17 7V3M24 7l2-3"/><path d="M11 14h.1M17 14h.1M23 14h.1"/></svg></span>Carwash</button>
       </div>
     </section>
 
@@ -123,10 +127,10 @@
     <p class="status" id="connectionStatus">Diseño de portada · conexión de datos pendiente</p>
 
     <!-- ADSTERRA FOOTER 728x90 -->
-    <div class="ad-slot footer-ad" id="adsterra-home-footer">
+    <div class="ad-slot footer-ad" id="adsterra-home-footer"><div class="ad-inner">
       <script>atOptions = {'key':'94a60368d80726e04cbdceea35d7410e','format':'iframe','height':90,'width':728,'params':{}};</script>
       <script data-cfasync="false" src="https://bicea.org/22/94a60368d80726e04cbdceea35d7410e"></script>
-    </div>
+    </div></div>
   </main>
 
   <nav class="nav" aria-label="Navegación principal">
