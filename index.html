@@ -11,7 +11,7 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
     button{font:inherit;cursor:pointer}
-    .ad-slot{width:100%;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39}
+    .ad-slot{width:100%;height:90px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:relative}\n    .ad-slot iframe{display:block;flex:0 0 728px;width:728px!important;height:90px!important;max-width:none!important;transform-origin:top center}\n    @media(max-width:600px){.ad-slot{height:calc(90px * .5)}.ad-slot iframe{transform:scale(.5)}}\n    @media(max-width:380px){.ad-slot{height:40px}.ad-slot iframe{transform:scale(.44)}}
     .ad-slot.footer-ad{border-top:1px solid #202b39;border-bottom:0;margin-top:24px}
     .top{position:relative;overflow:hidden;padding:22px 16px 20px;text-align:center;background:radial-gradient(ellipse at 50% 8%,#164b80 0,#0b1b30 42%,#080b10 78%);border-bottom:3px solid var(--yellow)}
     .top:before,.top:after{content:"";position:absolute;left:-8%;right:-8%;height:3px;background:linear-gradient(90deg,transparent,#087ce2,#fff,#087ce2,transparent);transform:rotate(-9deg);opacity:.75}
@@ -62,8 +62,8 @@
     .nav button{border:0;background:transparent;color:#d3d9e1;font-size:10px;font-weight:800;padding:5px 2px}
     .nav button span{display:block;font-size:21px;margin-bottom:3px}
     .nav button.active{color:var(--yellow);border-bottom:3px solid var(--yellow)}
-    @media(min-width:650px){main{padding:22px}.category-icon{width:66px;height:66px;font-size:32px}.category{font-size:12px}.vehicle-photo{height:175px}.vehicle-info strong{font-size:15px}.vehicle-price{font-size:22px}.services-grid{grid-template-columns:repeat(6,1fr)}}
-    @media(max-width:370px){.category-icon{width:45px;height:45px;font-size:23px}.category{font-size:9px}.publish-banner{gap:7px}.megaphone{font-size:27px}.publish-copy span{font-size:10px}.publish-banner .action{padding:9px 8px;font-size:10px}}
+    @media(min-width:650px){main{padding:22px}.service-icon{width:66px;height:66px;font-size:32px}.service-circle{font-size:12px}.vehicle-photo{height:175px}.vehicle-info strong{font-size:15px}.vehicle-price{font-size:22px}}
+    @media(max-width:370px){.service-icon{width:45px;height:45px;font-size:23px}.service-circle{font-size:9px}.publish-banner{gap:7px}.megaphone{font-size:27px}.publish-copy span{font-size:10px}.publish-banner .action{padding:9px 8px;font-size:10px}}
   </style>
 </head>
 <body>
@@ -83,13 +83,13 @@
 
   <main>
     <section aria-label="Categorías de vehículos">
-      <div class="category-row">
-        <button class="category" data-category="AUTOMÓVILES"><span class="category-icon">🚗</span>Automóviles</button>
-        <button class="category" data-category="MOTOCICLETAS"><span class="category-icon">🏍️</span>Motocicletas</button>
-        <button class="category" data-category="CAMIONETAS"><span class="category-icon">🛻</span>Camionetas</button>
-        <button class="category" data-category="CAMIONES"><span class="category-icon">🚚</span>Camiones</button>
-        <button class="category" data-category="BUSES"><span class="category-icon">🚌</span>Buses</button>
-        <button class="category" id="moreCategories"><span class="category-icon">•••</span>Más</button>
+      <div class="category-row" aria-label="Servicios automotores">
+        <button class="service-circle" data-service="TALLERES"><span class="service-icon">🔧</span>Talleres</button>
+        <button class="service-circle" data-service="REPUESTOS"><span class="service-icon">⚙️</span>Repuestos</button>
+        <button class="service-circle" data-service="FLETES"><span class="service-icon">🚚</span>Fletes</button>
+        <button class="service-circle" data-service="GRUAS"><span class="service-icon">🛻</span>Grúas</button>
+        <button class="service-circle" data-service="UBER"><span class="service-icon">🚕</span>Uber</button>
+        <button class="service-circle" data-service="CARWASH"><span class="service-icon">🚿</span>Carwash</button>
       </div>
     </section>
 
@@ -120,17 +120,6 @@
       <button class="action" id="publishBtn">✎ Publicar ahora</button>
     </section>
 
-    <section class="services" aria-labelledby="services-title">
-      <div class="section-head"><h2 id="services-title">Servicios automotores</h2></div>
-      <div class="services-grid">
-        <button class="service" data-service="TALLERES"><span>🔧</span>Talleres</button>
-        <button class="service" data-service="REPUESTOS"><span>⚙️</span>Repuestos</button>
-        <button class="service" data-service="FLETES"><span>🚚</span>Fletes</button>
-        <button class="service" data-service="GRUAS"><span>🛻</span>Grúas</button>
-        <button class="service" data-service="UBER"><span>🚕</span>Uber</button>
-        <button class="service" data-service="CARWASH"><span>🚿</span>Carwash</button>
-      </div>
-    </section>
     <p class="status" id="connectionStatus">Diseño de portada · conexión de datos pendiente</p>
 
     <!-- ADSTERRA FOOTER 728x90 -->
@@ -152,7 +141,7 @@
     const MOTOR_HN_API_URL = "";
     const categoryPanel = document.getElementById("categoryPanel");
     function toggleCategories(){categoryPanel.classList.toggle("open");}
-    document.getElementById("moreCategories").addEventListener("click",toggleCategories);
+    document.getElementById("viewAllBtn").addEventListener("click",toggleCategories);
     document.getElementById("viewAllBtn").addEventListener("click",toggleCategories);
 
     document.querySelectorAll("[data-category]").forEach(button=>{
