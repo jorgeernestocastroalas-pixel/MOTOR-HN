@@ -14,10 +14,10 @@
     .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;pointer-events:none;will-change:transform}
     .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
     .ad-inner iframe{display:block;width:728px!important;height:90px!important;max-width:none!important}
-    #adsterra-home-header{top:env(safe-area-inset-top,0px);animation:headerTab 16s ease-in-out infinite}
-    #adsterra-home-footer{bottom:calc(64px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;animation:footerTab 16s ease-in-out 7.4s infinite}
-    @keyframes headerTab{0%,100%{visibility:hidden;translate:0 -110%}2%,38.75%{visibility:visible;translate:0 0}46.25%{visibility:hidden;translate:0 -110%}}
-    @keyframes footerTab{0%,100%{visibility:hidden;translate:0 110%}2%,38.75%{visibility:visible;translate:0 0}46.25%{visibility:hidden;translate:0 110%}}
+    #adsterra-home-header{top:env(safe-area-inset-top,0px);animation:headerTab 60s ease-in-out infinite}
+    #adsterra-home-footer{bottom:calc(64px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;animation:footerTab 60s ease-in-out 8s infinite}
+    @keyframes headerTab{0%,11.67%,100%{visibility:hidden;translate:0 -110%}1.67%,10%{visibility:visible;translate:0 0}}
+    @keyframes footerTab{0%,11.67%,100%{visibility:hidden;translate:0 110%}1.67%,10%{visibility:visible;translate:0 0}}
     @media(min-width:600px){.ad-slot{height:54px}.ad-inner{transform:scale(.6)}#adsterra-home-footer{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
     @media(min-width:900px){.ad-slot{height:68px}.ad-inner{transform:scale(.76)}#adsterra-home-footer{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
     .ad-slot.footer-ad{margin-top:0}
