@@ -3,140 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111214">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="MOTOR HN — Tu mundo automotor. Encuentra vehículos y servicios en Honduras.">
   <title>MOTOR HN | Tu mundo automotor</title>
   <style>
-    :root{color-scheme:dark;--bg:#101113;--panel:#1a1c20;--panel2:#22252a;--yellow:#f5c400;--white:#f7f7f5;--muted:#a7a9ad;--line:#34373d}
+    :root{color-scheme:dark;--black:#080b10;--panel:#171d26;--yellow:#ffd000;--white:#fff;--muted:#aeb6c2;--blue:#0876d8}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
+    body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
     button{font:inherit;cursor:pointer}
-    .ad-slot{width:100%;min-height:58px;padding:8px 10px;background:#181a1e;border-bottom:1px solid #30333a;display:flex;align-items:center;justify-content:center;text-align:center;color:#777;font-size:10px;letter-spacing:1px}\n    .ad-slot.footer-ad{border-top:1px solid #30333a;border-bottom:0;margin-top:25px;min-height:70px}\n    .ad-slot ins,.ad-slot iframe{max-width:100%}\n    .top{padding:23px 18px 18px;background:linear-gradient(135deg,#25282d,#111214 68%);border-bottom:2px solid var(--yellow)}
-    .brand{font-size:clamp(30px,8vw,43px);font-weight:1000;letter-spacing:1.5px;line-height:1}
-    .brand span{color:var(--yellow)}
-    .tag{margin-top:7px;color:#d2d2d2;font-size:11px;font-weight:700;letter-spacing:3px}
-    main{max-width:900px;margin:auto;padding:18px 15px}
-    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 14px}
-    h2{font-size:18px;margin:0;font-weight:900;letter-spacing:.4px}
-    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    .service{min-height:82px;border:1px solid #41444a;border-radius:12px;background:linear-gradient(145deg,#26292e,#191b1f);color:white;padding:13px 6px;font-weight:800;font-size:12px}
-    .service .ico{display:block;font-size:25px;margin-bottom:7px}
-    .service:active,.action:active,.nav button:active{transform:scale(.98)}
-    .service:hover{border-color:var(--yellow)}
-    .section{margin-top:28px}
-    .action{border:0;border-radius:9px;padding:11px 15px;background:var(--yellow);color:#111;font-weight:900}
-    .action.secondary{background:#292c31;color:var(--white);border:1px solid #555a62}
-    .actions{display:flex;gap:8px;flex-wrap:wrap}
-    .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .vehicle{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-    .photo{height:125px;background:linear-gradient(135deg,#292c31,#17191c);display:grid;place-items:center;color:#777;font-size:34px}
-    .vehicle-info{padding:11px}
-    .vehicle-info strong{display:block;font-size:14px;line-height:1.35}
-    .price{color:var(--yellow);font-weight:900;margin-top:7px}
-    .place{font-size:11px;color:var(--muted);margin-top:5px}
-    .empty{grid-column:1/-1;padding:24px 15px;text-align:center;border:1px dashed #555a62;border-radius:12px;color:var(--muted);line-height:1.5}
-    .publish{width:100%;margin-top:23px;padding:16px;font-size:15px}
-    .accordion{display:none;margin-top:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    .ad-slot{width:100%;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39}
+    .ad-slot.footer-ad{border-top:1px solid #202b39;border-bottom:0;margin-top:24px}
+    .top{position:relative;overflow:hidden;padding:22px 16px 20px;text-align:center;background:radial-gradient(ellipse at 50% 8%,#164b80 0,#0b1b30 42%,#080b10 78%);border-bottom:3px solid var(--yellow)}
+    .top:before,.top:after{content:"";position:absolute;left:-8%;right:-8%;height:3px;background:linear-gradient(90deg,transparent,#087ce2,#fff,#087ce2,transparent);transform:rotate(-9deg);opacity:.75}
+    .top:before{top:35px}.top:after{bottom:44px;transform:rotate(7deg)}
+    .brand-art{position:relative;z-index:1;max-width:520px;margin:0 auto}
+    .speedo{height:43px;width:230px;margin:0 auto -5px;border:7px solid transparent;border-top-color:var(--yellow);border-radius:180px 180px 0 0;position:relative;filter:drop-shadow(0 0 7px #e5a900)}
+    .speedo:after{content:"";position:absolute;width:85px;height:5px;background:#fff;left:65px;top:19px;transform:rotate(-23deg);transform-origin:left center;border-radius:6px}
+    .car-line{font-size:clamp(36px,9vw,57px);line-height:.95;font-weight:1000;font-style:italic;letter-spacing:-2px;text-shadow:0 3px 0 #30343a,0 0 12px #000}
+    .car-line span{color:var(--yellow)}
+    .tag{position:relative;z-index:1;margin-top:9px;font-size:11px;font-weight:900;letter-spacing:4px;color:#fff}
+    main{max-width:980px;margin:auto;padding:17px 13px}
+    .category-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:3px 0 26px}
+    .category{min-width:0;border:0;background:transparent;color:#fff;padding:3px 0;text-align:center;font-size:10px;font-weight:800}
+    .category-icon{width:54px;height:54px;margin:0 auto 7px;border:3px solid var(--yellow);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#354150,#080b10 72%);font-size:27px;box-shadow:0 0 9px #d5a90055}
+    .category:active .category-icon{background:#5a4900}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 13px}
+    h2{font-size:20px;line-height:1.1;margin:0;font-weight:1000;letter-spacing:.2px}
+    .section-title{display:flex;align-items:center;gap:9px}
+    .star{font-size:26px;color:var(--yellow);text-shadow:0 0 8px #d6a800}
+    .action{border:0;border-radius:24px;padding:10px 16px;background:var(--yellow);color:#090b0f;font-weight:1000;font-size:13px;box-shadow:0 3px 0 #a27f00}
+    .action.dark{background:#222b36;color:#fff;border:1px solid #536171;box-shadow:none}
+    .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .vehicle{overflow:hidden;background:#f5f6f7;color:#101318;border-radius:13px;border:2px solid #d4d9df;box-shadow:0 5px 14px #0008}
+    .vehicle-photo{height:118px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#35485b,#111b29 65%,#070b11);color:#d9e2ed;font-size:48px}
+    .vehicle-photo:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#0005)}
+    .vehicle-info{padding:9px 10px 10px}
+    .vehicle-info strong{display:block;font-size:13px;line-height:1.25}
+    .vehicle-place{font-size:11px;color:#555e68;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .vehicle-price{font-size:19px;font-weight:1000;margin-top:5px;color:#090c11}
+    .empty{grid-column:1/-1;padding:22px 15px;text-align:center;border:1px dashed #667180;border-radius:12px;color:#c2cbd6;line-height:1.5;background:#121923}
+    .publish-banner{display:flex;align-items:center;gap:12px;margin-top:22px;padding:13px 12px;border:2px solid #e2e7ec;border-radius:20px;background:repeating-linear-gradient(135deg,#10151d,#10151d 9px,#171e28 9px,#171e28 18px);box-shadow:0 4px 14px #0009}
+    .megaphone{font-size:35px;flex:0 0 auto}
+    .publish-copy{min-width:0;flex:1}
+    .publish-copy strong{display:block;color:var(--yellow);font-size:clamp(15px,4vw,22px);font-style:italic;font-weight:1000}
+    .publish-copy span{display:block;margin-top:3px;font-size:12px;font-weight:800}
+    .publish-banner .action{white-space:nowrap;padding:11px 13px;font-size:12px}
+    .services{margin-top:26px}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .service{padding:11px 5px;border:1px solid #384655;border-radius:10px;background:linear-gradient(145deg,#202b38,#111720);color:#fff;font-size:11px;font-weight:900}
+    .service span{display:block;font-size:21px;margin-bottom:5px}
+    .status{text-align:center;color:#8793a2;font-size:10px;margin:14px 0 0}
+    .accordion{display:none;margin-top:12px;padding:13px;background:#151d27;border:1px solid #3c4a5a;border-radius:12px}
     .accordion.open{display:block}
+    .accordion h2{margin-bottom:11px;font-size:16px}
     .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .categories button{padding:12px;border-radius:8px;border:1px solid #444951;background:#24272c;color:white;text-align:left}
-    .status{font-size:11px;color:var(--muted);margin-top:12px;text-align:center}
-    .nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#17191d;border-top:1px solid #3b3e44;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
-    .nav button{border:0;background:transparent;color:#c7c8ca;font-size:11px;font-weight:700;padding:6px 2px}
-    .nav button span{display:block;font-size:19px;margin-bottom:4px}
-    .nav button.active{color:var(--yellow)}
-    @media(min-width:650px){.services{grid-template-columns:repeat(6,1fr)}.vehicle-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:145px}}
+    .categories button{padding:12px;border-radius:8px;border:1px solid #435365;background:#202b38;color:white;text-align:left;font-weight:700}
+    .nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#080b10;border-top:1px solid #3a4654;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #0008}
+    .nav button{border:0;background:transparent;color:#d3d9e1;font-size:10px;font-weight:800;padding:5px 2px}
+    .nav button span{display:block;font-size:21px;margin-bottom:3px}
+    .nav button.active{color:var(--yellow);border-bottom:3px solid var(--yellow)}
+    @media(min-width:650px){main{padding:22px}.category-icon{width:66px;height:66px;font-size:32px}.category{font-size:12px}.vehicle-photo{height:175px}.vehicle-info strong{font-size:15px}.vehicle-price{font-size:22px}.services-grid{grid-template-columns:repeat(6,1fr)}}
+    @media(max-width:370px){.category-icon{width:45px;height:45px;font-size:23px}.category{font-size:9px}.publish-banner{gap:7px}.megaphone{font-size:27px}.publish-copy span{font-size:10px}.publish-banner .action{padding:9px 8px;font-size:10px}}
   </style>
 </head>
 <body>
-  <!-- ESPACIO ADSTERRA: banner superior de portada. Insertar aquí el código oficial del formato aprobado. -->\n  <div class="ad-slot" id="adsterra-home-header">ESPACIO PUBLICITARIO</div>\n  <header class="top">
-    <div class="brand">MOTOR <span>HN</span></div>
-    <div class="tag">TU MUNDO AUTOMOTOR</div>
+  <!-- ADSTERRA HEADER 728x90 -->
+  <div class="ad-slot" id="adsterra-home-header">
+    <script>atOptions = {'key':'94a60368d80726e04cbdceea35d7410e','format':'iframe','height':90,'width':728,'params':{}};</script>
+    <script data-cfasync="false" src="https://bicea.org/22/94a60368d80726e04cbdceea35d7410e"></script>
+  </div>
+
+  <header class="top">
+    <div class="brand-art">
+      <div class="speedo" aria-hidden="true"></div>
+      <div class="car-line">MOTOR <span>HN</span></div>
+      <div class="tag">TU MUNDO AUTOMOTOR</div>
+    </div>
   </header>
+
   <main>
-    <section aria-labelledby="services-title">
-      <div class="section-head"><h2 id="services-title">SERVICIOS AUTOMOTORES</h2></div>
-      <div class="services">
-        <button class="service" data-service="TALLERES"><span class="ico">🔧</span>TALLERES</button>
-        <button class="service" data-service="REPUESTOS"><span class="ico">⚙️</span>REPUESTOS</button>
-        <button class="service" data-service="FLETES"><span class="ico">🚚</span>FLETES</button>
-        <button class="service" data-service="GRUAS"><span class="ico">🛻</span>GRÚAS</button>
-        <button class="service" data-service="UBER"><span class="ico">🚕</span>UBER</button>
-        <button class="service" data-service="CARWASH"><span class="ico">🚿</span>CARWASH</button>
+    <section aria-label="Categorías de vehículos">
+      <div class="category-row">
+        <button class="category" data-category="AUTOMÓVILES"><span class="category-icon">🚗</span>Automóviles</button>
+        <button class="category" data-category="MOTOCICLETAS"><span class="category-icon">🏍️</span>Motocicletas</button>
+        <button class="category" data-category="CAMIONETAS"><span class="category-icon">🛻</span>Camionetas</button>
+        <button class="category" data-category="CAMIONES"><span class="category-icon">🚚</span>Camiones</button>
+        <button class="category" data-category="BUSES"><span class="category-icon">🚌</span>Buses</button>
+        <button class="category" id="moreCategories"><span class="category-icon">•••</span>Más</button>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="recent-title">
+    <section aria-labelledby="recent-title">
       <div class="section-head">
-        <h2 id="recent-title">VEHÍCULOS RECIENTES</h2>
-        <div class="actions">
-          <button class="action secondary" id="moreBtn">Ver más</button>
-          <button class="action secondary" id="categoriesBtn">Categorías</button>
-        </div>
+        <div class="section-title"><span class="star">★</span><h2 id="recent-title">Vehículos recientes</h2></div>
+        <button class="action" id="viewAllBtn">Ver todos ›</button>
       </div>
       <div id="vehicleGrid" class="vehicle-grid">
-        <div class="empty">Las publicaciones recientes aparecerán aquí cuando conectemos MOTOR HN con la hoja de vehículos.</div>
+        <div class="empty">Aquí aparecerán las cuatro publicaciones más recientes y disponibles de MOTOR HN.</div>
       </div>
       <div id="categoryPanel" class="accordion">
-        <h2 style="margin-bottom:12px">ELIGE UNA CATEGORÍA</h2>
+        <h2>ELIGE UNA CATEGORÍA</h2>
         <div class="categories">
           <button data-category="AUTOMÓVILES">🚗 Automóviles</button>
           <button data-category="MOTOCICLETAS">🏍️ Motocicletas</button>
-          <button data-category="CAMIONETAS">🚙 Camionetas</button>
+          <button data-category="CAMIONETAS">🛻 Camionetas</button>
           <button data-category="BUSES">🚌 Buses</button>
-          <button data-category="CAMIONES">🚛 Camiones</button>
+          <button data-category="CAMIONES">🚚 Camiones</button>
           <button data-category="OTROS">🚜 Otros transportes</button>
         </div>
       </div>
     </section>
 
-    <button class="action publish" id="publishBtn">＋ PUBLICAR VEHÍCULO</button>
-    <p class="status" id="connectionStatus">Interfaz inicial · conexión de datos pendiente</p>
+    <section class="publish-banner" aria-label="Publicar vehículo">
+      <div class="megaphone" aria-hidden="true">📣</div>
+      <div class="publish-copy"><strong>Publica tu vehículo</strong><span>¡Es fácil, rápido y gratis!</span></div>
+      <button class="action" id="publishBtn">✎ Publicar ahora</button>
+    </section>
+
+    <section class="services" aria-labelledby="services-title">
+      <div class="section-head"><h2 id="services-title">Servicios automotores</h2></div>
+      <div class="services-grid">
+        <button class="service" data-service="TALLERES"><span>🔧</span>Talleres</button>
+        <button class="service" data-service="REPUESTOS"><span>⚙️</span>Repuestos</button>
+        <button class="service" data-service="FLETES"><span>🚚</span>Fletes</button>
+        <button class="service" data-service="GRUAS"><span>🛻</span>Grúas</button>
+        <button class="service" data-service="UBER"><span>🚕</span>Uber</button>
+        <button class="service" data-service="CARWASH"><span>🚿</span>Carwash</button>
+      </div>
+    </section>
+    <p class="status" id="connectionStatus">Diseño de portada · conexión de datos pendiente</p>
+
+    <!-- ADSTERRA FOOTER 728x90 -->
+    <div class="ad-slot footer-ad" id="adsterra-home-footer">
+      <script>atOptions = {'key':'94a60368d80726e04cbdceea35d7410e','format':'iframe','height':90,'width':728,'params':{}};</script>
+      <script data-cfasync="false" src="https://bicea.org/22/94a60368d80726e04cbdceea35d7410e"></script>
+    </div>
   </main>
 
   <nav class="nav" aria-label="Navegación principal">
     <button class="active" data-nav="inicio"><span>⌂</span>Inicio</button>
-    <button data-nav="publicar"><span>＋</span>Publicar</button>
-    <button data-nav="mis-anuncios"><span>▤</span>Mis anuncios</button>
+    <button data-nav="publicar"><span>⊕</span>Publicar</button>
+    <button data-nav="mis-anuncios"><span>▥</span>Mis anuncios</button>
     <button data-nav="soporte"><span>ⓘ</span>Soporte</button>
   </nav>
 
   <script>
-    // Los espacios publicitarios quedan preparados. Pegar únicamente el código oficial\n    // entregado por Adsterra en los espacios señalados cuando se defina cada formato.\n    // No se inventan códigos ni identificadores de anuncios.\n\n    // Se agregará aquí la URL real del despliegue de Google Apps Script.
-    // No colocar contraseñas ni claves privadas en este archivo público.
+    // La URL del Apps Script se configurará después del despliegue y la prueba de conexión.
     const MOTOR_HN_API_URL = "";
-
     const categoryPanel = document.getElementById("categoryPanel");
-    function toggleCategories(){ categoryPanel.classList.toggle("open"); }
-    document.getElementById("moreBtn").addEventListener("click", toggleCategories);
-    document.getElementById("categoriesBtn").addEventListener("click", toggleCategories);
+    function toggleCategories(){categoryPanel.classList.toggle("open");}
+    document.getElementById("moreCategories").addEventListener("click",toggleCategories);
+    document.getElementById("viewAllBtn").addEventListener("click",toggleCategories);
 
-    document.querySelectorAll("[data-service]").forEach(button => {
-      button.addEventListener("click", () => {
-        alert("La sección " + button.dataset.service + " se conectará cuando integremos los datos de servicios.");
+    document.querySelectorAll("[data-category]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const category=button.dataset.category;
+        alert("Categoría seleccionada: "+category+". El filtro se conectará con las publicaciones.");
       });
     });
-    document.querySelectorAll("[data-category]").forEach(button => {
-      button.addEventListener("click", () => {
-        alert("Categoría seleccionada: " + button.dataset.category + ". El filtro se conectará con las publicaciones.");
+    document.querySelectorAll("[data-service]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        alert("La sección "+button.dataset.service+" se conectará con el directorio de servicios.");
       });
     });
-    document.getElementById("publishBtn").addEventListener("click", () => {
-      alert("El formulario para publicar vehículos es el siguiente módulo que integraremos.");
-    });
-    document.querySelectorAll("[data-nav]").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("active"));
+    function openPublish(){alert("El formulario de publicación se integrará en el siguiente módulo.");}
+    document.getElementById("publishBtn").addEventListener("click",openPublish);
+    document.querySelectorAll("[data-nav]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        document.querySelectorAll("[data-nav]").forEach(item=>item.classList.remove("active"));
         button.classList.add("active");
-        const section = button.dataset.nav;
-        if(section === "publicar") document.getElementById("publishBtn").scrollIntoView({behavior:"smooth",block:"center"});
-        else if(section === "inicio") window.scrollTo({top:0,behavior:"smooth"});
-        else alert("La sección " + (section === "mis-anuncios" ? "Mis anuncios" : "Soporte") + " se integrará en su siguiente etapa.");
+        const target=button.dataset.nav;
+        if(target==="inicio")window.scrollTo({top:0,behavior:"smooth"});
+        else if(target==="publicar")openPublish();
+        else alert("La sección "+(target==="mis-anuncios"?"Mis anuncios":"Soporte")+" se integrará en su siguiente etapa.");
       });
     });
-
-    // La lectura real se activará al disponer de la URL del Apps Script desplegado.
-    if (MOTOR_HN_API_URL) {
-      document.getElementById("connectionStatus").textContent = "URL de conexión configurada; falta validar la respuesta del servidor.";
+    if(MOTOR_HN_API_URL){
+      document.getElementById("connectionStatus").textContent="URL configurada; falta validar la respuesta del servidor.";
     }
   </script>
 </body>
