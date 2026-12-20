@@ -35,6 +35,13 @@
     .category{min-width:0;border:0;background:transparent;color:#fff;padding:3px 0;text-align:center;font-size:10px;font-weight:800}
     .category-icon{width:54px;height:54px;margin:0 auto 7px;border:3px solid var(--yellow);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#354150,#080b10 72%);font-size:27px;box-shadow:0 0 9px #d5a90055}
     .category:active .category-icon{background:#5a4900}
+    /* Accesos de servicios: botones circulares con iconografía lineal, sin sombras */
+    .service-circle{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:0 1px;border:0;background:transparent;color:#fff;text-align:center;font-size:10px;line-height:1.15;font-weight:800}
+    .service-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:2px solid var(--yellow);border-radius:50%;background:#111923;box-shadow:none}
+    .service-icon svg{display:block;width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .service-circle:active .service-icon{background:#263342}
+    @media(min-width:650px){.service-icon{width:58px;height:58px;flex-basis:58px}.service-icon svg{width:30px;height:30px}.service-circle{font-size:12px}}
+    @media(max-width:370px){.service-icon{width:42px;height:42px;flex-basis:42px}.service-icon svg{width:22px;height:22px}.service-circle{font-size:9px}}
     .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 13px}
     h2{font-size:20px;line-height:1.1;margin:0;font-weight:1000;letter-spacing:.2px}
     .section-title{display:flex;align-items:center;gap:9px}
