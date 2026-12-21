@@ -172,64 +172,132 @@
   </main>
 
   <section id="publishModal" style="display:none;position:fixed;z-index:50;inset:12px 10px 85px;overflow:auto;background:#101720;border:2px solid #ffd000;border-radius:16px;padding:16px;box-shadow:0 10px 40px #000">
-    <div class="section-head"><h2>Publicar vehículo</h2><button type="button" class="action dark" id="closePublish">Cerrar   <script>
-    const MOTOR_HN_API_URL="https://script.google.com/macros/s/AKfycbxqiZGfqefLBuCSJ5XgJ2mEwtKW8cFvIePdXfGgoKM_U9wMT5xuJ7P2DkvzIz6NUlSC/exec";
-    const grid=document.getElementById("vehicleGrid"), modal=document.getElementById("publishModal");
-    const statusLine=document.getElementById("connectionStatus");
-    const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    async function apiGet(action,params={}){const u=new URL(MOTOR_HN_API_URL);u.searchParams.set("action",action);Object.entries(params).forEach(([k,v])=>{if(v)u.searchParams.set(k,v)});const r=await fetch(u);if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
-    async function apiPost(data){const r=await fetch(MOTOR_HN_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
-    function showVehicles(items){if(!items.length){grid.innerHTML='<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>';return}grid.innerHTML=items.map(v=>{const p=v.FOTO_PRINCIPAL_URL||v.FOTO_FRONTAL_URL,t=[v.MARCA,v.MODELO,v["AÑO"]].filter(Boolean).map(esc).join(" ");return '<article class="vehicle"><div class="vehicle-photo">'+(p?'<img src="'+esc(p)+'" alt="'+t+'" style="width:100%;height:100%;object-fit:cover">':'🚘')+'</div><div class="vehicle-info"><strong>'+t+'</strong><div class="vehicle-place">'+esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", "))+'</div><div class="vehicle-price">L '+Number(v.PRECIO_HNL||0).toLocaleString("es-HN")+'</div></div></article>'}).join("")}
-    async function loadVehicles(params={}){grid.innerHTML='<div class="empty">Cargando publicaciones…</div>';try{const d=await apiGet("vehicles",params);if(!d.success)throw Error(d.error||"Error de lectura");showVehicles(d.vehicles||[]);statusLine.textContent="Conectado a MOTOR HN · "+(d.total||0)+" vehículos disponibles"}catch(e){grid.innerHTML='<div class="empty">No se pudieron cargar los vehículos: '+esc(e.message)+'</div>';statusLine.textContent="Error al consultar MOTOR HN"}}
-    function openPublish(){modal.style.display="block";modal.scrollTop=0}
-    document.getElementById("publishBtn").addEventListener("click",openPublish);
-    document.getElementById("closePublish").addEventListener("click",()=>modal.style.display="none");
-    document.getElementById("viewAllBtn").addEventListener("click",()=>document.getElementById("categoryPanel").classList.toggle("open"));
-    document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("categoryPanel").classList.remove("open");loadVehicles({type:b.dataset.category})}));
-    document.querySelectorAll("[data-service]").forEach(b=>b.addEventListener("click",async()=>{try{const d=await apiGet("services",{category:b.dataset.service});alert(d.services?.length?d.services.map(x=>x.NOMBRE_COMERCIAL+" · "+x.DEPARTAMENTO).join("\n"):"No hay servicios publicados en esta categoría.")}catch(e){alert("Error consultando servicios: "+e.message)}}));
-    async function uploadImage(file){if(!file||!file.size)return "";const fd=new FormData();fd.append("file",file);fd.append("upload_preset","motor_hn");const r=await fetch("https://api.cloudinary.com/v1_1/cpmi9siq/image/upload",{method:"POST",body:fd});const d=await r.json();if(!r.ok||!d.secure_url)throw Error("No se pudo subir una fotografía");return d.secure_url}
-    document.getElementById("vehicleForm").addEventListener("submit",async ev=>{ev.preventDefault();const form=ev.currentTarget,fd=new FormData(form),btn=document.getElementById("sendVehicle"),msg=document.getElementById("formMessage");btn.disabled=true;msg.textContent="Subiendo fotografías y registrando…";try{const [front,rear,left,right]=await Promise.all([uploadImage(fd.get("foto_frontal")),uploadImage(fd.get("foto_trasera")),uploadImage(fd.get("foto_izquierda")),uploadImage(fd.get("foto_derecha"))]);const d=await apiPost({action:"vehicleCreate",tipo_vehiculo:fd.get("tipo_vehiculo"),marca:fd.get("marca"),modelo:fd.get("modelo"),anio:fd.get("anio"),precio_hnl:fd.get("precio_hnl"),descripcion:fd.get("descripcion"),foto_frontal_url:front,foto_trasera_url:rear,foto_lateral_izquierda_url:left,foto_lateral_derecha_url:right,departamento:fd.get("departamento"),municipio:fd.get("municipio"),whatsapp:fd.get("whatsapp"),password:fd.get("password"),acepta_30_dias:fd.get("acepta_30_dias")==="on"});if(!d.success)throw Error(d.error||"No se pudo publicar");msg.textContent="¡Publicado! Código: "+d.id;form.reset();await loadVehicles();setTimeout(()=>modal.style.display="none",1800)}catch(e){msg.textContent="No se pudo publicar: "+e.message}finally{btn.disabled=false}});
-    document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-nav]").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(b.dataset.nav==="inicio")window.scrollTo({top:0,behavior:"smooth"});else if(b.dataset.nav==="publicar")openPublish();else if(b.dataset.nav==="mis-anuncios")alert("Para retirar un anuncio se requiere su ID y contraseña.");else alert("Soporte de MOTOR HN")}));
-    loadVehicles();
-  </script>av="publicar"><span>⊕</span>Publicar</button>
+    <div class="section-head"><h2>Publicar vehículo</h2><button type="button" class="action dark" id="closePublish">Cerrar ✕</button></div>
+    <form id="vehicleForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <label>Tipo de vehículo<select name="tipo_vehiculo" required><option value="">Seleccionar</option><option value="AUTOMÓVILES">Automóvil</option><option value="MOTOCICLETAS">Motocicleta</option><option value="CAMIONETAS">Camioneta</option><option value="BUSES">Bus</option><option value="CAMIONES">Camión</option><option value="OTROS">Otro</option></select></label>
+      <label>Marca<input name="marca" required></label><label>Modelo<input name="modelo" required></label><label>Año<input name="anio" type="number" min="1900" max="2027" required></label>
+      <label>Precio HNL<input name="precio_hnl" type="number" min="0" step="0.01" required></label><label>Descripción<textarea name="descripcion" required></textarea></label>
+      <label>Foto frontal (obligatoria)<input name="foto_frontal" type="file" accept="image/*" required></label><label>Foto trasera<input name="foto_trasera" type="file" accept="image/*"></label>
+      <label>Lateral izquierda<input name="foto_izquierda" type="file" accept="image/*"></label><label>Lateral derecha<input name="foto_derecha" type="file" accept="image/*"></label>
+      <label>Departamento<input name="departamento" required></label><label>Municipio<input name="municipio" required></label>
+      <label>WhatsApp<input name="whatsapp" type="tel" required></label><label>Contraseña para retirar<input name="password" type="password" minlength="6" required></label>
+      <label style="grid-column:1/-1"><input name="acepta_30_dias" type="checkbox" required> Acepto los 30 días de publicación.</label>
+      <button class="action" type="submit" id="sendVehicle">Publicar vehículo</button><p id="formMessage" style="grid-column:1/-1"></p>
+    </form>
+  </section>
+
+  <nav class="nav">
+    <button data-nav="inicio" class="active"><span>⌂</span>Inicio</button>
+    <button data-nav="publicar"><span>⊕</span>Publicar</button>
     <button data-nav="mis-anuncios"><span>▥</span>Mis anuncios</button>
     <button data-nav="soporte"><span>ⓘ</span>Soporte</button>
   </nav>
 
   <script>
-    // La URL del Apps Script se configurará después del despliegue y la prueba de conexión.
-    const MOTOR_HN_API_URL = "";
+    const MOTOR_HN_API_URL = "https://script.google.com/macros/s/AKfycbxqiZGfqefLBuCSJ5XgJ2mEwtKW8cFvIePdXfGgoKM_U9wMT5xuJ7P2DkvzIz6NUlSC/exec";
+    const grid = document.getElementById("vehicleGrid");
+    const modal = document.getElementById("publishModal");
     const categoryPanel = document.getElementById("categoryPanel");
-    function toggleCategories(){categoryPanel.classList.toggle("open");}
-    document.getElementById("viewAllBtn").addEventListener("click",toggleCategories);
-    document.getElementById("viewAllBtn").addEventListener("click",toggleCategories);
-
-    document.querySelectorAll("[data-category]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        const category=button.dataset.category;
-        alert("Categoría seleccionada: "+category+". El filtro se conectará con las publicaciones.");
-      });
-    });
-    document.querySelectorAll("[data-service]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        alert("La sección "+button.dataset.service+" se conectará con el directorio de servicios.");
-      });
-    });
-    function openPublish(){alert("El formulario de publicación se integrará en el siguiente módulo.");}
-    document.getElementById("publishBtn").addEventListener("click",openPublish);
-    document.querySelectorAll("[data-nav]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        document.querySelectorAll("[data-nav]").forEach(item=>item.classList.remove("active"));
-        button.classList.add("active");
-        const target=button.dataset.nav;
-        if(target==="inicio")window.scrollTo({top:0,behavior:"smooth"});
-        else if(target==="publicar")openPublish();
-        else alert("La sección "+(target==="mis-anuncios"?"Mis anuncios":"Soporte")+" se integrará en su siguiente etapa.");
-      });
-    });
-    if(MOTOR_HN_API_URL){
-      document.getElementById("connectionStatus").textContent="URL configurada; falta validar la respuesta del servidor.";
+    const statusLine = document.getElementById("connectionStatus");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    async function apiGet(action, params = {}) {
+      const u = new URL(MOTOR_HN_API_URL);
+      u.searchParams.set("action", action);
+      Object.entries(params).forEach(([k,v]) => { if (v) u.searchParams.set(k,v); });
+      const r = await fetch(u.toString());
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
     }
+    async function apiPost(data) {
+      const r = await fetch(MOTOR_HN_API_URL, {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }
+    function showVehicles(items) {
+      if (!items.length) { grid.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
+      grid.innerHTML = items.map(v => {
+        const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_FRONTAL_URL;
+        const title = [v.MARCA,v.MODELO,v["AÑO"]].filter(Boolean).map(esc).join(" ");
+        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div></div></article>';
+      }).join("");
+    }
+    async function loadVehicles(params = {}) {
+      grid.innerHTML = '<div class="empty">Cargando publicaciones…</div>';
+      try {
+        const data = await apiGet("vehicles",params);
+        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+        showVehicles(data.vehicles || []);
+        statusLine.textContent = "Conectado a MOTOR HN · " + (data.total || 0) + " vehículos disponibles";
+      } catch (err) {
+        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
+        statusLine.textContent = "Error al consultar MOTOR HN";
+      }
+    }
+    function openPublish() { modal.style.display = "block"; modal.scrollTop = 0; }
+    function closePublish() { modal.style.display = "none"; }
+    document.getElementById("publishBtn").addEventListener("click",openPublish);
+    document.getElementById("closePublish").addEventListener("click",closePublish);
+    document.getElementById("viewAllBtn").addEventListener("click",() => categoryPanel.classList.toggle("open"));
+    document.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click",() => {
+      categoryPanel.classList.remove("open");
+      loadVehicles({type:button.dataset.category});
+    }));
+    document.querySelectorAll("[data-service]").forEach(button => button.addEventListener("click",async () => {
+      try {
+        const data = await apiGet("services",{category:button.dataset.service});
+        alert(data.services && data.services.length ? data.services.map(x => x.NOMBRE_COMERCIAL + " · " + x.DEPARTAMENTO).join("\\n") : "No hay servicios publicados en esta categoría.");
+      } catch (err) { alert("No se pudieron consultar los servicios: " + err.message); }
+    }));
+    async function uploadImage(file) {
+      if (!file || !file.size) return "";
+      const form = new FormData();
+      form.append("file",file);
+      form.append("upload_preset","motor_hn");
+      const r = await fetch("https://api.cloudinary.com/v1_1/cpmi9siq/image/upload",{method:"POST",body:form});
+      const data = await r.json();
+      if (!r.ok || !data.secure_url) throw new Error("No se pudo subir una fotografía");
+      return data.secure_url;
+    }
+    document.getElementById("vehicleForm").addEventListener("submit",async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const fd = new FormData(form);
+      const button = document.getElementById("sendVehicle");
+      const message = document.getElementById("formMessage");
+      button.disabled = true;
+      message.textContent = "Subiendo fotografías y registrando publicación…";
+      try {
+        const urls = await Promise.all([
+          uploadImage(fd.get("foto_frontal")),uploadImage(fd.get("foto_trasera")),
+          uploadImage(fd.get("foto_izquierda")),uploadImage(fd.get("foto_derecha"))
+        ]);
+        const data = await apiPost({
+          action:"vehicleCreate",tipo_vehiculo:fd.get("tipo_vehiculo"),marca:fd.get("marca"),
+          modelo:fd.get("modelo"),anio:fd.get("anio"),precio_hnl:fd.get("precio_hnl"),
+          descripcion:fd.get("descripcion"),foto_frontal_url:urls[0],foto_trasera_url:urls[1],
+          foto_lateral_izquierda_url:urls[2],foto_lateral_derecha_url:urls[3],
+          departamento:fd.get("departamento"),municipio:fd.get("municipio"),
+          whatsapp:fd.get("whatsapp"),password:fd.get("password"),
+          acepta_30_dias:fd.get("acepta_30_dias") === "on"
+        });
+        if (!data.success) throw new Error(data.error || "No se pudo guardar la publicación");
+        message.textContent = "¡Publicado! Código: " + data.id;
+        form.reset();
+        await loadVehicles();
+        setTimeout(closePublish,1800);
+      } catch (err) { message.textContent = "No se pudo publicar: " + err.message; }
+      finally { button.disabled = false; }
+    });
+    document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click",() => {
+      document.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      const target = button.dataset.nav;
+      if (target === "inicio") window.scrollTo({top:0,behavior:"smooth"});
+      else if (target === "publicar") openPublish();
+      else if (target === "mis-anuncios") alert("Para retirar una publicación se necesita su código y contraseña.");
+      else alert("Soporte de MOTOR HN");
+    }));
+    loadVehicles();
   </script>
 </body>
 </html>
