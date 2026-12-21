@@ -74,6 +74,12 @@
     .accordion h2{margin-bottom:11px;font-size:16px}
     .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     .categories button{padding:12px;border-radius:8px;border:1px solid #435365;background:#202b38;color:white;text-align:left;font-weight:700}
+    .browse-head{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
+    .browse-head button{border:1px solid #596779;background:#202b38;color:#fff;border-radius:8px;padding:9px 13px;font-weight:800}
+    .browse-head strong{font-size:16px}
+    .browse-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+    .browse-list button{padding:13px 10px;border:1px solid #435365;border-radius:9px;background:#202b38;color:#fff;text-align:left;font-weight:800}
+    .browse-list button small{display:block;margin-top:5px;color:#b7c2cf;font-size:11px;font-weight:500}
     .nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#080b10;border-top:1px solid #3a4654;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #0008}
     .nav button{border:0;background:transparent;color:#d3d9e1;font-size:10px;font-weight:800;padding:5px 2px}
     .nav button span{display:block;font-size:21px;margin-bottom:3px}
@@ -172,6 +178,10 @@
           <button data-category="OTROS">🚜 Otros transportes</button>
         </div>
       </div>
+      <div id="vehicleBrowse" class="accordion" aria-live="polite">
+        <div class="browse-head"><button type="button" id="browseBack">‹ Volver</button><strong id="browseTitle">Departamentos</strong></div>
+        <div id="browseChoices" class="browse-list"></div>
+      </div>
     </section>
 
     <section class="publish-banner" aria-label="Publicar vehículo">
@@ -256,9 +266,85 @@
     document.getElementById("publishBtn").addEventListener("click",openPublish);
     document.getElementById("closePublish").addEventListener("click",closePublish);
     document.getElementById("viewAllBtn").addEventListener("click",() => categoryPanel.classList.toggle("open"));
-    document.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click",() => {
+    const vehicleBrowse = document.getElementById("vehicleBrowse");
+    const browseTitle = document.getElementById("browseTitle");
+    const browseChoices = document.getElementById("browseChoices");
+    const browseBack = document.getElementById("browseBack");
+    let browseLevel = "closed";
+    let selectedType = "";
+    let selectedDepartment = "";
+    let categoryVehicles = [];
+    const norm = value => String(value || "").trim().toLocaleUpperCase("es-HN");
+    function browseButton(label, detail, action) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = esc(label) + (detail ? '<small>' + esc(detail) + '</small>' : '');
+      b.addEventListener("click",action);
+      return b;
+    }
+    function showDepartments() {
+      browseLevel = "departments";
+      selectedDepartment = "";
+      browseTitle.textContent = "Departamentos con " + selectedType.toLocaleLowerCase("es-HN");
+      browseChoices.innerHTML = "";
+      const departments = [...new Set(categoryVehicles.map(v => String(v.DEPARTAMENTO || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+      if (!departments.length) {
+        browseChoices.innerHTML = '<div class="empty">Todavía no hay publicaciones disponibles en esta categoría.</div>';
+        return;
+      }
+      departments.forEach(dept => {
+        const count = categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(dept)).length;
+        browseChoices.appendChild(browseButton(dept,count + (count === 1 ? " vehículo" : " vehículos"),()=>showMunicipalities(dept)));
+      });
+    }
+    function showMunicipalities(department) {
+      browseLevel = "municipalities";
+      selectedDepartment = department;
+      browseTitle.textContent = department;
+      browseChoices.innerHTML = "";
+      const municipalities = [...new Set(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department)).map(v => String(v.MUNICIPIO || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+      if (!municipalities.length) {
+        browseChoices.innerHTML = '<div class="empty">No hay municipios con publicaciones disponibles.</div>';
+        return;
+      }
+      municipalities.forEach(muni => {
+        const count = categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department) && norm(v.MUNICIPIO) === norm(muni)).length;
+        browseChoices.appendChild(browseButton(muni,count + (count === 1 ? " vehículo" : " vehículos"),()=>{
+          browseLevel = "feed";
+          browseTitle.textContent = muni + ", " + department;
+          browseChoices.innerHTML = "";
+          showVehicles(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department) && norm(v.MUNICIPIO) === norm(muni)));
+          grid.scrollIntoView({behavior:"smooth",block:"start"});
+        }));
+      });
+    }
+    browseBack.addEventListener("click",()=>{
+      if (browseLevel === "municipalities") showDepartments();
+      else if (browseLevel === "feed") showMunicipalities(selectedDepartment);
+      else {
+        browseLevel = "closed";
+        vehicleBrowse.classList.remove("open");
+        categoryPanel.classList.add("open");
+        loadVehicles();
+      }
+    });
+    document.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click",async () => {
+      selectedType = button.dataset.category;
       categoryPanel.classList.remove("open");
-      loadVehicles({type:button.dataset.category});
+      vehicleBrowse.classList.add("open");
+      browseTitle.textContent = "Buscando departamentos…";
+      browseChoices.innerHTML = '<div class="empty">Cargando vehículos disponibles…</div>';
+      grid.innerHTML = "";
+      try {
+        const data = await apiGet("vehicles",{type:selectedType});
+        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+        categoryVehicles = data.vehicles || [];
+        showDepartments();
+      } catch(err) {
+        browseTitle.textContent = "No se pudo cargar";
+        browseChoices.innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
+      }
+      vehicleBrowse.scrollIntoView({behavior:"smooth",block:"start"});
     }));
     document.querySelectorAll("[data-service]").forEach(button => button.addEventListener("click",async () => {
       try {
