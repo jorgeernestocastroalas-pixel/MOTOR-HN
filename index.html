@@ -366,6 +366,16 @@
     .banner-publicar-vehiculo{margin:7px auto 12px!important}
     .ico-megafono{display:flex!important;align-items:center;justify-content:center;width:46px;height:46px;min-width:46px;flex:0 0 46px;visibility:visible!important;opacity:1!important}
     .ico-megafono svg{display:block;width:46px;height:46px;flex:0 0 46px;overflow:visible}
+    .service-results-panel{max-width:480px;margin:10px auto 16px;padding:14px;border:1px solid #394455;border-radius:14px;background:#111925;color:#fff}
+    .service-results-panel[hidden]{display:none}
+    .service-results-heading{margin:0 0 10px;color:#facc15;font-size:14px;font-weight:800;text-transform:uppercase}
+    .service-empty{padding:16px 12px;text-align:center;border:1px dashed #697586;border-radius:10px;background:#171f2b}
+    .service-empty strong{display:block;margin-bottom:7px;color:#facc15;font-size:15px}
+    .service-empty p{margin:5px 0;color:#f1f5f9;font-size:12px;line-height:1.5}
+    .service-empty small{display:block;margin-top:9px;color:#cbd5e1;font-size:11px}
+    .service-result-card{padding:12px;margin:8px 0;border:1px solid #394455;border-radius:10px;background:#1b2533}
+    .service-result-card strong{display:block;color:#facc15;font-size:14px}
+    .service-result-card p{margin:5px 0 0;color:#e2e8f0;font-size:12px;line-height:1.45}
   </style>
 </head>
 <body>
@@ -554,6 +564,11 @@
         </div>
         <button type="button" class="carousel-nav-arrow next" onclick="moverCarruselServicios(1)" aria-label="Siguiente">&#10095;</button>
       </div>
+    </section>
+
+    <section id="serviceResultsPanel" class="service-results-panel" aria-live="polite" hidden>
+      <div class="service-results-heading" id="serviceResultsTitle"></div>
+      <div id="serviceResultsContent"></div>
     </section>
 
     <section class="banner-publicar-vehiculo" aria-label="Publicar vehículo">
@@ -805,11 +820,36 @@
       }
       vehicleBrowse.scrollTop = 0;
     }));
+    const serviceResultsPanel = document.getElementById("serviceResultsPanel");
+    const serviceResultsTitle = document.getElementById("serviceResultsTitle");
+    const serviceResultsContent = document.getElementById("serviceResultsContent");
+    const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
     document.querySelectorAll("[data-service]").forEach(button => button.addEventListener("click",async () => {
+      const category = button.dataset.service;
+      serviceResultsPanel.hidden = false;
+      serviceResultsTitle.textContent = serviceCategoryNames[category] || "Servicios";
+      serviceResultsContent.innerHTML = '<div class="empty">Consultando servicios…</div>';
+      serviceResultsPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
       try {
-        const data = await apiGet("services",{category:button.dataset.service});
-        alert(data.services && data.services.length ? data.services.map(x => x.NOMBRE_COMERCIAL + " · " + x.DEPARTAMENTO).join("\\n") : "No hay servicios publicados en esta categoría.");
-      } catch (err) { alert("No se pudieron consultar los servicios: " + err.message); }
+        const data = await apiGet("services",{category});
+        if (!data || data.success === false) throw new Error(data.error || "No se pudieron cargar los servicios.");
+        const services = Array.isArray(data.services) ? data.services : [];
+        if (!services.length) {
+          serviceResultsContent.innerHTML = '<div class="service-empty"><strong>SIN SERVICIOS AÚN. PUBLICA EL TUYO.</strong><p>Contáctate con Soporte para publicar tu servicio.</p><small>Usá el botón Soporte de la esquina inferior derecha.</small></div>';
+          return;
+        }
+        serviceResultsContent.innerHTML = services.map(service => {
+          const name = service.NOMBRE_COMERCIAL || service.nombre_comercial || service.nombre || service.NOMBRE || "Servicio publicado";
+          const department = service.DEPARTAMENTO || service.departamento || "";
+          const municipality = service.MUNICIPIO || service.municipio || "";
+          const description = service.DESCRIPCION || service.descripcion || "";
+          const contact = service.WHATSAPP || service.whatsapp || service.TELEFONO || service.telefono || "";
+          const details = [department, municipality, description, contact].filter(Boolean);
+          return '<article class="service-result-card"><strong>' + esc(name) + '</strong>' + details.map(value => '<p>' + esc(value) + '</p>').join("") + '</article>';
+        }).join("");
+      } catch (err) {
+        serviceResultsContent.innerHTML = '<div class="service-empty"><strong>No se pudieron consultar los servicios.</strong><p>' + esc(err.message) + '</p></div>';
+      }
     }));
     const vehiclePriceInput = document.getElementById("vehiclePrice");
     vehiclePriceInput.addEventListener("input", () => {
