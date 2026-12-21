@@ -239,7 +239,7 @@
 <body>
 
   <header style="width:100%;max-width:480px;margin:0 auto 8px auto;background:#080c14;border-bottom:2px solid #facc15;overflow:hidden;line-height:0;">
-    <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://w3.org" role="img" aria-label="MOTOR HN - Tu mundo automotor">
+    <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOTOR HN - Tu mundo automotor">
       <defs>
         <!-- Degradado de fondo oscuro -->
         <radialGradient id="bgGlow" cx="50%" cy="48%" r="55%">
@@ -281,34 +281,23 @@
       <!-- Fondo principal -->
       <rect width="480" height="185" fill="url(#bgGlow)"/>
 
-      <!-- Bandera de cuadros de meta estilizada en el lado derecho -->
-      <g fill="url(#flagFade)" transform="skewX(-14) translate(335, 0)">
-        <rect x="0" y="0" width="26" height="24"/>
-        <rect x="52" y="0" width="26" height="24"/>
-        <rect x="104" y="0" width="26" height="24"/>
-        <rect x="156" y="0" width="26" height="24"/>
-
-        <rect x="26" y="24" width="26" height="24"/>
-        <rect x="78" y="24" width="26" height="24"/>
-        <rect x="130" y="24" width="26" height="24"/>
-
-        <rect x="0" y="48" width="26" height="24"/>
-        <rect x="52" y="48" width="26" height="24"/>
-        <rect x="104" y="48" width="26" height="24"/>
-        <rect x="156" y="48" width="26" height="24"/>
-
-        <rect x="26" y="72" width="26" height="24"/>
-        <rect x="78" y="72" width="26" height="24"/>
-        <rect x="130" y="72" width="26" height="24"/>
-
-        <rect x="0" y="96" width="26" height="24"/>
-        <rect x="52" y="96" width="26" height="24"/>
-        <rect x="104" y="96" width="26" height="24"/>
-        <rect x="156" y="96" width="26" height="24"/>
-
-        <rect x="26" y="120" width="26" height="24"/>
-        <rect x="78" y="120" width="26" height="24"/>
-        <rect x="130" y="120" width="26" height="24"/>
+      <!-- Bandera de meta en cuadros blancos y negros -->
+      <defs>
+        <pattern id="checkeredFlag" width="48" height="48" patternUnits="userSpaceOnUse">
+          <rect width="24" height="24" fill="#ffffff"/>
+          <rect x="24" y="24" width="24" height="24" fill="#ffffff"/>
+          <rect x="24" width="24" height="24" fill="#080c14"/>
+          <rect y="24" width="24" height="24" fill="#080c14"/>
+        </pattern>
+        <linearGradient id="flagFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="38%" stop-color="#ffffff" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.78"/>
+        </linearGradient>
+      </defs>
+      <g transform="skewX(-14) translate(335, 0)">
+        <rect x="0" y="0" width="185" height="145" fill="url(#checkeredFlag)" opacity="0.72"/>
+        <rect x="0" y="0" width="185" height="145" fill="url(#flagFade)"/>
       </g>
 
       <!-- Arco del tacómetro segmentado -->
@@ -332,14 +321,52 @@
       <!-- Aguja del tacómetro apuntando hacia la zona alta -->
       <polygon points="248,89 286,52 254,93" fill="#ffffff" filter="url(#softGlow)"/>
 
-      <!-- Silueta aerodinámica del vehículo deportivo -->
-      <!-- Techo y parabrisas fluido -->
-      <path d="M 134 94 C 154 91, 178 75, 214 75 C 244 75, 265 86, 286 91 C 314 93, 336 96, 352 104 C 334 101, 310 99, 282 98 C 245 97, 198 96, 134 94 Z" fill="#ffffff"/>
-      <!-- Línea de cintura / perfil lateral deportivo -->
-      <path d="M 142 101 C 175 99, 225 99, 275 101 C 306 102, 332 104, 348 107" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- Paso de rueda delantero y trasero sugerido -->
-      <path d="M 152 106 A 22 14 0 0 1 186 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-      <path d="M 294 106 A 22 14 0 0 1 328 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      <!-- Vehículo deportivo completo de perfil -->
+      <g>
+        <!-- Sombra inferior -->
+        <ellipse cx="240" cy="119" rx="126" ry="5" fill="#020617" opacity="0.72"/>
+        <!-- Carrocería y defensas -->
+        <path d="M112 108
+          C119 104 132 101 151 99
+          L181 96
+          C197 82 213 73 239 72
+          L271 74
+          C291 77 307 90 322 99
+          L348 103
+          C359 105 366 109 369 115
+          L365 120
+          L339 122
+          C335 111 327 105 316 105
+          C304 105 296 112 293 123
+          L183 123
+          C180 112 172 105 160 105
+          C148 105 140 112 138 123
+          L116 120
+          C110 118 108 113 112 108 Z"
+          fill="#e2e8f0" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Ventanas -->
+        <path d="M190 95 L203 81
+          C212 76 224 75 239 75
+          L253 76
+          L267 96 Z"
+          fill="#17243a" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M260 77 C282 79 297 91 307 98 L273 96 Z"
+          fill="#17243a" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Divisor de ventanas y detalles -->
+        <path d="M258 77 L266 98" stroke="#cbd5e1" stroke-width="2"/>
+        <path d="M120 108 C155 105 187 103 218 103 L322 103"
+          fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M118 114 L137 114 M345 111 L363 112"
+          stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M177 123 L294 123" stroke="#64748b" stroke-width="2"/>
+        <!-- Ruedas -->
+        <circle cx="160" cy="119" r="15" fill="#020617" stroke="#e2e8f0" stroke-width="2.5"/>
+        <circle cx="160" cy="119" r="7.5" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.5"/>
+        <circle cx="160" cy="119" r="2.2" fill="#334155"/>
+        <circle cx="316" cy="119" r="15" fill="#020617" stroke="#e2e8f0" stroke-width="2.5"/>
+        <circle cx="316" cy="119" r="7.5" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.5"/>
+        <circle cx="316" cy="119" r="2.2" fill="#334155"/>
+      </g>
 
       <!-- Título principal: MOTOR HN -->
       <text x="240" y="143" text-anchor="middle" font-family="'Arial Black', 'Segoe UI', Impact, sans-serif" font-weight="900" font-style="italic" font-size="37" letter-spacing="1.5">
