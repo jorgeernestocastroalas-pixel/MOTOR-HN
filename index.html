@@ -93,6 +93,8 @@
     .vehicle-info .more-info{margin-top:10px;width:100%;border:0;border-radius:8px;padding:10px;background:#142b42;color:#fff;font-weight:900}
     .detail-photo{width:100%;max-height:42vh;object-fit:contain;background:#05080d;border-radius:10px}
     .detail-content{max-width:720px;margin:0 auto}
+    .detail-ad-slot{width:320px;height:50px;max-width:100%;margin:20px auto 12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .detail-ad-slot iframe{width:320px!important;height:50px!important;max-width:none!important;border:0}
     .detail-content h2{margin:12px 0}
     .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
     .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:10px 0}
@@ -207,6 +209,10 @@
       <div id="vehicleDetailModal" class="overlay-modal">
         <div class="overlay-head"><button type="button" id="closeVehicleDetail">‹ Volver</button><strong>Información del vehículo</strong></div>
         <div id="vehicleDetailContent" class="detail-content"></div>
+        <div class="detail-ad-slot" aria-label="Publicidad">
+          <script>atOptions = {'key':'f0790f0b6da44120e1c6c4bc8bcb72bb','format':'iframe','height':50,'width':320,'params':{}};</script>
+          <script data-cfasync="false" src="https://bicea.org/22/f0790f0b6da44120e1c6c4bc8bcb72bb"></script>
+        </div>
       </div>
     </section>
 
