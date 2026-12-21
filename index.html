@@ -347,6 +347,7 @@
     document.getElementById("closePublish").addEventListener("click",closePublish);
     document.getElementById("viewAllBtn").addEventListener("click",() => {categoryPanel.classList.add("open");history.pushState({motorOverlay:"categories"},"","#categorias");});
     document.getElementById("categoryBack").addEventListener("click",()=>{if(history.state && history.state.motorOverlay)history.back();else categoryPanel.classList.remove("open");});
+    document.getElementById("closeCategoryPanel").addEventListener("click",()=>{if(history.state && history.state.motorOverlay)history.back();else categoryPanel.classList.remove("open");});
     const vehicleBrowse = document.getElementById("vehicleBrowse");
     const browseTitle = document.getElementById("browseTitle");
     const browseChoices = document.getElementById("browseChoices");
