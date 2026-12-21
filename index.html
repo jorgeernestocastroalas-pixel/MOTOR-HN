@@ -69,7 +69,7 @@
     .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .service{padding:11px 5px;border:1px solid #384655;border-radius:10px;background:linear-gradient(145deg,#202b38,#111720);color:#fff;font-size:11px;font-weight:900}
     .service span{display:block;font-size:21px;margin-bottom:5px}
-    .status{text-align:center;color:#8793a2;font-size:10px;margin:14px 0 0}
+    .status{display:none}
     .accordion{display:none}
     .accordion.open{display:block}
     .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin:24px auto}
@@ -97,8 +97,8 @@
     #vehicleDetailModal.open{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px)}
     #vehicleDetailModal .overlay-head{position:relative;top:auto;flex:0 0 auto;width:100%;margin:0 0 10px;padding:10px 0 12px}
     #vehicleDetailModal .detail-content{flex:1 1 auto;min-height:0;overflow-y:auto}
-    .detail-ad-slot{width:100%;height:clamp(27px,calc((100vw - 28px)*.12363),90px);min-height:27px;flex:0 0 auto;margin:8px auto 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
-    .detail-ad-slot .ad-inner{transform:scale(clamp(.3,calc((100vw - 28px)/728),1));transform-origin:top center;flex:0 0 728px}
+    .detail-ad-slot{width:100%;height:clamp(36px,calc((100vw - 28px)*.166),90px);min-height:36px;flex:0 0 auto;margin:8px auto 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+    .detail-ad-slot .ad-inner{transform:scale(clamp(.3,calc((100vw - 28px)/728),1)) scaleY(1.35);transform-origin:top center;flex:0 0 728px}
     .detail-ad-slot iframe{display:block;width:728px!important;height:90px!important;max-width:none!important;border:0}
     .detail-content h2{margin:12px 0}.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.detail-gallery img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#05080d}.detail-contact{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.detail-contact a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:12px;font-weight:900}.whatsapp-action{background:#18c65b;color:#06140a}.detail-code{color:#aeb9c7;font-size:12px;margin-top:4px}
     .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
@@ -300,7 +300,7 @@
         const data = await apiGet("vehicles",params);
         if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
         if (params.type) {
-          showVehicles(data.vehicles || []);
+          // Los resultados por categoría se muestran únicamente en el panel de navegación.
         } else {
           homeVehicles = (data.vehicles || []).slice().sort((a,b)=>codeNumber(a)-codeNumber(b));
           if (homeRotationTimer) clearInterval(homeRotationTimer);
@@ -413,7 +413,6 @@
       browseTitle.textContent = "Departamentos";
       browseChoices.innerHTML = '<div class="loading-dots" aria-label="Cargando"><i></i><i></i><i></i></div>';
       browseFeed.innerHTML = "";
-      grid.innerHTML = "";
       try {
         const data = await apiGet("vehicles",{type:selectedType});
         if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
