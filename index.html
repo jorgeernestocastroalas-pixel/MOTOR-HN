@@ -69,24 +69,23 @@
     .service{padding:11px 5px;border:1px solid #384655;border-radius:10px;background:linear-gradient(145deg,#202b38,#111720);color:#fff;font-size:11px;font-weight:900}
     .service span{display:block;font-size:21px;margin-bottom:5px}
     .status{text-align:center;color:#8793a2;font-size:10px;margin:14px 0 0}
-    .accordion{display:none;margin-top:12px;padding:13px;background:#151d27;border:1px solid #3c4a5a;border-radius:12px}
+    .accordion{display:none}
     .accordion.open{display:block}
-    .accordion h2{margin-bottom:11px;font-size:16px}
-    .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .categories button{padding:12px;border-radius:8px;border:1px solid #435365;background:#202b38;color:white;text-align:left;font-weight:700}
-    .browse-head{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
-    .browse-head button{border:1px solid #596779;background:#202b38;color:#fff;border-radius:8px;padding:9px 13px;font-weight:800}
-    .browse-head strong{font-size:16px}
+    .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin:24px auto}
+    .categories button{min-height:150px;padding:18px 12px;border-radius:14px;border:1px solid #3b5068;background:linear-gradient(145deg,#1d2c3d,#101a27);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:15px;box-shadow:0 7px 18px #0005}
+    .categories button svg{width:64px;height:54px;color:var(--yellow);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .browse-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
-    .browse-list button{padding:13px 10px;border:1px solid #435365;border-radius:9px;background:#202b38;color:#fff;text-align:left;font-weight:800}
-    .browse-list button small{display:block;margin-top:5px;color:#b7c2cf;font-size:11px;font-weight:500}
-
+    .browse-list button{padding:13px 10px;border:1px solid #435365;border-radius:9px;background:#202b38;color:#fff;text-align:left;font-weight:800;text-transform:uppercase}
+    .browse-list button small{display:block;margin-top:5px;color:#b7c2cf;font-size:11px;font-weight:500;text-transform:none}
     .overlay-modal{display:none;position:fixed;inset:0;z-index:60;background:#0b111b;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}
     .overlay-modal.open{display:block}
-    .overlay-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:8px 0 14px;background:#0b111b;border-bottom:1px solid #344253;margin-bottom:14px}
-    .overlay-head button{border:1px solid #596779;background:#202b38;color:#fff;border-radius:9px;padding:10px 13px;font-weight:800}
-    .overlay-head strong{font-size:18px}
-    .overlay-modal .browse-list{grid-template-columns:1fr}
+    .overlay-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 14px;background:#0b111b;border-bottom:1px solid #344253;margin-bottom:14px}
+    .overlay-head button{flex:0 0 auto;border:1px solid #596779;background:#202b38;color:#fff;border-radius:9px;padding:10px 13px;font-weight:800}
+    .overlay-head strong{font-size:16px;text-align:right;margin-left:auto;text-transform:uppercase;letter-spacing:.3px}
+    #categoryPanel{padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px));z-index:70}
+    #categoryPanel h2{text-align:center;font-size:20px;letter-spacing:1px;margin:8px 0 20px}
+    #categoryPanel .categories{min-height:calc(100dvh - 125px);align-content:center}
+    @media(max-width:380px){.categories{gap:9px}.categories button{min-height:125px;padding:12px 8px;font-size:13px}.categories button svg{width:52px;height:44px}}
     .overlay-modal .vehicle-grid{padding-bottom:20px}
     .vehicle{display:flex;flex-direction:column}
     .vehicle-info{display:flex;flex-direction:column;flex:1}
@@ -190,15 +189,15 @@
       <div id="vehicleGrid" class="vehicle-grid">
         <div class="empty">Aquí aparecerán las cuatro publicaciones más recientes y disponibles de MOTOR HN.</div>
       </div>
-      <div id="categoryPanel" class="accordion">
+      <div id="categoryPanel" class="overlay-modal">
         <h2>ELIGE UNA CATEGORÍA</h2>
         <div class="categories">
-          <button data-category="AUTOMÓVILES">🚗 Automóviles</button>
-          <button data-category="MOTOCICLETAS">🏍️ Motocicletas</button>
-          <button data-category="CAMIONETAS">🛻 Camionetas</button>
-          <button data-category="BUSES">🚌 Buses</button>
-          <button data-category="CAMIONES">🚚 Camiones</button>
-          <button data-category="OTROS">🚜 Otros transportes</button>
+          <button data-category="AUTOMÓVILES"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Automóviles</span></button>
+          <button data-category="MOTOCICLETAS"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Motocicletas</span></button>
+          <button data-category="CAMIONETAS"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Camionetas</span></button>
+          <button data-category="BUSES"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Buses</span></button>
+          <button data-category="CAMIONES"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Camiones</span></button>
+          <button data-category="OTROS"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Otros transportes</span></button>
         </div>
       </div>
       <div id="vehicleBrowse" class="overlay-modal" aria-live="polite">
@@ -312,7 +311,7 @@
     function closePublish() { modal.style.display = "none"; }
     document.getElementById("publishBtn").addEventListener("click",openPublish);
     document.getElementById("closePublish").addEventListener("click",closePublish);
-    document.getElementById("viewAllBtn").addEventListener("click",() => categoryPanel.classList.toggle("open"));
+    document.getElementById("viewAllBtn").addEventListener("click",() => categoryPanel.classList.add("open"));
     const vehicleBrowse = document.getElementById("vehicleBrowse");
     const browseTitle = document.getElementById("browseTitle");
     const browseChoices = document.getElementById("browseChoices");
@@ -351,10 +350,10 @@
     function showDepartments() {
       browseLevel = "departments";
       selectedDepartment = "";
-      browseTitle.textContent = "Departamentos con " + selectedType.toLocaleLowerCase("es-HN");
+      browseTitle.textContent = "DEPARTAMENTOS · " + selectedType;
       browseChoices.innerHTML = "";
       browseFeed.innerHTML = "";
-      const departments = [...new Set(categoryVehicles.map(v => String(v.DEPARTAMENTO || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+      const departments = [...new Map(categoryVehicles.map(v => {const raw=String(v.DEPARTAMENTO || "").trim();return [norm(raw),raw.toLocaleUpperCase("es-HN")];}).filter(([key])=>key)).values()].sort((a,b)=>a.localeCompare(b,"es"));
       if (!departments.length) {
         browseChoices.innerHTML = '<div class="empty">Todavía no hay publicaciones disponibles en esta categoría.</div>';
         return;
@@ -367,10 +366,10 @@
     function showMunicipalities(department) {
       browseLevel = "municipalities";
       selectedDepartment = department;
-      browseTitle.textContent = department;
+      browseTitle.textContent = department.toLocaleUpperCase("es-HN");
       browseChoices.innerHTML = "";
       browseFeed.innerHTML = "";
-      const municipalities = [...new Set(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department)).map(v => String(v.MUNICIPIO || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+      const municipalities = [...new Set(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department)).map(v => String(v.MUNICIPIO || "").trim().toLocaleUpperCase("es-HN")).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
       if (!municipalities.length) {
         browseChoices.innerHTML = '<div class="empty">No hay municipios con publicaciones disponibles.</div>';
         return;
@@ -379,7 +378,7 @@
         const count = categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department) && norm(v.MUNICIPIO) === norm(muni)).length;
         browseChoices.appendChild(browseButton(muni,count + (count === 1 ? " vehículo" : " vehículos"),()=>{
           browseLevel = "feed";
-          browseTitle.textContent = muni + ", " + department;
+          browseTitle.textContent = muni.toLocaleUpperCase("es-HN") + " · " + department.toLocaleUpperCase("es-HN");
           browseChoices.innerHTML = "";
           showVehicles(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department) && norm(v.MUNICIPIO) === norm(muni)),browseFeed);
           browseFeed.scrollIntoView({behavior:"smooth",block:"start"});
