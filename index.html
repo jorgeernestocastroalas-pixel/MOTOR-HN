@@ -80,6 +80,24 @@
     .nav button.active{color:var(--yellow);border-bottom:3px solid var(--yellow)}
     @media(min-width:650px){main{padding:22px}.service-icon{width:66px;height:66px;font-size:32px}.service-circle{font-size:12px}.vehicle-photo{height:175px}.vehicle-info strong{font-size:15px}.vehicle-price{font-size:22px}}
     @media(max-width:370px){.service-icon{width:45px;height:45px;font-size:23px}.service-circle{font-size:9px}.publish-banner{gap:7px}.megaphone{font-size:27px}.publish-copy span{font-size:10px}.publish-banner .action{padding:9px 8px;font-size:10px}}
+
+    /* Formulario de publicación */
+    #publishModal{inset:12px 10px calc(84px + env(safe-area-inset-bottom,0px));overflow:auto;background:#101720;border:2px solid var(--yellow);border-radius:16px;padding:16px;box-shadow:0 10px 40px #000}
+    #publishModal .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    #publishModal .section-head h2{margin:0;font-size:21px}
+    #vehicleForm{display:grid;grid-template-columns:1fr;gap:14px}
+    #vehicleForm label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#e9edf3;font-size:13px;font-weight:700}
+    #vehicleForm input:not([type=checkbox]),#vehicleForm select,#vehicleForm textarea{width:100%;min-width:0;min-height:44px;padding:11px 12px;border:1px solid #465365;border-radius:9px;background:#202a37;color:#fff;font:inherit;font-size:16px;outline:none}
+    #vehicleForm textarea{min-height:105px;resize:vertical}
+    #vehicleForm input:focus,#vehicleForm select:focus,#vehicleForm textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 2px #ffd00030}
+    #vehicleForm input[type=file]{padding:9px;background:#182331;font-size:13px}
+    #vehicleForm .form-wide{grid-column:1/-1}
+    #vehicleForm .form-check{display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px;background:#1b2633;border:1px solid #344253;border-radius:9px;line-height:1.4}
+    #vehicleForm .form-check input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--yellow)}
+    #vehicleForm .action{width:100%;min-height:48px}
+    #formMessage{margin:0}
+    @media(min-width:650px){#publishModal{left:50%;right:auto;width:min(680px,calc(100% - 32px));transform:translateX(-50%);padding:22px}#vehicleForm{grid-template-columns:1fr 1fr;gap:15px}}
+
   </style>
 </head>
 <body>
@@ -171,18 +189,18 @@
     </div></div>
   </main>
 
-  <section id="publishModal" style="display:none;position:fixed;z-index:50;inset:12px 10px 85px;overflow:auto;background:#101720;border:2px solid #ffd000;border-radius:16px;padding:16px;box-shadow:0 10px 40px #000">
+  <section id="publishModal" style="display:none;position:fixed;z-index:50">
     <div class="section-head"><h2>Publicar vehículo</h2><button type="button" class="action dark" id="closePublish">Cerrar ✕</button></div>
-    <form id="vehicleForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <form id="vehicleForm">
       <label>Tipo de vehículo<select name="tipo_vehiculo" required><option value="">Seleccionar</option><option value="AUTOMÓVILES">Automóvil</option><option value="MOTOCICLETAS">Motocicleta</option><option value="CAMIONETAS">Camioneta</option><option value="BUSES">Bus</option><option value="CAMIONES">Camión</option><option value="OTROS">Otro</option></select></label>
       <label>Marca<input name="marca" required></label><label>Modelo<input name="modelo" required></label><label>Año<input name="anio" type="number" min="1900" max="2027" required></label>
-      <label>Precio HNL<input name="precio_hnl" type="number" min="0" step="0.01" required></label><label>Descripción<textarea name="descripcion" required></textarea></label>
+      <label>Precio en lempiras<input name="precio_hnl" type="number" min="0" step="0.01" required></label><label class="form-wide">Descripción<textarea name="descripcion" required></textarea></label>
       <label>Foto frontal (obligatoria)<input name="foto_frontal" type="file" accept="image/*" required></label><label>Foto trasera<input name="foto_trasera" type="file" accept="image/*"></label>
       <label>Lateral izquierda<input name="foto_izquierda" type="file" accept="image/*"></label><label>Lateral derecha<input name="foto_derecha" type="file" accept="image/*"></label>
       <label>Departamento<input name="departamento" required></label><label>Municipio<input name="municipio" required></label>
       <label>WhatsApp<input name="whatsapp" type="tel" required></label><label>Contraseña para retirar<input name="password" type="password" minlength="6" required></label>
-      <label style="grid-column:1/-1"><input name="acepta_30_dias" type="checkbox" required> Acepto los 30 días de publicación.</label>
-      <button class="action" type="submit" id="sendVehicle">Publicar vehículo</button><p id="formMessage" style="grid-column:1/-1"></p>
+      <label class="form-check form-wide"><input name="acepta_30_dias" type="checkbox" required> Acepto que el anuncio estará publicado durante 30 días.</label>
+      <button class="action form-wide" type="submit" id="sendVehicle">Publicar vehículo</button><p class="form-wide" id="formMessage"></p>
     </form>
   </section>
 
