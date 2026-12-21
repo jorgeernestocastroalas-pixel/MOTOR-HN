@@ -238,12 +238,119 @@
 </head>
 <body>
 
-  <header class="top">
-    <div class="brand-art">
-      <div class="speedo" aria-hidden="true"></div>
-      <div class="car-line">MOTOR <span>HN</span></div>
-      <div class="tag">TU MUNDO AUTOMOTOR</div>
-    </div>
+  <header style="width:100%;max-width:480px;margin:0 auto 8px auto;background:#080c14;border-bottom:2px solid #facc15;overflow:hidden;line-height:0;">
+    <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://w3.org" role="img" aria-label="MOTOR HN - Tu mundo automotor">
+      <defs>
+        <!-- Degradado de fondo oscuro -->
+        <radialGradient id="bgGlow" cx="50%" cy="48%" r="55%">
+          <stop offset="0%" stop-color="#131d31"/>
+          <stop offset="100%" stop-color="#080c14"/>
+        </radialGradient>
+
+        <!-- Degradado amarillo a rojo del tacómetro -->
+        <linearGradient id="tachoGrad" x1="145" y1="95" x2="335" y2="95" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#facc15"/>
+          <stop offset="55%" stop-color="#f59e0b"/>
+          <stop offset="82%" stop-color="#ea580c"/>
+          <stop offset="100%" stop-color="#dc2626"/>
+        </linearGradient>
+
+        <!-- Degradado dorado para "HN" -->
+        <linearGradient id="hnGold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#eab308"/>
+        </linearGradient>
+
+        <!-- Brillo suave del tacómetro -->
+        <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <!-- Máscara para difuminar la bandera de cuadros a la derecha -->
+        <linearGradient id="flagFade" x1="295" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="45%" stop-color="#ffffff" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Fondo principal -->
+      <rect width="480" height="185" fill="url(#bgGlow)"/>
+
+      <!-- Bandera de cuadros de meta estilizada en el lado derecho -->
+      <g fill="url(#flagFade)" transform="skewX(-14) translate(335, 0)">
+        <rect x="0" y="0" width="26" height="24"/>
+        <rect x="52" y="0" width="26" height="24"/>
+        <rect x="104" y="0" width="26" height="24"/>
+        <rect x="156" y="0" width="26" height="24"/>
+
+        <rect x="26" y="24" width="26" height="24"/>
+        <rect x="78" y="24" width="26" height="24"/>
+        <rect x="130" y="24" width="26" height="24"/>
+
+        <rect x="0" y="48" width="26" height="24"/>
+        <rect x="52" y="48" width="26" height="24"/>
+        <rect x="104" y="48" width="26" height="24"/>
+        <rect x="156" y="48" width="26" height="24"/>
+
+        <rect x="26" y="72" width="26" height="24"/>
+        <rect x="78" y="72" width="26" height="24"/>
+        <rect x="130" y="72" width="26" height="24"/>
+
+        <rect x="0" y="96" width="26" height="24"/>
+        <rect x="52" y="96" width="26" height="24"/>
+        <rect x="104" y="96" width="26" height="24"/>
+        <rect x="156" y="96" width="26" height="24"/>
+
+        <rect x="26" y="120" width="26" height="24"/>
+        <rect x="78" y="120" width="26" height="24"/>
+        <rect x="130" y="120" width="26" height="24"/>
+      </g>
+
+      <!-- Arco del tacómetro segmentado -->
+      <g filter="url(#softGlow)">
+        <path d="M 155 96 A 86 78 0 0 1 325 96" fill="none" stroke="url(#tachoGrad)" stroke-width="11" stroke-dasharray="23 4.5" stroke-linecap="butt"/>
+        <!-- Borde exterior fino del tacómetro -->
+        <path d="M 148 96 A 93 85 0 0 1 332 96" fill="none" stroke="#facc15" stroke-width="1.2" stroke-opacity="0.55"/>
+      </g>
+
+      <!-- Marcas interiores del tacómetro -->
+      <g stroke="#fde047" stroke-width="1.6" stroke-opacity="0.8">
+        <line x1="173" y1="84" x2="180" y2="87"/>
+        <line x1="189" y1="62" x2="195" y2="67"/>
+        <line x1="214" y1="47" x2="217" y2="54"/>
+        <line x1="240" y1="42" x2="240" y2="50"/>
+        <line x1="266" y1="47" x2="263" y2="54"/>
+        <line x1="291" y1="62" x2="285" y2="67"/>
+        <line x1="307" y1="84" x2="300" y2="87"/>
+      </g>
+
+      <!-- Aguja del tacómetro apuntando hacia la zona alta -->
+      <polygon points="248,89 286,52 254,93" fill="#ffffff" filter="url(#softGlow)"/>
+
+      <!-- Silueta aerodinámica del vehículo deportivo -->
+      <!-- Techo y parabrisas fluido -->
+      <path d="M 134 94 C 154 91, 178 75, 214 75 C 244 75, 265 86, 286 91 C 314 93, 336 96, 352 104 C 334 101, 310 99, 282 98 C 245 97, 198 96, 134 94 Z" fill="#ffffff"/>
+      <!-- Línea de cintura / perfil lateral deportivo -->
+      <path d="M 142 101 C 175 99, 225 99, 275 101 C 306 102, 332 104, 348 107" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Paso de rueda delantero y trasero sugerido -->
+      <path d="M 152 106 A 22 14 0 0 1 186 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 294 106 A 22 14 0 0 1 328 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Título principal: MOTOR HN -->
+      <text x="240" y="143" text-anchor="middle" font-family="'Arial Black', 'Segoe UI', Impact, sans-serif" font-weight="900" font-style="italic" font-size="37" letter-spacing="1.5">
+        <tspan fill="#ffffff">MOTOR </tspan><tspan fill="url(#hnGold)">HN</tspan>
+      </text>
+
+      <!-- Líneas laterales y subtítulo: TU MUNDO AUTOMOTOR -->
+      <line x1="108" y1="162" x2="144" y2="162" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="240" y="166" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="11.5" letter-spacing="3.2">TU MUNDO AUTOMOTOR</text>
+      <line x1="336" y1="162" x2="372" y2="162" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
   </header>
 
   <main>
