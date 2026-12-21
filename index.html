@@ -303,7 +303,7 @@
         statusLine.textContent = "Conectado a MOTOR HN · " + (data.total || homeVehicles.length) + " vehículos disponibles";
       } catch (err) {
         grid.removeAttribute('aria-busy');
-        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos:  + esc(err.message) + '</div>';
+        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
         statusLine.textContent = "Error al consultar MOTOR HN";
       }
     }
