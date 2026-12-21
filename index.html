@@ -148,7 +148,13 @@
     #categoryPanel .icono-caja-glow{width:68px;height:56px;border-radius:14px;background:radial-gradient(circle,rgba(250,204,21,.24) 0%,rgba(250,204,21,.06) 100%);border:1px solid rgba(250,204,21,.32);box-shadow:0 0 18px rgba(250,204,21,.18);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
     #categoryPanel .icono-caja-glow svg{width:54px;height:42px;stroke:#facc15!important;stroke-width:1.8!important;stroke-linecap:round;stroke-linejoin:round}
     #categoryPanel .card-categoria-titulo{margin:0;font-size:14.5px;font-weight:700;color:#fff}
-/* AUTOMÓVILES: icono vectorial SVG Repo negro sobre botón blanco */
+/* CAMIONETAS: silueta SVG Repo negra sobre botón blanco */
+    #categoryPanel .card-categoria-item[data-category="CAMIONETAS"]{position:relative;background:#fff;border:1px solid #d7dbe0;border-radius:12px;color:#111820;overflow:hidden}
+    #categoryPanel .card-categoria-item[data-category="CAMIONETAS"]:before{content:"";position:absolute;inset:7px;border:2px solid #111;border-radius:7px;pointer-events:none}
+    #categoryPanel .card-categoria-item[data-category="CAMIONETAS"] .icono-caja-glow{width:82px;height:64px;background:#fff;border:0;box-shadow:none;margin-bottom:8px}
+    #categoryPanel .card-categoria-item[data-category="CAMIONETAS"] .icono-camioneta-real{display:inline-block;width:76px;height:54px;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("https://www.svgrepo.com/show/110155/car-side-view-black-shape.svg")}
+    #categoryPanel .card-categoria-item[data-category="CAMIONETAS"] .card-categoria-titulo{color:#111820}
+    /* AUTOMÓVILES: icono vectorial SVG Repo negro sobre botón blanco */
     #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"]{position:relative;background:#fff;border:1px solid #d7dbe0;border-radius:12px;color:#111820;overflow:hidden}
     #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"]:before{content:"";position:absolute;inset:7px;border:2px solid #111; border-radius:7px;pointer-events:none}
     #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"] .icono-caja-glow{width:82px;height:64px;background:#fff;border:0;box-shadow:none;margin-bottom:8px}
@@ -230,17 +236,7 @@
           <div class="grid-categorias-vehiculos">
             <button class="card-categoria-item" data-category="AUTOMÓVILES"><span class="icono-caja-glow"><span class="icono-auto-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">Automóviles</h3></button>
             <button class="card-categoria-item" data-category="MOTOCICLETAS"><span class="icono-caja-glow"><span class="icono-moto-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">Motocicletas</h3></button>
-            <button class="card-categoria-item" data-category="CAMIONETAS"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" fill="none">
-  <path d="M10.5 32H6.5a2 2 0 0 1-2-2v-6.5c0-.8.6-1.5 1.5-1.5h19v-7.5c0-1.1.9-2 2-2h13.5c1.3 0 2.5.6 3.3 1.6l5.2 6.4 8.2 1.6c1.4.3 2.3 1.5 2.3 2.9V30a2 2 0 0 1-2 2H53" fill="rgba(250, 204, 21, 0.12)"/>
-  <path d="M28.5 15.5h11l4 5h-15v-5z" fill="rgba(250, 204, 21, 0.18)"/>
-  <path d="M35 15.5v5"/>
-  <path d="M22 32h20"/>
-  <circle cx="16.5" cy="32.5" r="5" fill="#131b2b"/>
-  <circle cx="16.5" cy="32.5" r="2"/>
-  <circle cx="47.5" cy="32.5" r="5" fill="#131b2b"/>
-  <circle cx="47.5" cy="32.5" r="2"/>
-  <path d="M55.5 25.5h3"/>
-</svg></span><h3 class="card-categoria-titulo">Camionetas</h3></button>
+            <button class="card-categoria-item" data-category="CAMIONETAS"><span class="icono-caja-glow"><span class="icono-camioneta-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">Camionetas</h3></button>
             <button class="card-categoria-item" data-category="BUSES"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" fill="none">
   <path d="M11 32.5H7.5A2.5 2.5 0 0 1 5 30V14.5A3.5 3.5 0 0 1 8.5 11h44.2c1.7 0 3.2 1.1 3.6 2.8l2.4 9.2c.2.6.3 1.2.3 1.8V30a2.5 2.5 0 0 1-2.5 2.5H53" fill="rgba(250, 204, 21, 0.12)"/>
   <rect x="9" y="14.5" width="8" height="6.5" rx="1.2" fill="rgba(250, 204, 21, 0.18)"/>
