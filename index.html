@@ -37,11 +37,10 @@
     .category:active .category-icon{background:#5a4900}
     /* Seis accesos circulares: doble aro dorado, brillo cálido y símbolos blancos */
     .service-circle{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:0 1px;border:0;background:transparent;color:#fff;text-align:center;font-size:10px;line-height:1.15;font-weight:700}
-    .service-icon{position:relative;width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #d7dbe0;border-radius:50%;background:#fff;box-shadow:0 2px 7px #0005,inset 0 0 0 1px #fff}
-    .service-icon:before{content:"";position:absolute;inset:3px;border:1px solid #252a31;border-radius:50%;pointer-events:none}
-    .service-icon svg{position:relative;z-index:1;display:block;width:31px;height:31px;fill:none;stroke:#111820;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .service-icon{position:relative;width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1.5px solid #FFD700;border-radius:50%;background:#0A0A0A;box-shadow:0 0 7px #FFD70055,0 0 12px #D99B1828}
+    .service-icon svg{position:relative;z-index:1;display:block;width:31px;height:31px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
     
-    .service-circle:active .service-icon{background:#f1f2f4}
+    .service-circle:active .service-icon{background:#171717}
     @media(min-width:650px){.service-icon{width:62px;height:62px;flex-basis:62px}.service-icon svg{width:33px;height:33px}.service-circle{font-size:12px}}
     @media(max-width:370px){.service-icon{width:47px;height:47px;flex-basis:47px}.service-icon svg{width:25px;height:25px}.service-circle{font-size:9px}}
     .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 13px}
