@@ -132,7 +132,25 @@
     #formMessage{margin:0}
     @media(min-width:650px){#publishModal{left:0;right:0;width:100%;transform:none;padding:28px max(24px,calc((100% - 760px)/2))}#vehicleForm{grid-template-columns:1fr 1fr;gap:15px}}
 
-  </style>
+
+    /* Nueva presentación de la ventana modal de categorías */
+    #categoryPanel.category-modal{display:none;position:fixed;inset:0;z-index:70;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px;background:rgba(6,9,17,.88);backdrop-filter:blur(4px)}
+    #categoryPanel.category-modal.open{display:flex}
+    #categoryPanel .modal-tarjeta-vehiculos{position:relative;width:100%;max-width:400px;margin:auto;padding:38px 18px 22px;border:4px solid #fff;border-radius:26px;background:linear-gradient(180deg,#131b2b 0%,#0b101b 100%);box-shadow:0 20px 50px rgba(0,0,0,.75);color:#fff}
+    #categoryPanel .modal-btn-cerrar{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#cbd5e1;font-size:16px;display:flex;align-items:center;justify-content:center}
+    #categoryPanel .modal-header-vehiculos{text-align:center;margin-bottom:24px}
+    #categoryPanel .modal-header-vehiculos h2{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+    #categoryPanel .modal-header-vehiculos p{margin:0;font-size:13.5px;color:#cbd5e1}
+    #categoryPanel .grid-categorias-vehiculos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    #categoryPanel .card-categoria-item{position:relative;min-width:0;min-height:126px;padding:16px 8px;border:1.5px solid rgba(255,255,255,.85);border-radius:16px;background:linear-gradient(180deg,#1b2538 0%,#111827 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    #categoryPanel .card-categoria-item:active{transform:translateY(-2px);border-color:#facc15;box-shadow:0 8px 20px rgba(250,204,21,.18)}
+    #categoryPanel .icono-caja-glow{width:58px;height:54px;flex:0 0 54px;margin-bottom:12px;border:1px solid rgba(250,204,21,.28);border-radius:14px;background:radial-gradient(circle,rgba(250,204,21,.22),rgba(250,204,21,.06));box-shadow:0 0 18px rgba(250,204,21,.16);display:flex;align-items:center;justify-content:center;color:#facc15}
+    #categoryPanel .icono-caja-glow svg{width:34px;height:34px;stroke:#facc15;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    #categoryPanel .card-categoria-titulo{margin:0;font-size:14px;font-weight:700;color:#fff}
+    #categoryPanel .category-back-head{position:static;margin:18px 0 0;padding:12px 0 0;border-top:1px solid #344253;border-bottom:0;background:transparent}
+    #categoryPanel .category-back-head button{width:100%;border:1px solid #596779;border-radius:9px;padding:10px 13px;background:#202b38;color:#fff;font-weight:800}
+    @media(max-width:370px){#categoryPanel.category-modal{padding:12px}#categoryPanel .modal-tarjeta-vehiculos{padding:36px 12px 16px}#categoryPanel .grid-categorias-vehiculos{gap:9px}#categoryPanel .card-categoria-item{min-height:112px;padding:12px 6px}}
+\n  </style>
 </head>
 <body>
   <!-- ADSTERRA HEADER 728x90 -->
@@ -195,15 +213,22 @@
       <div id="vehicleGrid" class="vehicle-grid">
         <div class="empty">Aquí aparecerán las cuatro publicaciones más recientes y disponibles de MOTOR HN.</div>
       </div>
-      <div id="categoryPanel" class="overlay-modal">
-        <div class="overlay-head"><button type="button" id="categoryBack">‹ Volver</button></div><h2>ELIGE UNA CATEGORÍA</h2>
-        <div class="categories">
-          <button data-category="AUTOMÓVILES"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Automóviles</span></button>
-          <button data-category="MOTOCICLETAS"><svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="15" cy="35" r="7"/><circle cx="49" cy="35" r="7"/><path d="M15 35l12-17 10 17H15l9-13h12l8 13M27 18h-7m14 0h7"/></svg><span>Motocicletas</span></button>
-          <button data-category="CAMIONETAS"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 29h54v10H5zM12 29V13h29v16M41 20h11l7 9M18 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm31 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Camionetas</span></button>
-          <button data-category="BUSES"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="11" y="5" width="42" height="38" rx="5"/><path d="M16 11h32v17H16zM18 34h4m20 0h4M18 5v-2m28 2v-2"/></svg><span>Buses</span></button>
-          <button data-category="CAMIONES"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 10h32v27H5zM37 20h12l10 10v7H37zM14 42a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm36 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Camiones</span></button>
-          <button data-category="OTROS"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 5l23 38H9zM32 18v11m0 7v1"/></svg><span>Otros transportes</span></button>
+      <div id="categoryPanel" class="overlay-modal category-modal">
+        <div class="modal-tarjeta-vehiculos">
+          <button type="button" class="modal-btn-cerrar" id="closeCategoryPanel" aria-label="Cerrar">✕</button>
+          <div class="modal-header-vehiculos">
+            <h2>ELIGE UNA CATEGORÍA</h2>
+            <p>¿Qué tipo de vehículo buscas hoy?</p>
+          </div>
+          <div class="grid-categorias-vehiculos">
+            <button class="card-categoria-item" data-category="AUTOMÓVILES"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg></span><h3 class="card-categoria-titulo">Automóviles</h3></button>
+            <button class="card-categoria-item" data-category="MOTOCICLETAS"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="15" cy="35" r="7"/><circle cx="49" cy="35" r="7"/><path d="M15 35l12-17 10 17H15l9-13h12l8 13M27 18h-7m14 0h7"/></svg></span><h3 class="card-categoria-titulo">Motocicletas</h3></button>
+            <button class="card-categoria-item" data-category="CAMIONETAS"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 29h54v10H5zM12 29V13h29v16M41 20h11l7 9M18 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm31 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg></span><h3 class="card-categoria-titulo">Camionetas</h3></button>
+            <button class="card-categoria-item" data-category="BUSES"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="11" y="5" width="42" height="38" rx="5"/><path d="M16 11h32v17H16zM18 34h4m20 0h4M18 5v-2m28 2v-2"/></svg></span><h3 class="card-categoria-titulo">Buses</h3></button>
+            <button class="card-categoria-item" data-category="CAMIONES"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 10h32v27H5zM37 20h12l10 10v7H37zM14 42a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm36 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg></span><h3 class="card-categoria-titulo">Camiones</h3></button>
+            <button class="card-categoria-item" data-category="OTROS"><span class="icono-caja-glow"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 5l23 38H9zM32 18v11m0 7v1"/></svg></span><h3 class="card-categoria-titulo">Otros transportes</h3></button>
+          </div>
+          <div class="overlay-head category-back-head"><button type="button" id="categoryBack">‹ Volver</button></div>
         </div>
       </div>
       <div id="vehicleBrowse" class="overlay-modal" aria-live="polite">
