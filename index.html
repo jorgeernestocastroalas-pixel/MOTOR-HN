@@ -349,6 +349,14 @@
       background-size: contain;
     }
 
+
+    /* Ajuste final de separación: logo, servicios, banner y feed */
+    header{margin-bottom:0!important}
+    main{padding-top:0!important}
+    .servicios-carousel-wrapper{margin:5px auto 7px!important}
+    .banner-publicar-vehiculo{margin:7px auto 12px!important}
+    .ico-megafono{display:flex!important;align-items:center;justify-content:center;width:46px;height:46px;min-width:46px;flex:0 0 46px;visibility:visible!important;opacity:1!important}
+    .ico-megafono svg{display:block;width:46px;height:46px;flex:0 0 46px;overflow:visible}
   </style>
 </head>
 <body>
@@ -486,7 +494,7 @@
 
     <section class="banner-publicar-vehiculo" aria-label="Publicar vehículo">
       <div class="banner-publicar-info">
-        <span class="ico-megafono" aria-hidden="true"></span>
+        <span class="ico-megafono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#FFFFFF" d="M3 10v4c0 .6.4 1 1 1h2l2.5 4.5c.3.5.9.7 1.4.4l1.3-.8c.5-.3.6-.9.3-1.4L9.8 15H11l8 3.5c.7.3 1.5-.2 1.5-1v-11c0-.8-.8-1.3-1.5-1L11 9H4c-.6 0-1 .4-1 1z"/><path fill="#FACC15" d="m22 9.5 1.8-1.2-.8-1.3-1.8 1.2.8 1.3zm0 5 1.8 1.2-.8 1.3-1.8-1.2.8-1.3z"/></svg></span>
         <div class="banner-publicar-text"><h3>¡Registra tu vehículo gratis!</h3><p>Haz que más personas lo encuentren en MOTOR HN.</p></div>
       </div>
       <button type="button" class="btn-publicar-ahora" id="publishBtn">Registrar</button>
