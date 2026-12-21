@@ -14,12 +14,12 @@
     .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;pointer-events:none;will-change:transform}
     .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
     .ad-inner iframe{display:block;width:728px!important;height:90px!important;max-width:none!important}
-    #adsterra-home-header{top:env(safe-area-inset-top,0px);animation:headerTab 60s ease-in-out infinite}
-    #adsterra-home-footer{bottom:calc(64px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;animation:footerTab 60s ease-in-out 8s infinite}
-    @keyframes headerTab{0%,11.67%,100%{visibility:hidden;translate:0 -110%}1.67%,10%{visibility:visible;translate:0 0}}
-    @keyframes footerTab{0%,11.67%,100%{visibility:hidden;translate:0 110%}1.67%,10%{visibility:visible;translate:0 0}}
-    @media(min-width:600px){.ad-slot{height:54px}.ad-inner{transform:scale(.6)}#adsterra-home-footer{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
-    @media(min-width:900px){.ad-slot{height:68px}.ad-inner{transform:scale(.76)}#adsterra-home-footer{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+    #adsterra-home-header{top:env(safe-area-inset-top,0px);animation:headerTab 30s ease-in-out infinite}
+    #adsterra-home-footer{bottom:calc(64px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;animation:footerTab 30s ease-in-out 8s infinite}
+    @keyframes headerTab{0%,3.33%,100%{visibility:hidden;translate:0 -110%}3.34%,20%{visibility:visible;translate:0 0}}
+    @keyframes footerTab{0%,3.33%,100%{visibility:hidden;translate:0 110%}3.34%,20%{visibility:visible;translate:0 0}}
+    @media(min-width:600px){.ad-slot{height:54px}.ad-inner{transform:scale(.6)}.detail-ad-slot{height:54px}.detail-ad-slot .ad-inner{transform:scale(.6)}#adsterra-home-footer{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
+    @media(min-width:900px){.ad-slot{height:68px}.ad-inner{transform:scale(.76)}.detail-ad-slot{height:68px}.detail-ad-slot .ad-inner{transform:scale(.76)}#adsterra-home-footer{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
     .ad-slot.footer-ad{margin-top:0}
     .top{position:relative;overflow:hidden;padding:22px 16px 20px;text-align:center;background:radial-gradient(ellipse at 50% 8%,#164b80 0,#0b1b30 42%,#080b10 78%);border-bottom:3px solid var(--yellow)}
     .top:before,.top:after{content:"";position:absolute;left:-8%;right:-8%;height:3px;background:linear-gradient(90deg,transparent,#087ce2,#fff,#087ce2,transparent);transform:rotate(-9deg);opacity:.75}
@@ -93,12 +93,12 @@
     .vehicle-info .more-info{margin-top:10px;width:100%;border:0;border-radius:8px;padding:10px;background:#142b42;color:#fff;font-weight:900}
     .detail-photo{width:100%;max-height:42vh;object-fit:contain;background:#05080d;border-radius:10px}
     .detail-content{max-width:720px;margin:0 auto}
-    .detail-ad-slot{width:320px;height:50px;max-width:100%;margin:20px auto 12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .detail-ad-slot iframe{width:320px!important;height:50px!important;max-width:none!important;border:0}
+    .detail-ad-slot{width:100%;height:38px;margin:20px auto 12px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+    .detail-ad-slot .ad-inner{transform:scale(.42)}.detail-ad-slot iframe{width:728px!important;height:90px!important;max-width:none!important;border:0}
     .detail-content h2{margin:12px 0}.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.detail-gallery img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#05080d}.detail-contact{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.detail-contact a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:12px;font-weight:900}.whatsapp-action{background:#18c65b;color:#06140a}.detail-code{color:#aeb9c7;font-size:12px;margin-top:4px}
     .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
-    .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:10px 0}
-    .detail-meta{color:#aeb9c7;font-size:13px;line-height:1.7}
+    .detail-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}.detail-summary .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:0}.detail-summary .detail-type{font-size:12px;color:#aeb9c7;margin-top:4px}.detail-summary .whatsapp-action{flex:0 0 auto;text-decoration:none;border:0;border-radius:8px;padding:10px 13px;font-weight:900}
+    .detail-meta{color:#aeb9c7;font-size:13px;line-height:1.7}body.detail-open .ad-slot{visibility:hidden!important;animation:none!important}
     .loading-dots{display:flex;justify-content:center;gap:6px;padding:22px}
     .loading-dots i{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:dotPulse 1s infinite ease-in-out}
     .loading-dots i:nth-child(2){animation-delay:.15s}.loading-dots i:nth-child(3){animation-delay:.3s}
@@ -209,10 +209,10 @@
       <div id="vehicleDetailModal" class="overlay-modal">
         <div class="overlay-head"><button type="button" id="closeVehicleDetail">‹ Volver</button><strong>Información del vehículo</strong></div>
         <div id="vehicleDetailContent" class="detail-content"></div>
-        <div class="detail-ad-slot" aria-label="Publicidad">
-          <script>atOptions = {'key':'f0790f0b6da44120e1c6c4bc8bcb72bb','format':'iframe','height':50,'width':320,'params':{}};</script>
+        <div class="detail-ad-slot" aria-label="Publicidad"><div class="ad-inner">
+          <script>atOptions = {'key':'f0790f0b6da44120e1c6c4bc8bcb72bb','format':'iframe','height':90,'width':728,'params':{}};</script>
           <script data-cfasync="false" src="https://bicea.org/22/f0790f0b6da44120e1c6c4bc8bcb72bb"></script>
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -288,7 +288,7 @@
     }
     function renderHomeRotation(){if(!homeVehicles.length)return;const groups=Math.ceil(homeVehicles.length/4);const group=Math.floor(Date.now()/5000)%groups;showVehicles(homeVehicles.slice(group*4,group*4+4),grid);}
     async function loadVehicles(params = {}) {
-      grid.innerHTML = '<div class="empty">Cargando publicaciones…</div>';
+      if (params.type) grid.setAttribute('aria-busy','true');
       try {
         const data = await apiGet("vehicles",params);
         if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
@@ -300,9 +300,11 @@
           renderHomeRotation();
           homeRotationTimer = homeVehicles.length > 4 ? setInterval(renderHomeRotation,5000) : null;
         }
+        grid.removeAttribute('aria-busy');
         statusLine.textContent = "Conectado a MOTOR HN · " + (data.total || homeVehicles.length) + " vehículos disponibles";
       } catch (err) {
-        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
+        grid.removeAttribute('aria-busy');
+        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos:  + esc(err.message) + '</div>';
         statusLine.textContent = "Error al consultar MOTOR HN";
       }
     }
@@ -318,19 +320,20 @@
     const browseFeed = document.getElementById("browseFeed");
     const vehicleDetailModal = document.getElementById("vehicleDetailModal");
     const vehicleDetailContent = document.getElementById("vehicleDetailContent");
-    document.getElementById("closeVehicleDetail").addEventListener("click",()=>vehicleDetailModal.classList.remove("open"));
+    document.getElementById("closeVehicleDetail").addEventListener("click",()=>{vehicleDetailModal.classList.remove("open");document.body.classList.remove("detail-open");});
     function openVehicleDetail(v) {
       const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).join(" ");
       const photos = [v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL,v.FOTO_FRONTAL_URL,v.FOTO_TRASERA_URL,v.FOTO_LATERAL_IZQUIERDA_URL || v.FOTO_IZQUIERDA_URL].filter((url,index,array)=>url && array.indexOf(url)===index);
       const gallery = photos.length ? '<div class="detail-gallery">' + photos.map((url,i)=>'<img loading="lazy" src="'+esc(url)+'" alt="'+esc(title)+' · fotografía '+(i+1)+'">').join('') + '</div>' : '';
       const phone = String(v.WHATSAPP || v.TELEFONO_WHATSAPP || v.TELEFONO || '').replace(/[^0-9]/g,'');
-      const whatsapp = phone ? '<div class="detail-contact"><a class="whatsapp-action" href="https://wa.me/'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp</a></div>' : '';
+      const whatsapp = phone ? '<a class="whatsapp-action" href="https://wa.me/'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp</a>' : '';
       const code = vehicleCode(v);
       vehicleDetailContent.innerHTML = gallery + '<h2>' + esc(title || "Vehículo") + '</h2>' + (code ? '<div class="detail-code">'+esc(code)+'</div>' : '') +
-        '<div class="detail-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div>' +
+        '<div class="detail-summary"><div><div class="detail-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div><div class="detail-type">' + esc(v.TIPO_VEHICULO || v.TIPO || "Vehículo") + '</div></div>' + whatsapp + '</div>' +
         '<div class="detail-meta">Ubicación: ' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '<br>Marca: '+esc(v.MARCA||'—')+' · Modelo: '+esc(v.MODELO||'—')+' · Año: '+esc(v["AÑO"]||v.ANIO||'—')+'</div>' +
-        '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>' + whatsapp;
+        '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>';
       vehicleDetailModal.classList.add("open");
+      document.body.classList.add("detail-open");
       vehicleDetailModal.scrollTop = 0;
     }
     let browseLevel = "closed";
