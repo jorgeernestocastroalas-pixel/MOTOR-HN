@@ -64,6 +64,7 @@
     .publish-copy strong{display:block;color:var(--yellow);font-size:clamp(15px,4vw,22px);font-style:italic;font-weight:1000}
     .publish-copy span{display:block;margin-top:3px;font-size:12px;font-weight:800}
     .publish-banner .action{white-space:nowrap;padding:11px 13px;font-size:12px}
+    .vehicle-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 4px}.vehicle-stat{padding:13px 10px;border:1px solid #46566a;border-radius:12px;background:linear-gradient(145deg,#1d2b3b,#101720);text-align:center}.vehicle-stat strong{display:block;color:var(--yellow);font-size:22px;font-weight:1000}.vehicle-stat span{display:block;margin-top:5px;color:#e5eaf0;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.4px}
     .services{margin-top:26px}
     .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .service{padding:11px 5px;border:1px solid #384655;border-radius:10px;background:linear-gradient(145deg,#202b38,#111720);color:#fff;font-size:11px;font-weight:900}
@@ -82,8 +83,8 @@
     .overlay-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 14px;background:#0b111b;border-bottom:1px solid #344253;margin-bottom:14px}
     .overlay-head button{flex:0 0 auto;border:1px solid #596779;background:#202b38;color:#fff;border-radius:9px;padding:10px 13px;font-weight:800}
     .overlay-head strong{font-size:16px;text-align:right;margin-left:auto;text-transform:uppercase;letter-spacing:.3px}
-    #categoryPanel{padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px));z-index:70}
-    #categoryPanel h2{text-align:center;font-size:20px;letter-spacing:1px;margin:8px 0 20px}
+    #categoryPanel{padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px));z-index:70}
+    #categoryPanel .overlay-head{margin-bottom:12px}#categoryPanel h2{text-align:center;font-size:20px;letter-spacing:1px;margin:8px 0 20px}
     #categoryPanel .categories{min-height:calc(100dvh - 125px);align-content:center}
     @media(max-width:380px){.categories{gap:9px}.categories button{min-height:125px;padding:12px 8px;font-size:13px}.categories button svg{width:52px;height:44px}}
     .overlay-modal .vehicle-grid{padding-bottom:20px}
@@ -195,7 +196,7 @@
         <div class="empty">Aquí aparecerán las cuatro publicaciones más recientes y disponibles de MOTOR HN.</div>
       </div>
       <div id="categoryPanel" class="overlay-modal">
-        <h2>ELIGE UNA CATEGORÍA</h2>
+        <div class="overlay-head"><button type="button" id="categoryBack">‹ Volver</button><strong>ELIGE UNA CATEGORÍA</strong></div><h2>ELIGE UNA CATEGORÍA</h2>
         <div class="categories">
           <button data-category="AUTOMÓVILES"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 30l4-13c1-3 3-5 7-5h28c4 0 6 2 8 5l4 13v9H7z"/><path d="M14 17h36M5 29h54M16 39a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm32 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg><span>Automóviles</span></button>
           <button data-category="MOTOCICLETAS"><svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="15" cy="35" r="7"/><circle cx="49" cy="35" r="7"/><path d="M15 35l12-17 10 17H15l9-13h12l8 13M27 18h-7m14 0h7"/></svg><span>Motocicletas</span></button>
@@ -225,6 +226,8 @@
       <div class="publish-copy"><strong>Publica tu vehículo</strong><span>¡Es fácil, rápido y gratis!</span></div>
       <button class="action" id="publishBtn">✎ Publicar ahora</button>
     </section>
+
+    <section class="vehicle-stats" aria-label="Estadísticas de vehículos"><div class="vehicle-stat"><strong id="publishedCount">—</strong><span>Vehículos publicados</span></div><div class="vehicle-stat"><strong>— —</strong><span>Vehículos vendidos</span></div></section>
 
     <p class="status" id="connectionStatus">Diseño de portada · conexión de datos pendiente</p>
 
@@ -305,7 +308,8 @@
           homeRotationTimer = homeVehicles.length > 4 ? setInterval(renderHomeRotation,5000) : null;
         }
         grid.removeAttribute('aria-busy');
-        statusLine.textContent = "Conectado a MOTOR HN · " + (data.total || homeVehicles.length) + " vehículos disponibles";
+        statusLine.textContent = "Conectado a MOTOR HN · " + (data.total ?? homeVehicles.length) + " vehículos disponibles";
+        document.getElementById("publishedCount").textContent = data.total ?? homeVehicles.length;
       } catch (err) {
         grid.removeAttribute('aria-busy');
         grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
@@ -316,7 +320,8 @@
     function closePublish() { modal.style.display = "none"; }
     document.getElementById("publishBtn").addEventListener("click",openPublish);
     document.getElementById("closePublish").addEventListener("click",closePublish);
-    document.getElementById("viewAllBtn").addEventListener("click",() => categoryPanel.classList.add("open"));
+    document.getElementById("viewAllBtn").addEventListener("click",() => {categoryPanel.classList.add("open");history.pushState({motorOverlay:"categories"},"","#categorias");});
+    document.getElementById("categoryBack").addEventListener("click",()=>{if(history.state && history.state.motorOverlay)history.back();else categoryPanel.classList.remove("open");});
     const vehicleBrowse = document.getElementById("vehicleBrowse");
     const browseTitle = document.getElementById("browseTitle");
     const browseChoices = document.getElementById("browseChoices");
@@ -355,7 +360,7 @@
     function showDepartments() {
       browseLevel = "departments";
       selectedDepartment = "";
-      browseTitle.textContent = "DEPARTAMENTOS · " + selectedType;
+      browseTitle.textContent = "DEPARTAMENTOS";
       browseChoices.innerHTML = "";
       browseFeed.innerHTML = "";
       const departments = [...new Map(categoryVehicles.map(v => {const raw=String(v.DEPARTAMENTO || "").trim();return [norm(raw),raw.toLocaleUpperCase("es-HN")];}).filter(([key])=>key)).values()].sort((a,b)=>a.localeCompare(b,"es"));
@@ -390,6 +395,7 @@
         }));
       });
     }
+    window.addEventListener("popstate",()=>{if(vehicleBrowse.classList.contains("open")){vehicleBrowse.classList.remove("open");categoryPanel.classList.add("open");}else if(categoryPanel.classList.contains("open"))categoryPanel.classList.remove("open");else if(vehicleDetailModal.classList.contains("open")){vehicleDetailModal.classList.remove("open");document.body.classList.remove("detail-open");}else if(modal.style.display==="block")closePublish();});
     browseBack.addEventListener("click",()=>{
       if (browseLevel === "municipalities") showDepartments();
       else if (browseLevel === "feed") showMunicipalities(selectedDepartment);
@@ -401,6 +407,7 @@
     });
     document.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click",async () => {
       selectedType = button.dataset.category;
+      history.pushState({motorOverlay:"browse"},"","#departamentos");
       categoryPanel.classList.remove("open");
       vehicleBrowse.classList.add("open");
       browseTitle.textContent = "Departamentos";
