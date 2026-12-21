@@ -80,6 +80,27 @@
     .browse-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
     .browse-list button{padding:13px 10px;border:1px solid #435365;border-radius:9px;background:#202b38;color:#fff;text-align:left;font-weight:800}
     .browse-list button small{display:block;margin-top:5px;color:#b7c2cf;font-size:11px;font-weight:500}
+
+    .overlay-modal{display:none;position:fixed;inset:0;z-index:60;background:#0b111b;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}
+    .overlay-modal.open{display:block}
+    .overlay-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:8px 0 14px;background:#0b111b;border-bottom:1px solid #344253;margin-bottom:14px}
+    .overlay-head button{border:1px solid #596779;background:#202b38;color:#fff;border-radius:9px;padding:10px 13px;font-weight:800}
+    .overlay-head strong{font-size:18px}
+    .overlay-modal .browse-list{grid-template-columns:1fr}
+    .overlay-modal .vehicle-grid{padding-bottom:20px}
+    .vehicle{display:flex;flex-direction:column}
+    .vehicle-info{display:flex;flex-direction:column;flex:1}
+    .vehicle-info .more-info{margin-top:10px;width:100%;border:0;border-radius:8px;padding:10px;background:#142b42;color:#fff;font-weight:900}
+    .detail-photo{width:100%;max-height:42vh;object-fit:contain;background:#05080d;border-radius:10px}
+    .detail-content{max-width:720px;margin:0 auto}
+    .detail-content h2{margin:12px 0}
+    .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
+    .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:10px 0}
+    .detail-meta{color:#aeb9c7;font-size:13px;line-height:1.7}
+    .loading-dots{display:flex;justify-content:center;gap:6px;padding:22px}
+    .loading-dots i{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:dotPulse 1s infinite ease-in-out}
+    .loading-dots i:nth-child(2){animation-delay:.15s}.loading-dots i:nth-child(3){animation-delay:.3s}
+    @keyframes dotPulse{0%,80%,100%{opacity:.25;transform:scale(.75)}40%{opacity:1;transform:scale(1)}}
     .nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#080b10;border-top:1px solid #3a4654;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #0008}
     .nav button{border:0;background:transparent;color:#d3d9e1;font-size:10px;font-weight:800;padding:5px 2px}
     .nav button span{display:block;font-size:21px;margin-bottom:3px}
@@ -178,9 +199,14 @@
           <button data-category="OTROS">🚜 Otros transportes</button>
         </div>
       </div>
-      <div id="vehicleBrowse" class="accordion" aria-live="polite">
-        <div class="browse-head"><button type="button" id="browseBack">‹ Volver</button><strong id="browseTitle">Departamentos</strong></div>
+      <div id="vehicleBrowse" class="overlay-modal" aria-live="polite">
+        <div class="overlay-head"><button type="button" id="browseBack">‹ Volver</button><strong id="browseTitle">Departamentos</strong></div>
         <div id="browseChoices" class="browse-list"></div>
+        <div id="browseFeed" class="vehicle-grid"></div>
+      </div>
+      <div id="vehicleDetailModal" class="overlay-modal">
+        <div class="overlay-head"><button type="button" id="closeVehicleDetail">‹ Volver</button><strong>Información del vehículo</strong></div>
+        <div id="vehicleDetailContent" class="detail-content"></div>
       </div>
     </section>
 
@@ -241,13 +267,14 @@
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }
-    function showVehicles(items) {
-      if (!items.length) { grid.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
-      grid.innerHTML = items.map(v => {
+    function showVehicles(items, target = grid) {
+      if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
+      target.innerHTML = items.map((v,index) => {
         const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_FRONTAL_URL;
-        const title = [v.MARCA,v.MODELO,v["AÑO"]].filter(Boolean).map(esc).join(" ");
-        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div></div></article>';
+        const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
+        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button></div></article>';
       }).join("");
+      target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
     }
     async function loadVehicles(params = {}) {
       grid.innerHTML = '<div class="empty">Cargando publicaciones…</div>';
@@ -270,6 +297,20 @@
     const browseTitle = document.getElementById("browseTitle");
     const browseChoices = document.getElementById("browseChoices");
     const browseBack = document.getElementById("browseBack");
+    const browseFeed = document.getElementById("browseFeed");
+    const vehicleDetailModal = document.getElementById("vehicleDetailModal");
+    const vehicleDetailContent = document.getElementById("vehicleDetailContent");
+    document.getElementById("closeVehicleDetail").addEventListener("click",()=>vehicleDetailModal.classList.remove("open"));
+    function openVehicleDetail(v) {
+      const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_FRONTAL_URL;
+      const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).join(" ");
+      vehicleDetailContent.innerHTML = (photo ? '<img class="detail-photo" src="' + esc(photo) + '" alt="' + esc(title) + '">' : '') +
+        '<h2>' + esc(title || "Vehículo") + '</h2><div class="detail-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div>' +
+        '<div class="detail-meta">Ubicación: ' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div>' +
+        '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>';
+      vehicleDetailModal.classList.add("open");
+      vehicleDetailModal.scrollTop = 0;
+    }
     let browseLevel = "closed";
     let selectedType = "";
     let selectedDepartment = "";
@@ -287,6 +328,7 @@
       selectedDepartment = "";
       browseTitle.textContent = "Departamentos con " + selectedType.toLocaleLowerCase("es-HN");
       browseChoices.innerHTML = "";
+      browseFeed.innerHTML = "";
       const departments = [...new Set(categoryVehicles.map(v => String(v.DEPARTAMENTO || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
       if (!departments.length) {
         browseChoices.innerHTML = '<div class="empty">Todavía no hay publicaciones disponibles en esta categoría.</div>';
@@ -302,6 +344,7 @@
       selectedDepartment = department;
       browseTitle.textContent = department;
       browseChoices.innerHTML = "";
+      browseFeed.innerHTML = "";
       const municipalities = [...new Set(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department)).map(v => String(v.MUNICIPIO || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
       if (!municipalities.length) {
         browseChoices.innerHTML = '<div class="empty">No hay municipios con publicaciones disponibles.</div>';
@@ -313,8 +356,8 @@
           browseLevel = "feed";
           browseTitle.textContent = muni + ", " + department;
           browseChoices.innerHTML = "";
-          showVehicles(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department) && norm(v.MUNICIPIO) === norm(muni)));
-          grid.scrollIntoView({behavior:"smooth",block:"start"});
+          showVehicles(categoryVehicles.filter(v => norm(v.DEPARTAMENTO) === norm(department) && norm(v.MUNICIPIO) === norm(muni)),browseFeed);
+          browseFeed.scrollIntoView({behavior:"smooth",block:"start"});
         }));
       });
     }
@@ -325,15 +368,15 @@
         browseLevel = "closed";
         vehicleBrowse.classList.remove("open");
         categoryPanel.classList.add("open");
-        loadVehicles();
       }
     });
     document.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click",async () => {
       selectedType = button.dataset.category;
       categoryPanel.classList.remove("open");
       vehicleBrowse.classList.add("open");
-      browseTitle.textContent = "Buscando departamentos…";
-      browseChoices.innerHTML = '<div class="empty">Cargando vehículos disponibles…</div>';
+      browseTitle.textContent = "Departamentos";
+      browseChoices.innerHTML = '<div class="loading-dots" aria-label="Cargando"><i></i><i></i><i></i></div>';
+      browseFeed.innerHTML = "";
       grid.innerHTML = "";
       try {
         const data = await apiGet("vehicles",{type:selectedType});
@@ -344,7 +387,7 @@
         browseTitle.textContent = "No se pudo cargar";
         browseChoices.innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
       }
-      vehicleBrowse.scrollIntoView({behavior:"smooth",block:"start"});
+      vehicleBrowse.scrollTop = 0;
     }));
     document.querySelectorAll("[data-service]").forEach(button => button.addEventListener("click",async () => {
       try {
