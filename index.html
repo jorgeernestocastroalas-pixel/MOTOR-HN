@@ -274,7 +274,10 @@
       return r.json();
     }
     let homeVehicles = [];
-    let homeRotationTimer = null;\n    function vehicleCode(v){return String(v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}\n    function codeNumber(v){const m=vehicleCode(v).match(/(\\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}\n    function showVehicles(items, target = grid) {
+    let homeRotationTimer = null;
+    function vehicleCode(v){return String(v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}
+    function codeNumber(v){const m=vehicleCode(v).match(/(\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}
+    function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
         const photo = v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL;
