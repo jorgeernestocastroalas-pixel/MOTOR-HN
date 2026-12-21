@@ -273,7 +273,8 @@
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }
-    let homeVehicles = [];\n    let homeRotationTimer = null;\n    function vehicleCode(v){return String(v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}\n    function codeNumber(v){const m=vehicleCode(v).match(/(\\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}\n    function showVehicles(items, target = grid) {
+    let homeVehicles = [];
+    let homeRotationTimer = null;\n    function vehicleCode(v){return String(v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}\n    function codeNumber(v){const m=vehicleCode(v).match(/(\\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}\n    function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
         const photo = v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL;
@@ -282,13 +283,21 @@
       }).join("");
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
     }
-    function renderHomeRotation(){if(!homeVehicles.length)return;const groups=Math.ceil(homeVehicles.length/4);const group=Math.floor(Date.now()/5000)%groups;showVehicles(homeVehicles.slice(group*4,group*4+4),grid);}\n    async function loadVehicles(params = {}) {
+    function renderHomeRotation(){if(!homeVehicles.length)return;const groups=Math.ceil(homeVehicles.length/4);const group=Math.floor(Date.now()/5000)%groups;showVehicles(homeVehicles.slice(group*4,group*4+4),grid);}
+    async function loadVehicles(params = {}) {
       grid.innerHTML = '<div class="empty">Cargando publicaciones…</div>';
       try {
         const data = await apiGet("vehicles",params);
         if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
-        showVehicles(data.vehicles || []);
-        statusLine.textContent = "Conectado a MOTOR HN · " + (data.total || 0) + " vehículos disponibles";
+        if (params.type) {
+          showVehicles(data.vehicles || []);
+        } else {
+          homeVehicles = (data.vehicles || []).slice().sort((a,b)=>codeNumber(a)-codeNumber(b));
+          if (homeRotationTimer) clearInterval(homeRotationTimer);
+          renderHomeRotation();
+          homeRotationTimer = homeVehicles.length > 4 ? setInterval(renderHomeRotation,5000) : null;
+        }
+        statusLine.textContent = "Conectado a MOTOR HN · " + (data.total || homeVehicles.length) + " vehículos disponibles";
       } catch (err) {
         grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
         statusLine.textContent = "Error al consultar MOTOR HN";
