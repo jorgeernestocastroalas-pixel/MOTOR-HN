@@ -14,9 +14,9 @@
     .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;pointer-events:none;will-change:transform}
     .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
     .ad-inner iframe{display:block;width:728px!important;height:90px!important;max-width:none!important}
-    #adsterra-home-header{top:env(safe-area-inset-top,0px);animation:headerTab 30s linear infinite}
+    #adsterra-home-header{top:env(safe-area-inset-top,0px);animation:headerTab 30s ease-in-out 5s infinite}
     #adsterra-home-footer{bottom:calc(64px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;animation:footerTab 30s linear 8s infinite}
-    @keyframes headerTab{0%,100%{visibility:hidden;translate:0 -110%}1.67%,18.33%{visibility:visible;translate:0 0}20%{visibility:visible;translate:0 -110%}20.01%{visibility:hidden;translate:0 -110%}}
+    @keyframes headerTab{0%,16.67%,100%{visibility:hidden;translate:0 -110%}4.67%,12%{visibility:visible;translate:0 0}16.67%{visibility:hidden;translate:0 -110%}}
     @keyframes footerTab{0%,100%{visibility:hidden;translate:0 110%}1.67%,18.33%{visibility:visible;translate:0 0}20%{visibility:visible;translate:0 110%}20.01%{visibility:hidden;translate:0 110%}}
     @media(min-width:600px){.ad-slot{height:54px}.ad-inner{transform:scale(.6)}#adsterra-home-footer{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
     @media(min-width:900px){.ad-slot{height:68px}.ad-inner{transform:scale(.76)}#adsterra-home-footer{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
@@ -211,7 +211,7 @@
         <button class="action" id="viewAllBtn">Ver todos ›</button>
       </div>
       <div id="vehicleGrid" class="vehicle-grid">
-        <div class="empty">Aquí aparecerán las cuatro publicaciones más recientes y disponibles de MOTOR HN.</div>
+        <div class="empty">Cargando publicaciones…</div>
       </div>
       <div id="categoryPanel" class="overlay-modal category-modal">
         <div class="modal-tarjeta-vehiculos">
