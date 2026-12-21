@@ -91,9 +91,14 @@
     .vehicle-info{display:flex;flex-direction:column;flex:1}
     .vehicle-info .more-info{margin-top:10px;width:100%;border:0;border-radius:8px;padding:10px;background:#142b42;color:#fff;font-weight:900}
     .detail-photo{width:100%;max-height:42vh;object-fit:contain;background:#05080d;border-radius:10px}
-    .detail-content{max-width:720px;margin:0 auto}
-    .detail-ad-slot{width:100%;height:38px;margin:20px auto 12px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
-    .detail-ad-slot .ad-inner{transform:scale(.42)}.detail-ad-slot iframe{width:728px!important;height:90px!important;max-width:none!important;border:0}
+    .detail-content{width:100%;max-width:720px;margin:0 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto}
+    /* FICHA: ventana completa; cabecera integrada y publicidad anclada al borde inferior. */
+    #vehicleDetailModal.open{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px)}
+    #vehicleDetailModal .overlay-head{position:relative;top:auto;flex:0 0 auto;width:100%;margin:0 0 10px;padding:10px 0 12px}
+    #vehicleDetailModal .detail-content{flex:1 1 auto;min-height:0;overflow-y:auto}
+    .detail-ad-slot{width:100%;height:clamp(40px,12.4vw,90px);min-height:40px;flex:0 0 auto;margin:8px auto 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+    .detail-ad-slot .ad-inner{transform:scale(clamp(.46,.95vw,1));transform-origin:top center;flex:0 0 728px}
+    .detail-ad-slot iframe{display:block;width:728px!important;height:90px!important;max-width:none!important;border:0}
     .detail-content h2{margin:12px 0}.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.detail-gallery img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#05080d}.detail-contact{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.detail-contact a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:12px;font-weight:900}.whatsapp-action{background:#18c65b;color:#06140a}.detail-code{color:#aeb9c7;font-size:12px;margin-top:4px}
     .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
     .detail-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}.detail-summary .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:0}.detail-summary .detail-type{font-size:12px;color:#aeb9c7;margin-top:4px}.detail-summary .whatsapp-action{flex:0 0 auto;text-decoration:none;border:0;border-radius:8px;padding:10px 13px;font-weight:900}
