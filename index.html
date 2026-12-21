@@ -148,6 +148,15 @@
     #categoryPanel .icono-caja-glow{width:68px;height:56px;border-radius:14px;background:radial-gradient(circle,rgba(250,204,21,.24) 0%,rgba(250,204,21,.06) 100%);border:1px solid rgba(250,204,21,.32);box-shadow:0 0 18px rgba(250,204,21,.18);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
     #categoryPanel .icono-caja-glow svg{width:54px;height:42px;stroke:#facc15!important;stroke-width:1.8!important;stroke-linecap:round;stroke-linejoin:round}
     #categoryPanel .card-categoria-titulo{margin:0;font-size:14.5px;font-weight:700;color:#fff}
+
+    /* AUTOMÓVILES: primer botón con acabado blanco VIP */
+    #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"]{background:#fff;border:1px solid #d7dbe0;border-radius:16px;color:#111820;box-shadow:0 4px 12px rgba(0,0,0,.22);outline:1px solid rgba(255,255,255,.35);outline-offset:1px}
+    #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"]:before{content:"";position:absolute;inset:4px;border:1px solid #252a31;border-radius:11px;pointer-events:none}
+    #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"] .icono-caja-glow{background:#fff;border:0;box-shadow:none}
+    #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"] .icono-caja-glow svg{stroke:#111820!important;fill:none}
+    #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"] .icono-caja-glow svg [fill]{fill:none!important}
+    #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"] .card-categoria-titulo{color:#111820}
+    #categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"]:hover,#categoryPanel .card-categoria-item[data-category="AUTOMÓVILES"]:active{border-color:#aeb6c2;box-shadow:0 5px 14px rgba(0,0,0,.25)}
   </style>
 </head>
 <body>
