@@ -47,7 +47,7 @@
     h2{font-size:20px;line-height:1.1;margin:0;font-weight:1000;letter-spacing:.2px}
     .section-title{display:flex;align-items:center;gap:9px}
     .star{font-size:26px;color:var(--yellow);text-shadow:0 0 8px #d6a800}
-    .action{border:0;border-radius:24px;padding:10px 16px;background:var(--yellow);color:#090b0f;font-weight:1000;font-size:13px;box-shadow:0 3px 0 #a27f00}
+    .action{border:0;border-radius:24px;padding:10px 16px;background:var(--yellow);color:#090b0f;font-weight:1000;font-size:13px;box-shadow:0 3px 0 #a27f00}#viewAllBtn{background:#16c75b;color:#06140a;box-shadow:0 3px 0 #087b32}
     .action.dark{background:#222b36;color:#fff;border:1px solid #536171;box-shadow:none}
     .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .vehicle{overflow:hidden;background:#f5f6f7;color:#101318;border-radius:13px;border:2px solid #d4d9df;box-shadow:0 5px 14px #0008}
@@ -95,7 +95,7 @@
     .detail-content{max-width:720px;margin:0 auto}
     .detail-ad-slot{width:320px;height:50px;max-width:100%;margin:20px auto 12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
     .detail-ad-slot iframe{width:320px!important;height:50px!important;max-width:none!important;border:0}
-    .detail-content h2{margin:12px 0}
+    .detail-content h2{margin:12px 0}.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.detail-gallery img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#05080d}.detail-contact{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.detail-contact a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:12px;font-weight:900}.whatsapp-action{background:#18c65b;color:#06140a}.detail-code{color:#aeb9c7;font-size:12px;margin-top:4px}
     .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
     .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:10px 0}
     .detail-meta{color:#aeb9c7;font-size:13px;line-height:1.7}
@@ -273,16 +273,16 @@
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }
-    function showVehicles(items, target = grid) {
+    let homeVehicles = [];\n    let homeRotationTimer = null;\n    function vehicleCode(v){return String(v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}\n    function codeNumber(v){const m=vehicleCode(v).match(/(\\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}\n    function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
-        const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_FRONTAL_URL;
+        const photo = v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL;
         const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
         return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button></div></article>';
       }).join("");
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
     }
-    async function loadVehicles(params = {}) {
+    function renderHomeRotation(){if(!homeVehicles.length)return;const groups=Math.ceil(homeVehicles.length/4);const group=Math.floor(Date.now()/5000)%groups;showVehicles(homeVehicles.slice(group*4,group*4+4),grid);}\n    async function loadVehicles(params = {}) {
       grid.innerHTML = '<div class="empty">Cargando publicaciones…</div>';
       try {
         const data = await apiGet("vehicles",params);
@@ -308,12 +308,16 @@
     const vehicleDetailContent = document.getElementById("vehicleDetailContent");
     document.getElementById("closeVehicleDetail").addEventListener("click",()=>vehicleDetailModal.classList.remove("open"));
     function openVehicleDetail(v) {
-      const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_FRONTAL_URL;
       const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).join(" ");
-      vehicleDetailContent.innerHTML = (photo ? '<img class="detail-photo" src="' + esc(photo) + '" alt="' + esc(title) + '">' : '') +
-        '<h2>' + esc(title || "Vehículo") + '</h2><div class="detail-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div>' +
-        '<div class="detail-meta">Ubicación: ' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div>' +
-        '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>';
+      const photos = [v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL,v.FOTO_FRONTAL_URL,v.FOTO_TRASERA_URL,v.FOTO_LATERAL_IZQUIERDA_URL || v.FOTO_IZQUIERDA_URL].filter((url,index,array)=>url && array.indexOf(url)===index);
+      const gallery = photos.length ? '<div class="detail-gallery">' + photos.map((url,i)=>'<img loading="lazy" src="'+esc(url)+'" alt="'+esc(title)+' · fotografía '+(i+1)+'">').join('') + '</div>' : '';
+      const phone = String(v.WHATSAPP || v.TELEFONO_WHATSAPP || v.TELEFONO || '').replace(/[^0-9]/g,'');
+      const whatsapp = phone ? '<div class="detail-contact"><a class="whatsapp-action" href="https://wa.me/'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp</a></div>' : '';
+      const code = vehicleCode(v);
+      vehicleDetailContent.innerHTML = gallery + '<h2>' + esc(title || "Vehículo") + '</h2>' + (code ? '<div class="detail-code">'+esc(code)+'</div>' : '') +
+        '<div class="detail-price">L ' + Number(v.PRECIO_HNL || 0).toLocaleString("es-HN") + '</div>' +
+        '<div class="detail-meta">Ubicación: ' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '<br>Marca: '+esc(v.MARCA||'—')+' · Modelo: '+esc(v.MODELO||'—')+' · Año: '+esc(v["AÑO"]||v.ANIO||'—')+'</div>' +
+        '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>' + whatsapp;
       vehicleDetailModal.classList.add("open");
       vehicleDetailModal.scrollTop = 0;
     }
