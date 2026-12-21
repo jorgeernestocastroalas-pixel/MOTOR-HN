@@ -373,43 +373,32 @@
   <header style="width:100%;max-width:480px;margin:0 auto 8px auto;background:#080c14;border-bottom:2px solid #facc15;overflow:hidden;line-height:0;">
   <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://w3.org" role="img" aria-label="MOTOR HN - Tu mundo automotor">
     <defs>
-      <!-- Fondo base -->
       <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#0b111e"/>
         <stop offset="50%" stop-color="#111a2c"/>
         <stop offset="100%" stop-color="#0b111e"/>
       </linearGradient>
-
-      <!-- Degradado metálico de los cuadros de la bandera -->
       <linearGradient id="checkLight" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.34"/>
         <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.24"/>
         <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.32"/>
       </linearGradient>
-
-      <!-- Viñeta central oscura para proteger la lectura del logotipo -->
       <radialGradient id="centerVignette" cx="50%" cy="52%" r="48%">
         <stop offset="0%" stop-color="#080c14" stop-opacity="0.94"/>
         <stop offset="55%" stop-color="#080c14" stop-opacity="0.78"/>
         <stop offset="85%" stop-color="#080c14" stop-opacity="0.25"/>
         <stop offset="100%" stop-color="#080c14" stop-opacity="0"/>
       </radialGradient>
-
-      <!-- Degradado amarillo a rojo del tacómetro -->
       <linearGradient id="tachoGrad" x1="145" y1="95" x2="335" y2="95" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="#facc15"/>
         <stop offset="55%" stop-color="#f59e0b"/>
         <stop offset="82%" stop-color="#ea580c"/>
         <stop offset="100%" stop-color="#dc2626"/>
       </linearGradient>
-
-      <!-- Degradado dorado para "HN" -->
       <linearGradient id="hnGold" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#fde047"/>
         <stop offset="100%" stop-color="#eab308"/>
       </linearGradient>
-
-      <!-- Brillo suave -->
       <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
         <feGaussianBlur stdDeviation="3" result="blur"/>
         <feMerge>
@@ -418,13 +407,10 @@
         </feMerge>
       </filter>
     </defs>
-
     <!-- Fondo base -->
     <rect width="480" height="185" fill="url(#baseBg)"/>
-
     <!-- Bandera de cuadros ondeando de lado a lado -->
     <g fill="url(#checkLight)">
-      <!-- Fila 1 -->
       <polygon points="0,0 28,4 22,30 -6,26"/>
       <polygon points="56,6 84,2 78,28 50,32"/>
       <polygon points="112,-2 140,3 134,29 106,24"/>
@@ -434,8 +420,6 @@
       <polygon points="336,-2 364,4 358,30 330,24"/>
       <polygon points="392,6 420,1 414,27 386,32"/>
       <polygon points="448,-1 480,4 474,30 442,25"/>
-
-      <!-- Fila 2 -->
       <polygon points="22,30 50,32 44,58 16,56"/>
       <polygon points="78,28 106,24 100,50 72,54"/>
       <polygon points="134,29 162,31 156,57 128,55"/>
@@ -444,8 +428,6 @@
       <polygon points="302,26 330,24 324,50 296,52"/>
       <polygon points="358,30 386,32 380,58 352,56"/>
       <polygon points="414,27 442,25 436,51 408,53"/>
-
-      <!-- Fila 3 -->
       <polygon points="-6,52 16,56 10,82 -12,78"/>
       <polygon points="44,58 72,54 66,80 38,84"/>
       <polygon points="100,50 128,55 122,81 94,76"/>
@@ -455,8 +437,6 @@
       <polygon points="324,50 352,56 346,82 318,76"/>
       <polygon points="380,58 408,53 402,79 374,84"/>
       <polygon points="436,51 468,56 462,82 430,77"/>
-
-      <!-- Fila 4 -->
       <polygon points="10,82 38,84 32,110 4,108"/>
       <polygon points="66,80 94,76 88,102 60,106"/>
       <polygon points="122,81 150,83 144,109 116,107"/>
@@ -466,8 +446,6 @@
       <polygon points="346,82 374,84 368,110 340,108"/>
       <polygon points="402,79 430,77 424,103 396,105"/>
       <polygon points="462,82 486,84 480,110 456,108"/>
-
-      <!-- Fila 5 -->
       <polygon points="-12,104 4,108 -2,134 -18,130"/>
       <polygon points="32,110 60,106 54,132 26,136"/>
       <polygon points="88,102 116,107 110,133 82,128"/>
@@ -477,8 +455,6 @@
       <polygon points="312,102 340,108 334,134 306,128"/>
       <polygon points="368,110 396,105 390,131 362,136"/>
       <polygon points="424,103 456,108 450,134 418,129"/>
-
-      <!-- Fila 6 -->
       <polygon points="-2,134 26,136 20,162 -8,160"/>
       <polygon points="54,132 82,128 76,154 48,158"/>
       <polygon points="110,133 138,135 132,161 104,159"/>
@@ -488,8 +464,6 @@
       <polygon points="334,134 362,136 356,162 328,160"/>
       <polygon points="390,131 418,129 412,155 384,157"/>
       <polygon points="450,134 480,136 474,162 444,160"/>
-
-      <!-- Fila 7 (inferior) -->
       <polygon points="20,162 48,158 42,185 14,185"/>
       <polygon points="76,154 104,159 98,185 70,185"/>
       <polygon points="132,161 160,157 154,185 126,185"/>
@@ -499,16 +473,13 @@
       <polygon points="356,162 384,157 378,185 350,185"/>
       <polygon points="412,155 444,160 438,185 406,185"/>
     </g>
-
-    <!-- Viñeta oscura central para que el logo resalte nítido -->
+    <!-- Viñeta oscura central -->
     <rect width="480" height="185" fill="url(#centerVignette)"/>
-
     <!-- Arco del tacómetro segmentado -->
     <g filter="url(#softGlow)">
       <path d="M 155 96 A 86 78 0 0 1 325 96" fill="none" stroke="url(#tachoGrad)" stroke-width="11" stroke-dasharray="23 4.5" stroke-linecap="butt"/>
       <path d="M 148 96 A 93 85 0 0 1 332 96" fill="none" stroke="#facc15" stroke-width="1.2" stroke-opacity="0.55"/>
     </g>
-
     <!-- Marcas interiores del tacómetro -->
     <g stroke="#fde047" stroke-width="1.6" stroke-opacity="0.85">
       <line x1="173" y1="84" x2="180" y2="87"/>
@@ -519,25 +490,34 @@
       <line x1="291" y1="62" x2="285" y2="67"/>
       <line x1="307" y1="84" x2="300" y2="87"/>
     </g>
-
     <!-- Aguja del tacómetro -->
     <polygon points="248,89 286,52 254,93" fill="#ffffff" filter="url(#softGlow)"/>
-
-    <!-- Silueta aerodinámica del deportivo -->
-    <path d="M 134 91 L 143 89 C 166 87, 186 73, 222 73 C 250 73, 270 84, 290 90 C 318 92, 342 96, 356 105" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 176 88 C 194 78, 214 77, 236 77 C 254 77, 268 83, 281 89 C 248 89, 210 89, 176 88 Z" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M 135 98 C 145 93, 172 93, 182 103 L 298 103 C 308 93, 336 93, 353 105" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 196 97 C 225 96, 255 97, 284 99" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
-
+    <!-- Silueta completa del vehículo deportivo (carrocería + cabina + pasos de rueda + faldón) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Contorno completo cerrado de la carrocería -->
+      <path d="M 136 90 L 144 88 C 168 85, 188 72, 222 72 C 250 72, 270 83, 290 89 C 318 91, 344 95, 355 103 L 352 108 L 332 108 A 18 16 0 0 0 296 108 L 184 108 A 18 16 0 0 0 148 108 L 134 107 L 133 98 Z" fill="#0b111e" fill-opacity="0.88" stroke="#ffffff" stroke-width="2.2"/>
+      <!-- Cabina y ventanas interiores -->
+      <path d="M 176 88 C 194 77, 214 76, 236 76 C 254 76, 268 82, 281 88 C 248 88, 210 88, 176 88 Z" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+      <line x1="234" y1="76" x2="232" y2="88" stroke="#cbd5e1" stroke-width="1.2"/>
+      <!-- Línea aerodinámica lateral de puerta -->
+      <path d="M 192 97 C 224 96, 256 97, 288 99" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+      <!-- Faro delantero dorado y luz trasera -->
+      <path d="M 338 99 L 351 102" stroke="#facc15" stroke-width="2"/>
+      <path d="M 135 95 L 144 95" stroke="#ef4444" stroke-width="2"/>
+      <!-- Rines circulares sutiles dentro de los arcos -->
+      <circle cx="166" cy="108" r="10.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+      <circle cx="166" cy="108" r="4" fill="none" stroke="#facc15" stroke-width="1.2"/>
+      <circle cx="314" cy="108" r="10.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+      <circle cx="314" cy="108" r="4" fill="none" stroke="#facc15" stroke-width="1.2"/>
+    </g>
     <!-- Título principal: MOTOR HN -->
-    <text x="240" y="143" text-anchor="middle" font-family="'Arial Black', 'Segoe UI', Impact, sans-serif" font-weight="900" font-style="italic" font-size="37" letter-spacing="1.5">
+    <text x="240" y="146" text-anchor="middle" font-family="'Arial Black', 'Segoe UI', Impact, sans-serif" font-weight="900" font-style="italic" font-size="36" letter-spacing="1.5">
       <tspan fill="#ffffff">MOTOR </tspan><tspan fill="url(#hnGold)">HN</tspan>
     </text>
-
-    <!-- Líneas laterales y subtítulo -->
-    <line x1="108" y1="162" x2="144" y2="162" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
-    <text x="240" y="166" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="11.5" letter-spacing="3.2">TU MUNDO AUTOMOTOR</text>
-    <line x1="336" y1="162" x2="372" y2="162" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Líneas laterales separadas del texto y subtítulo -->
+    <line x1="92" y1="164" x2="124" y2="164" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="240" y="168" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="11.5" letter-spacing="3.2">TU MUNDO AUTOMOTOR</text>
+    <line x1="356" y1="164" x2="388" y2="164" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
   </svg>
 </header>
 
