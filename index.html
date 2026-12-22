@@ -791,14 +791,12 @@
         '<div class="detail-meta">Ubicación: ' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '<br>Marca: '+esc(v.MARCA||'—')+' · Modelo: '+esc(v.MODELO||'—')+' · Año: '+esc(v["AÑO"]||v.ANIO||'—')+'</div>' +
         '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>';
       document.getElementById("shareVehicleBtn").addEventListener("click", async () => {
-        const priceText = v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir";
         const shareUrl = code ? window.location.origin + "/" + encodeURIComponent(code) : window.location.origin + "/";
-        const shareText = [title || "Vehículo en MOTOR HN", code ? "Registro: " + code : "", "Precio: " + priceText, "MOTOR HN · PuntoVenta.shop", shareUrl].filter(Boolean).join("\n");
-        const shareData = {title: "MOTOR HN · PuntoVenta.shop", text: shareText, url: shareUrl};
+        const shareData = {url: shareUrl};
         try {
           if (navigator.share) await navigator.share(shareData);
           else if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(shareText);
+            await navigator.clipboard.writeText(shareUrl);
             alert("Información copiada para compartir.");
           } else alert("Tu navegador no permite compartir desde aquí.");
         } catch (error) {
