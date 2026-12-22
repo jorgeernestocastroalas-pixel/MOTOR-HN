@@ -50,6 +50,9 @@
     .section-title{display:flex;align-items:center;gap:9px}
     .star{font-size:26px;color:var(--yellow);text-shadow:0 0 8px #d6a800}
     .action{border:0;border-radius:24px;padding:10px 16px;background:var(--yellow);color:#090b0f;font-weight:1000;font-size:13px;box-shadow:0 3px 0 #a27f00}#viewAllBtn{background:#16c75b;color:#06140a;box-shadow:0 3px 0 #087b32}
+    .browse-categories-cta{display:block;width:100%;margin:18px 0 24px;padding:19px 16px;border:0;border-radius:13px;background:#e8c54f;color:#111;font-size:clamp(16px,4.5vw,20px);font-weight:1000;line-height:1.25;text-align:center;box-shadow:0 4px 0 #a98520;cursor:pointer}
+    .browse-categories-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #a98520}
+    .browse-categories-cta span{display:block;margin-top:5px;font-size:12px;font-weight:700}
     .action.dark{background:#222b36;color:#fff;border:1px solid #536171;box-shadow:none}
     .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .vehicle{overflow:hidden;background:#f5f6f7;color:#101318;border-radius:13px;border:2px solid #d4d9df;box-shadow:0 5px 14px #0008}
@@ -594,6 +597,10 @@
       <div id="vehicleGrid" class="vehicle-grid">
         <div class="empty">Cargando publicaciones…</div>
       </div>
+      <button type="button" class="browse-categories-cta" id="browseCategoriesBtn">
+        ENCUENTRA MÁS VEHÍCULOS POR CATEGORÍA
+        <span>Explora el inventario completo de MOTOR HN</span>
+      </button>
       <div id="categoryPanel" class="overlay-modal category-modal">
         <div class="modal-tarjeta-vehiculos">
           <button type="button" class="modal-btn-cerrar" id="closeCategoryPanel" aria-label="Cerrar">✕</button>
@@ -757,7 +764,9 @@
     function closePublish() { modal.style.display = "none"; }
     document.getElementById("publishBtn").addEventListener("click",openPublish);
     document.getElementById("closePublish").addEventListener("click",closePublish);
-    document.getElementById("viewAllBtn").addEventListener("click",() => {categoryPanel.classList.add("open");history.pushState({motorOverlay:"categories"},"","#categorias");});
+    function openCategoryPanel(){categoryPanel.classList.add("open");history.pushState({motorOverlay:"categories"},"","#categorias");}
+    document.getElementById("viewAllBtn").addEventListener("click",openCategoryPanel);
+    document.getElementById("browseCategoriesBtn").addEventListener("click",openCategoryPanel);
     document.getElementById("closeCategoryPanel").addEventListener("click",()=>{if(history.state && history.state.motorOverlay)history.back();else categoryPanel.classList.remove("open");});
     const vehicleBrowse = document.getElementById("vehicleBrowse");
     const browseTitle = document.getElementById("browseTitle");
