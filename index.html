@@ -915,9 +915,17 @@
       serviceResultsTitle.textContent = serviceCategoryNames[category] || "Servicios";
       serviceResultsContent.innerHTML = '<div class="empty">Consultando servicios…</div>';
       try {
-        const data = await apiGet("services",{category});
-        if (!data || data.success === false) throw new Error(data.error || "No se pudieron cargar los servicios.");
-        const services = Array.isArray(data.services) ? data.services : [];
+        const response = await apiGet("services",{category});
+        if (!response || response.success === false || response.ok === false) {
+          throw new Error(response && (response.error || response.detail) || "No se pudieron cargar los servicios.");
+        }
+        // Admite tanto la respuesta directa de la API como el formato {ok:true,data:[...]} de Apps Script.
+        const payload = response.data !== undefined ? response.data : response;
+        const allServices = Array.isArray(payload) ? payload : (Array.isArray(payload.services) ? payload.services : []);
+        const services = allServices.filter(service => {
+          const type = norm(service.TIPO_SERVICIO || service.tipo_servicio || service.CATEGORIA || service.categoria || "");
+          return !type || type === norm(category);
+        });
         if (!services.length) {
           serviceResultsContent.innerHTML = '<div class="service-empty"><strong>EN ESTOS MOMENTOS NO HAY SERVICIOS.</strong><p>¡REGISTRA EL TUYO!</p><p>Contáctate con Soporte para publicar tu servicio.</p><small>Encontrarás el botón <b>Soporte</b> en la esquina inferior derecha de la pantalla.</small></div>';
           return;
