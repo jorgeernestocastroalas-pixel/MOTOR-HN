@@ -384,7 +384,7 @@
 <body>
 
   <header style="width:100%;max-width:480px;margin:0 auto 8px auto;background:#080c14;border-bottom:2px solid #facc15;overflow:hidden;line-height:0;">
-  <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://w3.org" role="img" aria-label="MOTOR HN - Tu mundo automotor">
+  <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOTOR HN - Tu mundo automotor">
     <defs>
       <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#0b111e"/>
@@ -693,7 +693,8 @@
       }).join("");
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
     }
-    function renderHomeRotation(){if(!homeVehicles.length)return;const groups=Math.ceil(homeVehicles.length/4);const group=Math.floor(Date.now()/5000)%groups;showVehicles(homeVehicles.slice(group*4,group*4+4),grid);}
+    let homeRotationStart = 0;
+    function renderHomeRotation(){if(!homeVehicles.length)return;const visible=[];for(let i=0;i<Math.min(4,homeVehicles.length);i++)visible.push(homeVehicles[(homeRotationStart+i)%homeVehicles.length]);showVehicles(visible,grid);}
     async function loadVehicles(params = {}) {
       if (params.type) grid.setAttribute('aria-busy','true');
       try {
@@ -704,12 +705,12 @@
         } else {
           homeVehicles = (data.vehicles || []).slice().sort((a,b)=>codeNumber(a)-codeNumber(b));
           if (homeRotationTimer) clearInterval(homeRotationTimer);
+          homeRotationStart = 0;
           renderHomeRotation();
-          homeRotationTimer = homeVehicles.length > 4 ? setInterval(renderHomeRotation,5000) : null;
+          homeRotationTimer = homeVehicles.length > 4 ? setInterval(() => { homeRotationStart = (homeRotationStart + 1) % homeVehicles.length; renderHomeRotation(); },5000) : null;
         }
         grid.removeAttribute('aria-busy');
-        statusLine.textContent = "Conectado a MOTOR HN · " + (data.total ?? homeVehicles.length) + " vehículos disponibles";
-        document.getElementById("publishedCount").textContent = data.total ?? homeVehicles.length;
+        statusLine.textContent = "Conectado a MOTOR HN";
       } catch (err) {
         grid.removeAttribute('aria-busy');
         grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
