@@ -11,13 +11,15 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
     button{font:inherit;cursor:pointer}
-    .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;pointer-events:none;will-change:transform}
+    .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;pointer-events:none;will-change:transform;transition:transform .6s ease,visibility .6s ease}
     .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
     .ad-inner iframe{display:block;width:728px!important;height:90px!important;max-width:none!important}
-    #adsterra-home-header{top:env(safe-area-inset-top,0px);animation:headerTab 30s ease-in-out 5s infinite}
-    #adsterra-home-footer{bottom:calc(64px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;animation:footerTab 30s linear 8s infinite}
-    @keyframes headerTab{0%,16.67%,100%{visibility:hidden;translate:0 -110%}4.67%,12%{visibility:visible;translate:0 0}16.67%{visibility:hidden;translate:0 -110%}}
-    @keyframes footerTab{0%,100%{visibility:hidden;translate:0 110%}1.67%,18.33%{visibility:visible;translate:0 0}20%{visibility:visible;translate:0 110%}20.01%{visibility:hidden;translate:0 110%}}
+    #adsterra-home-header{top:env(safe-area-inset-top,0px);translate:0 -110%}
+    #adsterra-home-footer{bottom:calc(64px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;translate:0 110%}
+    .ad-slot.ad-visible{visibility:visible;translate:0 0}
+    body.is-typing .ad-slot,body.detail-open .ad-slot{visibility:hidden!important;translate:0 -110%!important}
+    #adsterra-home-footer.ad-visible{translate:0 0}
+
     @media(min-width:600px){.ad-slot{height:54px}.ad-inner{transform:scale(.6)}#adsterra-home-footer{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
     @media(min-width:900px){.ad-slot{height:68px}.ad-inner{transform:scale(.76)}#adsterra-home-footer{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
     .ad-slot.footer-ad{margin-top:0}
@@ -382,6 +384,11 @@
   </style>
 </head>
 <body>
+  <!-- ADSTERRA HEADER 728x90 -->
+  <div class="ad-slot" id="adsterra-home-header"><div class="ad-inner">
+    <script>atOptions = {'key':'94a60368d80726e04cbdceea35d7410e','format':'iframe','height':90,'width':728,'params':{}};</script>
+    <script data-cfasync="false" src="https://bicea.org/22/94a60368d80726e04cbdceea35d7410e"></script>
+  </div></div>
 
   <header style="width:100%;max-width:480px;margin:0 auto 8px auto;background:#080c14;border-bottom:2px solid #facc15;overflow:hidden;line-height:0;">
   <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOTOR HN - Tu mundo automotor">
@@ -627,12 +634,13 @@
 
     <p class="status" id="connectionStatus">Diseño de portada · conexión de datos pendiente</p>
 
+  </main>
+
     <!-- ADSTERRA FOOTER 728x90 -->
     <div class="ad-slot footer-ad" id="adsterra-home-footer"><div class="ad-inner">
       <script>atOptions = {'key':'94a60368d80726e04cbdceea35d7410e','format':'iframe','height':90,'width':728,'params':{}};</script>
       <script data-cfasync="false" src="https://bicea.org/22/94a60368d80726e04cbdceea35d7410e"></script>
     </div></div>
-  </main>
 
   <section id="publishModal" style="display:none;position:fixed;z-index:50">
     <div class="section-head"><h2>Publicar vehículo</h2><button type="button" class="action dark" id="closePublish">Cerrar ✕</button></div>
@@ -661,6 +669,34 @@
       const track = document.getElementById("serviciosTrack");
       if (track) track.scrollBy({left: direccion * 188, behavior: "smooth"});
     }
+    const adHeader = document.getElementById("adsterra-home-header");
+    const adFooter = document.getElementById("adsterra-home-footer");
+    const adWait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    async function runAdSequence() {
+      await adWait(7000);
+      while (true) {
+        adHeader.classList.add("ad-visible");
+        await adWait(5600);
+        adHeader.classList.remove("ad-visible");
+        const headerHiddenAt = Date.now();
+        await adWait(600);
+        adFooter.classList.add("ad-visible");
+        await adWait(5600);
+        adFooter.classList.remove("ad-visible");
+        await adWait(600);
+        await adWait(Math.max(0, 30000 - (Date.now() - headerHiddenAt)));
+      }
+    }
+    document.addEventListener("focusin", event => {
+      if (event.target.matches("input,textarea,select,[contenteditable='true']")) document.body.classList.add("is-typing");
+    });
+    document.addEventListener("focusout", () => {
+      setTimeout(() => {
+        const active = document.activeElement;
+        if (!active || !active.matches("input,textarea,select,[contenteditable='true']")) document.body.classList.remove("is-typing");
+      }, 0);
+    });
+    runAdSequence();
     const MOTOR_HN_API_URL = "https://script.google.com/macros/s/AKfycbxqiZGfqefLBuCSJ5XgJ2mEwtKW8cFvIePdXfGgoKM_U9wMT5xuJ7P2DkvzIz6NUlSC/exec";
     const grid = document.getElementById("vehicleGrid");
     const modal = document.getElementById("publishModal");
