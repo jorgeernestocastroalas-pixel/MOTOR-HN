@@ -727,7 +727,7 @@
     }
     let homeVehicles = [];
     let homeRotationTimer = null;
-    function vehicleCode(v){return String(v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}
+    function vehicleCode(v){return String(v.ID_PUBLICACION || v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}
     function codeNumber(v){const m=vehicleCode(v).match(/(\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}
     function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
@@ -777,7 +777,7 @@
     const browseFeed = document.getElementById("browseFeed");
     const vehicleDetailModal = document.getElementById("vehicleDetailModal");
     const vehicleDetailContent = document.getElementById("vehicleDetailContent");
-    document.getElementById("closeVehicleDetail").addEventListener("click",()=>{vehicleDetailModal.classList.remove("open");document.body.classList.remove("detail-open");});
+    document.getElementById("closeVehicleDetail").addEventListener("click",()=>{vehicleDetailModal.classList.remove("open");document.body.classList.remove("detail-open");if(window.location.pathname!=="/")history.replaceState(null,"","/");});
     function openVehicleDetail(v) {
       const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).join(" ");
       const photos = [v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL,v.FOTO_FRONTAL_URL,v.FOTO_TRASERA_URL,v.FOTO_LATERAL_IZQUIERDA_URL || v.FOTO_IZQUIERDA_URL].filter((url,index,array)=>url && array.indexOf(url)===index);
@@ -792,12 +792,13 @@
         '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>';
       document.getElementById("shareVehicleBtn").addEventListener("click", async () => {
         const priceText = v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir";
-        const shareText = [title || "Vehículo en MOTOR HN", code ? "Código: " + code : "", "Precio: " + priceText, "Publicado en MOTOR HN"].filter(Boolean).join("\\n");
-        const shareData = {title: (title || "Vehículo") + " | MOTOR HN", text: shareText, url: window.location.href};
+        const shareUrl = code ? window.location.origin + "/" + encodeURIComponent(code) : window.location.origin + "/";
+        const shareText = [title || "Vehículo en MOTOR HN", code ? "Registro: " + code : "", "Precio: " + priceText, "MOTOR HN · PuntoVenta.shop", shareUrl].filter(Boolean).join("\\n");
+        const shareData = {title: "MOTOR HN · PuntoVenta.shop", text: shareText, url: shareUrl};
         try {
           if (navigator.share) await navigator.share(shareData);
           else if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(shareText + "\\n" + window.location.href);
+            await navigator.clipboard.writeText(shareText);
             alert("Información copiada para compartir.");
           } else alert("Tu navegador no permite compartir desde aquí.");
         } catch (error) {
@@ -807,6 +808,20 @@
       vehicleDetailModal.classList.add("open");
       document.body.classList.add("detail-open");
       vehicleDetailModal.scrollTop = 0;
+    }
+    async function openSharedVehicleFromUrl() {
+      const code = new URLSearchParams(window.location.search).get("vehicle");
+      if (!code) return;
+      try {
+        const data = await apiGet("vehicle",{id:code});
+        if (!data.success || !data.vehicle) throw new Error(data.error || "No se encontró la publicación.");
+        history.replaceState({motorVehicle:code},"","/" + encodeURIComponent(code));
+        openVehicleDetail(data.vehicle);
+      } catch (error) {
+        statusLine.textContent = "No se pudo abrir la publicación";
+        alert(error.message || "No se pudo abrir este vehículo.");
+        history.replaceState(null,"","/");
+      }
     }
     let browseLevel = "closed";
     let selectedType = "";
@@ -989,6 +1004,7 @@
       else window.location.href = "https://wa.me/50488362713";
     }));
     loadVehicles();
+    openSharedVehicleFromUrl();
   </script>
 </body>
 </html>
