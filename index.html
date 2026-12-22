@@ -110,7 +110,7 @@
     @media(min-width:900px){.detail-ad-slot{height:68px;flex-basis:68px}.detail-ad-slot .ad-inner{transform:scale(.76)}}
     .detail-content h2{margin:12px 0}.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.detail-gallery img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#05080d}.detail-contact{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.detail-contact a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:12px;font-weight:900}.whatsapp-action{background:#18c65b;color:#06140a}.detail-code{color:#aeb9c7;font-size:12px;margin-top:4px}
     .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
-    .detail-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}.detail-summary .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:0}.detail-summary .detail-type{font-size:12px;color:#aeb9c7;margin-top:4px}.detail-summary .whatsapp-action{flex:0 0 auto;text-decoration:none;border:0;border-radius:8px;padding:10px 13px;font-weight:900}
+    .detail-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.detail-summary .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:0}.detail-summary .whatsapp-action{flex:0 0 auto;text-decoration:none;border:0;border-radius:8px;padding:10px 13px;font-weight:900}.share-action{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #596575;border-radius:9px;background:#17212d;color:#fff;cursor:pointer}.share-action svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .detail-meta{color:#aeb9c7;font-size:13px;line-height:1.7}body.detail-open .ad-slot{visibility:hidden!important;animation:none!important}
     .loading-dots{display:flex;justify-content:center;gap:6px;padding:22px}
     .loading-dots i{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:dotPulse 1s infinite ease-in-out}
@@ -785,10 +785,25 @@
       const phone = String(v.WHATSAPP || v.TELEFONO_WHATSAPP || v.TELEFONO || '').replace(/[^0-9]/g,'');
       const whatsapp = phone ? '<a class="whatsapp-action" href="https://wa.me/'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp</a>' : '';
       const code = vehicleCode(v);
+      const shareButton = '<button type="button" class="share-action" id="shareVehicleBtn" aria-label="Compartir vehículo" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg></button>';
       vehicleDetailContent.innerHTML = gallery + '<h2>' + esc(title || "Vehículo") + '</h2>' + (code ? '<div class="detail-code">'+esc(code)+'</div>' : '') +
-        '<div class="detail-summary"><div><div class="detail-price">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><div class="detail-type">' + esc(v.TIPO_VEHICULO || v.TIPO || "Vehículo") + '</div></div>' + whatsapp + '</div>' +
+        '<div class="detail-summary"><div><div class="detail-price">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div></div>' + shareButton + whatsapp + '</div>' +
         '<div class="detail-meta">Ubicación: ' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '<br>Marca: '+esc(v.MARCA||'—')+' · Modelo: '+esc(v.MODELO||'—')+' · Año: '+esc(v["AÑO"]||v.ANIO||'—')+'</div>' +
         '<p>' + esc(v.DESCRIPCION || v.descripcion || "Sin descripción adicional.") + '</p>';
+      document.getElementById("shareVehicleBtn").addEventListener("click", async () => {
+        const priceText = v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir";
+        const shareText = [title || "Vehículo en MOTOR HN", code ? "Código: " + code : "", "Precio: " + priceText, "Publicado en MOTOR HN"].filter(Boolean).join("\\n");
+        const shareData = {title: (title || "Vehículo") + " | MOTOR HN", text: shareText, url: window.location.href};
+        try {
+          if (navigator.share) await navigator.share(shareData);
+          else if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareText + "\\n" + window.location.href);
+            alert("Información copiada para compartir.");
+          } else alert("Tu navegador no permite compartir desde aquí.");
+        } catch (error) {
+          if (error.name !== "AbortError") alert("No se pudo compartir. Intentá nuevamente.");
+        }
+      });
       vehicleDetailModal.classList.add("open");
       document.body.classList.add("detail-open");
       vehicleDetailModal.scrollTop = 0;
