@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOTOR HN</title>
+</head>
+<body>
+  <p>Abriendo publicación de MOTOR HN…</p>
+  <script>
+    (function () {
+      var code = window.location.pathname.replace(/^\\/+|\\/+$/g, "");
+      if (!code || code.indexOf("/") !== -1) {
+        window.location.replace("/");
+        return;
+      }
+      window.location.replace("/?vehicle=" + encodeURIComponent(code));
+    })();
+  </script>
+</body>
+</html>
