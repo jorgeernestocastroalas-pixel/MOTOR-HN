@@ -50,9 +50,9 @@
     .section-title{display:flex;align-items:center;gap:9px}
     .star{font-size:26px;color:var(--yellow);text-shadow:0 0 8px #d6a800}
     .action{border:0;border-radius:24px;padding:10px 16px;background:var(--yellow);color:#090b0f;font-weight:1000;font-size:13px;box-shadow:0 3px 0 #a27f00}#viewAllBtn{background:#16c75b;color:#06140a;box-shadow:0 3px 0 #087b32}
-    .browse-categories-cta{display:block;width:100%;margin:18px 0 24px;padding:19px 16px;border:0;border-radius:13px;background:#e8c54f;color:#111;font-size:clamp(16px,4.5vw,20px);font-weight:1000;line-height:1.25;text-align:center;box-shadow:0 4px 0 #a98520;cursor:pointer}
-    .browse-categories-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #a98520}
-    .browse-categories-cta span{display:block;margin-top:5px;font-size:12px;font-weight:700}
+    .browse-categories-cta{display:block;width:100%;margin:15px 0 22px;padding:13px 12px;border:0;border-radius:11px;background:#e8c54f;color:#111;font-size:16px;font-weight:1000;line-height:1.2;text-align:center;box-shadow:0 3px 0 #a98520;cursor:pointer}
+    .browse-categories-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #a98520}
+    .browse-categories-cta span{display:block;margin-top:4px;font-size:12px;font-weight:700}
     .action.dark{background:#222b36;color:#fff;border:1px solid #536171;box-shadow:none}
     .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .vehicle{overflow:hidden;background:#f5f6f7;color:#101318;border-radius:13px;border:2px solid #d4d9df;box-shadow:0 5px 14px #0008}
@@ -103,9 +103,11 @@
     #vehicleDetailModal.open{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px)}
     #vehicleDetailModal .overlay-head{position:relative;top:auto;flex:0 0 auto;width:100%;margin:0 0 10px;padding:10px 0 12px}
     #vehicleDetailModal .detail-content{flex:1 1 auto;min-height:0;overflow-y:auto}
-    .detail-ad-slot{width:100%;height:clamp(36px,calc((100vw - 28px)*.166),90px);min-height:36px;flex:0 0 auto;margin:8px auto 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
-    .detail-ad-slot .ad-inner{transform:scale(clamp(.3,calc((100vw - 28px)/728),1)) scaleY(1.35);transform-origin:top center;flex:0 0 728px}
+    .detail-ad-slot{width:100%;height:38px;flex:0 0 38px;margin:8px auto 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-top:1px solid #202b39}
+    .detail-ad-slot .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
     .detail-ad-slot iframe{display:block;width:728px!important;height:90px!important;max-width:none!important;border:0}
+    @media(min-width:600px){.detail-ad-slot{height:54px;flex-basis:54px}.detail-ad-slot .ad-inner{transform:scale(.6)}}
+    @media(min-width:900px){.detail-ad-slot{height:68px;flex-basis:68px}.detail-ad-slot .ad-inner{transform:scale(.76)}}
     .detail-content h2{margin:12px 0}.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.detail-gallery img{width:100%;height:150px;object-fit:cover;border-radius:9px;background:#05080d}.detail-contact{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.detail-contact a{flex:1;min-width:120px;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:12px;font-weight:900}.whatsapp-action{background:#18c65b;color:#06140a}.detail-code{color:#aeb9c7;font-size:12px;margin-top:4px}
     .detail-content p{line-height:1.5;color:#dce3eb;white-space:pre-wrap}
     .detail-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}.detail-summary .detail-price{font-size:25px;font-weight:1000;color:var(--yellow);margin:0}.detail-summary .detail-type{font-size:12px;color:#aeb9c7;margin-top:4px}.detail-summary .whatsapp-action{flex:0 0 auto;text-decoration:none;border:0;border-radius:8px;padding:10px 13px;font-weight:900}
@@ -598,8 +600,8 @@
         <div class="empty">Cargando publicaciones…</div>
       </div>
       <button type="button" class="browse-categories-cta" id="browseCategoriesBtn">
-        ENCUENTRA MÁS VEHÍCULOS POR CATEGORÍA
-        <span>Explora el inventario completo de MOTOR HN</span>
+        VEHÍCULOS POR CATEGORÍA
+        <span>Explora el inventario de MOTOR HN.</span>
       </button>
       <div id="categoryPanel" class="overlay-modal category-modal">
         <div class="modal-tarjeta-vehiculos">
