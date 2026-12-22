@@ -971,10 +971,10 @@
           document.getElementById("backToServiceList").addEventListener("click",renderServiceList);
         }
         renderServiceList();
-        serviceResultsContent.addEventListener("click",event => {
+        serviceResultsContent.onclick = event => {
           const button = event.target.closest("[data-service-index]");
           if (button) renderServiceDetail(services[Number(button.dataset.serviceIndex)]);
-        });
+        };
       } catch (err) {
         serviceResultsContent.innerHTML = '<div class="service-empty"><strong>No se pudieron consultar los servicios.</strong><p>' + esc(err.message) + '</p></div>';
       }
