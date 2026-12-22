@@ -956,16 +956,20 @@
             ["Descripción", service.DESCRIPCION || service.descripcion || ""],
             ["Dirección / referencia", service.DIRECCION_REFERENCIA || service.direccion_referencia || ""],
             ["Teléfono", service.TELEFONO || service.telefono || ""],
-            ["WhatsApp", service.WHATSAPP || service.whatsapp || ""],
             ["Horario", service.HORARIOS || service.horarios || ""]
           ].filter(item => item[1] !== null && item[1] !== undefined && String(item[1]).trim() !== "");
           const website = service.URL_DESTINO || service.url_destino || "";
+          const whatsappNumber = String(service.WHATSAPP || service.whatsapp || "").replace(/[^0-9]/g, "");
+          const whatsappButton = whatsappNumber
+            ? '<a class="whatsapp-action" href="https://wa.me/' + esc(whatsappNumber) + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:14px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>'
+            : "";
           serviceResultsContent.innerHTML =
             '<button type="button" class="action" id="backToServiceList">‹ Volver a servicios</button>' +
             '<article class="service-result-card" style="padding:18px;margin-top:12px">' +
             (logo ? '<img src="' + esc(logo) + '" alt="" style="display:block;width:100%;max-height:150px;object-fit:contain;margin:0 auto 14px">' : '') +
             '<h3 style="color:#facc15;text-align:center;margin:4px 0 14px">' + esc(name) + '</h3>' +
             fields.map(item => '<p style="margin:9px 0"><b style="color:#facc15">' + esc(item[0]) + ':</b> ' + esc(item[1]) + '</p>').join("") +
+            whatsappButton +
             (website ? '<p style="margin-top:12px"><a href="' + esc(website) + '" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>' : '') +
             '</article>';
           document.getElementById("backToServiceList").addEventListener("click",renderServiceList);
