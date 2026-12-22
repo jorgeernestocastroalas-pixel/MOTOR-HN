@@ -9,7 +9,7 @@
   <p>Abriendo publicación de MOTOR HN…</p>
   <script>
     (function () {
-      var code = window.location.pathname.replace(/^\\/+|\\/+$/g, "");
+      var code = window.location.pathname.replace(/^\/+|\/+$/g, "");
       if (!code || code.indexOf("/") !== -1) {
         window.location.replace("/");
         return;
