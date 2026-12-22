@@ -605,7 +605,7 @@
             <button class="card-categoria-item" data-category="CAMIONETAS"><span class="icono-caja-glow"><span class="icono-camioneta-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">Camionetas</h3></button>
             <button class="card-categoria-item" data-category="BUSES"><span class="icono-caja-glow"><span class="icono-bus-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">Buses</h3></button>
             <button class="card-categoria-item" data-category="CAMIONES"><span class="icono-caja-glow"><span class="icono-camion-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">Camiones</h3></button>
-            <button class="card-categoria-item" data-category="OTROS"><span class="icono-caja-glow"><span class="icono-otros-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">Otros transportes</h3></button>
+            <button class="card-categoria-item" data-category="OTROS"><span class="icono-caja-glow"><span class="icono-otros-real" aria-hidden="true"></span></span><h3 class="card-categoria-titulo">PICK-UPS</h3></button>
           </div>
         </div>
       </div>
@@ -638,7 +638,7 @@
   <section id="publishModal" style="display:none;position:fixed;z-index:50">
     <div class="section-head"><h2>Publicar vehículo</h2><button type="button" class="action dark" id="closePublish">Cerrar ✕</button></div>
     <form id="vehicleForm">
-      <label>Tipo de vehículo<select name="tipo_vehiculo" required><option value="">Seleccionar</option><option value="AUTOMÓVILES">Automóvil</option><option value="MOTOCICLETAS">Motocicleta</option><option value="CAMIONETAS">Camioneta</option><option value="BUSES">Bus</option><option value="CAMIONES">Camión</option><option value="OTROS">Otro</option></select></label>
+      <label>Tipo de vehículo<select name="tipo_vehiculo" required><option value="">Seleccionar</option><option value="AUTOMÓVILES">Automóvil</option><option value="MOTOCICLETAS">Motocicleta</option><option value="CAMIONETAS">Camioneta</option><option value="BUSES">Bus</option><option value="CAMIONES">Camión</option><option value="OTROS">Pick-up</option></select></label>
       <label>Marca<input name="marca" required></label><label>Modelo<input name="modelo" required></label><label>Año<input name="anio" type="number" min="1900" max="2027" required></label>
       <label>Precio en lempiras<input name="precio_hnl" id="vehiclePrice" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 10,000" required></label><div class="phone-field"><label for="whatsappCountry">Código</label><label for="whatsappNumber">WhatsApp de contacto</label><div class="phone-inputs"><select id="whatsappCountry" name="whatsapp_country" aria-label="Código de país"><option value="+504" selected>+504</option><option value="+503">+503</option><option value="+502">+502</option></select><input id="whatsappNumber" name="whatsapp_number" type="tel" inputmode="numeric" placeholder="99999999" maxlength="8" pattern="[0-9]{8}" autocomplete="tel-national" required></div><small>Escribí únicamente los 8 números, sin guiones ni espacios.</small></div><label class="form-wide">Descripción<textarea name="descripcion" required></textarea></label>
       <label>Foto principal (frontal izquierda, si es posible)<input name="foto_frontal" type="file" accept="image/*"><small>Subí al menos una fotografía. Si solo tenés una, puede ser esta o cualquiera de las otras vistas.</small></label><label>Foto trasera<input name="foto_trasera" type="file" accept="image/*"></label>
