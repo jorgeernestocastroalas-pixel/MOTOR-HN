@@ -742,26 +742,85 @@
     }
     let homeRotationStart = 0;
     function renderHomeRotation(){if(!homeVehicles.length)return;grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
+    const MOTOR_HN_SHEET_CSV = "https://docs.google.com/spreadsheets/d/12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8/export?format=csv&gid=382852765";
+    function parseSheetCsv(csv) {
+      const rows = [];
+      let row = [], value = "", quoted = false;
+      for (let i = 0; i < csv.length; i++) {
+        const ch = csv[i], next = csv[i + 1];
+        if (ch === '"' && quoted && next === '"') { value += '"'; i++; }
+        else if (ch === '"') quoted = !quoted;
+        else if (ch === "," && !quoted) { row.push(value); value = ""; }
+        else if ((ch === "\n" || ch === "\r") && !quoted) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(value); rows.push(row); row = []; value = "";
+        } else value += ch;
+      }
+      if (value.length || row.length) { row.push(value); rows.push(row); }
+      if (!rows.length) return [];
+      const headers = rows.shift().map((header,index) => String(header || "").replace(/^\uFEFF/,"").trim() || "COLUMNA_" + index);
+      return rows.filter(cells => cells.some(cell => String(cell || "").trim() !== "")).map(cells => {
+        const item = {};
+        headers.forEach((header,index) => item[header] = String(cells[index] ?? "").trim());
+        return item;
+      });
+    }
+    function sheetDateValue(value) {
+      const raw = String(value || "").trim();
+      if (!raw) return 0;
+      const local = raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+      if (local) {
+        const first = Number(local[1]), second = Number(local[2]), year = Number(local[3]);
+        const day = first > 12 ? first : (second > 12 ? second : first);
+        const month = first > 12 ? second : (second > 12 ? first : second);
+        const date = new Date(year, month - 1, day);
+        return Number.isNaN(date.getTime()) ? 0 : date.getTime();
+      }
+      const parsed = Date.parse(raw);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+    async function getSheetVehicles() {
+      const response = await fetch(MOTOR_HN_SHEET_CSV, {cache:"no-store"});
+      if (!response.ok) throw new Error("No se pudo leer Google Sheets (HTTP " + response.status + ").");
+      const csv = await response.text();
+      const rows = parseSheetCsv(csv);
+      if (!rows.length || !Object.prototype.hasOwnProperty.call(rows[0], "ID_PUBLICACION")) {
+        throw new Error("La pestaña VEHICULOS no devolvió los encabezados esperados.");
+      }
+      const now = Date.now();
+      return rows.filter(row => {
+        const status = String(row.ESTADO || "").trim().toLocaleUpperCase("es-HN");
+        if (status && status !== "DISPONIBLE") return false;
+        const expiry = sheetDateValue(row.FECHA_VENCIMIENTO);
+        if (expiry && expiry <= now) return false;
+        return true;
+      }).sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION)).slice(0,50);
+    }
     async function loadVehicles(params = {}) {
-      if (params.type) grid.setAttribute('aria-busy','true');
+      if (params.type) {
+        grid.setAttribute("aria-busy","true");
+        try {
+          const data = await apiGet("vehicles",params);
+          if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+          categoryVehicles = data.vehicles || [];
+          showDepartments();
+        } catch (err) {
+          browseTitle.textContent = "No se pudo cargar";
+          browseChoices.innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
+        } finally { grid.removeAttribute("aria-busy"); }
+        return;
+      }
+      grid.setAttribute("aria-busy","true");
+      grid.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículos"><i></i><i></i><i></i></div>';
       try {
-        const data = await apiGet("vehicles",params);
-        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
-        if (params.type) {
-          // Los resultados por categoría se muestran únicamente en el panel de navegación.
-        } else {
-          homeVehicles = (data.vehicles || []).slice(0,50);
-          if (homeRotationTimer) clearInterval(homeRotationTimer);
-          homeRotationStart = 0;
-          renderHomeRotation();
-          homeRotationTimer = null;
-        }
-        grid.removeAttribute('aria-busy');
-        statusLine.textContent = "Conectado a MOTOR HN";
+        homeVehicles = await getSheetVehicles();
+        renderHomeRotation();
+        grid.removeAttribute("aria-busy");
+        statusLine.textContent = "Conectado a Google Sheets";
       } catch (err) {
-        grid.removeAttribute('aria-busy');
-        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
-        statusLine.textContent = "Error al consultar MOTOR HN";
+        grid.removeAttribute("aria-busy");
+        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos desde Google Sheets: ' + esc(err.message) + '</div>';
+        statusLine.textContent = "Error al consultar Google Sheets";
       }
     }
     function openPublish() { modal.style.display = "block"; modal.scrollTop = 0; }
