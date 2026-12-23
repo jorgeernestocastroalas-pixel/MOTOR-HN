@@ -225,10 +225,13 @@ function expireVehicles(){
   return {success:true,expired:count,pending:pending};
 }
 function installMotorExpiryTrigger(){
+  var props=PropertiesService.getScriptProperties();
+  if(!props.getProperty('CLOUDINARY_API_KEY')||!props.getProperty('CLOUDINARY_API_SECRET'))throw new Error('Primero configura Cloudinary ejecutando setMotorSecrets().');
   var triggers=ScriptApp.getProjectTriggers();
   triggers.forEach(function(trigger){if(trigger.getHandlerFunction()==='expireVehicles')ScriptApp.deleteTrigger(trigger);});
   ScriptApp.newTrigger('expireVehicles').timeBased().everyHours(1).create();
-  return {success:true,message:'Limpieza automática de publicaciones vencidas configurada cada hora.'};
+  var initial=expireVehicles();
+  return {success:true,initialCleanup:initial,message:'Limpieza automática configurada cada hora.'};
 }
 function setMotorSecrets(){
   var ui=SpreadsheetApp.getUi(),props=PropertiesService.getScriptProperties();
