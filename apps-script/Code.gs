@@ -39,19 +39,26 @@ function param(e,k,d){return e&&e.parameter&&e.parameter[k]?e.parameter[k]:d;}
 function body(e){if(!e||!e.postData||!e.postData.contents)throw new Error('No se recibieron datos');return JSON.parse(e.postData.contents);}
 function cleanVehicle(x){delete x.HASH_CONTRASENA;delete x.OBSERVACIONES_ADMIN;return x;}
 function doGet(e){
+  var result;
   try{
     var a=param(e,'action','health');
-    if(a==='health')return out({success:true,system:'MOTOR HN',status:'ONLINE'});
-    if(a==='vehicles')return out(vehicles(e));
-    if(a==='vehicle')return out(vehicle(e));
-    if(a==='services')return out(services(e));
-    if(a==='serviceDepartments')return out(serviceDepartments(e));
-    if(a==='serviceMunicipalities')return out(serviceMunicipalities(e));
-    if(a==='ads')return out(ads(e));
-    if(a==='adNext')return out(adNext(e));
-    if(a==='myVehicles')return out(myVehicles(e));
-    return out({success:false,error:'Acción desconocida'});
-  }catch(err){return out({success:false,error:err.message});}
+    if(a==='health')result={success:true,system:'MOTOR HN',status:'ONLINE'};
+    else if(a==='vehicles')result=vehicles(e);
+    else if(a==='vehicle')result=vehicle(e);
+    else if(a==='services')result=services(e);
+    else if(a==='serviceDepartments')result=serviceDepartments(e);
+    else if(a==='serviceMunicipalities')result=serviceMunicipalities(e);
+    else if(a==='ads')result=ads(e);
+    else if(a==='adNext')result=adNext(e);
+    else if(a==='myVehicles')result=myVehicles(e);
+    else result={success:false,error:'Acción desconocida'};
+  }catch(err){result={success:false,error:err.message};}
+  var callback=param(e,'callback','');
+  if(callback){
+    if(!/^motorJsonp_[A-Za-z0-9_]+$/.test(callback))return out({success:false,error:'Callback inválido'});
+    return ContentService.createTextOutput(callback+'('+JSON.stringify(result)+');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return out(result);
 }
 function doPost(e){
   try{
