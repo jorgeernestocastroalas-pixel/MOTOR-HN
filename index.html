@@ -734,7 +734,7 @@
     function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
-        const photo = v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL;
+        const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL;
         const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
         return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "" : " price-negotiable") + '">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button></div></article>';
       }).join("");
