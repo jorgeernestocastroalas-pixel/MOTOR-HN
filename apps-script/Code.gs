@@ -29,7 +29,7 @@ function table(gid,headers) {
 function obj(row,p){var x={};Object.keys(p).forEach(function(k){x[k]=row[p[k]];});return x;}
 function val(x){return String(x==null?'':x).trim();}
 function norm(x){return val(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();}
-function active(x){return ['ACTIVO','ACTIVE','PUBLICADO','VIGENTE','SI','1'].indexOf(norm(x))>=0;}
+function active(x){return ['ACTIVO','ACTIVE','PUBLICADO','VIGENTE','DISPONIBLE','SI','1'].indexOf(norm(x))>=0;}
 function date(x){if(x instanceof Date&&!isNaN(x.getTime()))return x;if(!x)return null;var d=new Date(x);return isNaN(d.getTime())?null:d;}
 function cell(t,row,col,value){t.s.getRange(row,t.p[col]+1).setValue(value);}
 function hash(password,salt){var b=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,salt+':'+password,Utilities.Charset.UTF_8);return salt+':'+b.map(function(x){return ('0'+((x+256)%256).toString(16)).slice(-2);}).join('');}
