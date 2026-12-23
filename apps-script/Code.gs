@@ -64,11 +64,27 @@ function doPost(e){
     return out({success:false,error:'Acción desconocida'});
   }catch(err){return out({success:false,error:err.message});}
 }
+function mixVehicleTypes_(items){
+  var groups={},keys=[];
+  items.forEach(function(item){
+    var key=norm(item.TIPO_VEHICULO)||'OTROS';
+    if(!groups[key]){groups[key]=[];keys.push(key);}
+    groups[key].push(item);
+  });
+  keys.forEach(function(key){groups[key].sort(function(a,b){return (date(b.FECHA_PUBLICACION)||0)-(date(a.FECHA_PUBLICACION)||0);});});
+  keys.sort(function(a,b){return (date(groups[b][0].FECHA_PUBLICACION)||0)-(date(groups[a][0].FECHA_PUBLICACION)||0);});
+  var mixed=[],index=0,remaining=true;
+  while(remaining){
+    remaining=false;
+    keys.forEach(function(key){if(index<groups[key].length){mixed.push(groups[key][index]);remaining=true;}});
+    index++;
+  }
+  return mixed;
+}
 function vehicles(e){
   var t=table(C.V,H.V),dep=norm(param(e,'department','')),type=norm(param(e,'type','')),now=Date.now(),list=[];
   t.r.forEach(function(r){var x=obj(r,t.p),end=date(x.FECHA_VENCIMIENTO);if(!active(x.ESTADO)||!end||end.getTime()<=now)return;if(dep&&norm(x.DEPARTAMENTO)!==dep)return;if(type&&norm(x.TIPO_VEHICULO)!==type)return;list.push(cleanVehicle(x));});
-  list.sort(function(a,b){return (date(b.FECHA_PUBLICACION)||0)-(date(a.FECHA_PUBLICACION)||0);});
-  list=list.slice(0,C.MAX_VEHICULOS);
+  list=mixVehicleTypes_(list).slice(0,C.MAX_VEHICULOS);
   return {success:true,total:list.length,vehicles:list};
 }
 function vehicle(e){
