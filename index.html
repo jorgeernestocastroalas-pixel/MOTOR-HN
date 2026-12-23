@@ -102,6 +102,9 @@
     .vehicle{display:flex;flex-direction:column}
     .vehicle-info{display:flex;flex-direction:column;flex:1}
     .vehicle-info .more-info{margin-top:10px;width:100%;border:0;border-radius:8px;padding:10px;background:#142b42;color:#fff;font-weight:900}
+    .admin-remove-ad{display:none;width:100%;border:0;border-radius:8px;padding:10px;background:#b42318;color:#fff;font-weight:900}
+    body.admin-mode .vehicle:hover .admin-remove-ad,body.admin-mode .vehicle:focus-within .admin-remove-ad{display:block}
+    @media(hover:none){body.admin-mode .vehicle:active .admin-remove-ad{display:block}}
     .detail-photo{width:100%;max-height:42vh;object-fit:contain;background:#05080d;border-radius:10px}
     .detail-content{width:100%;max-width:720px;margin:0 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto}
     /* FICHA: ventana completa; cabecera integrada y publicidad anclada al borde inferior. */
@@ -778,25 +781,50 @@
     function imageUrl(value){const raw=String(value||"").trim();const markdown=raw.match(/^\[?(https?:\/\/[^\]]+)\]?\((https?:\/\/[^)]+)\)$/);return markdown?markdown[2]:raw.replace(/^\[|\]$/g,"");}
     function vehicleCode(v){return String(v.ID_PUBLICACION || v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}
     function codeNumber(v){const m=vehicleCode(v).match(/(\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}
+    const MOTOR_ADMIN_STORAGE_KEY = "motor_hn_private_admin_v1";
+    let motorAdminToken = "";
+    try { motorAdminToken = localStorage.getItem(MOTOR_ADMIN_STORAGE_KEY) || ""; } catch (_) {}
+    if (motorAdminToken) document.body.classList.add("admin-mode");
+    // Cinco toques rápidos sobre el logotipo activan el modo privado en este navegador.
+    const brandTrigger = document.querySelector(".brand-art");
+    if (brandTrigger) {
+      let brandTapCount = 0, brandTapTimer = null;
+      brandTrigger.addEventListener("click", () => {
+        brandTapCount++;
+        clearTimeout(brandTapTimer);
+        brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1800);
+        if (brandTapCount >= 5) {
+          brandTapCount = 0;
+          const entered = prompt("Clave administrativa de MOTOR HN:");
+          if (!entered) return;
+          motorAdminToken = entered.trim();
+          try { localStorage.setItem(MOTOR_ADMIN_STORAGE_KEY, motorAdminToken); } catch (_) {}
+          document.body.classList.add("admin-mode");
+          alert("Modo administrativo activado en este teléfono.");
+          renderHomeRotation();
+        }
+      });
+    }
     function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
         const photo = imageUrl(v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL);
         const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
-        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "" : " price-negotiable") + '">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button><button type="button" class="admin-remove-ad" data-admin-remove="' + index + '" style="margin-top:6px;font-size:11px">Retirar anuncio</button></div></article>';
+        const price = v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir";
+        const priceClass = price === "Precio a convenir" ? " price-negotiable" : "";
+        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + priceClass + '">' + price + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button>' + (motorAdminToken ? '<button type="button" class="admin-remove-ad" data-admin-remove="' + index + '" style="margin-top:6px;font-size:11px">Borrado administrativo</button>' : '') + '</div></article>';
       }).join("");
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
       target.querySelectorAll("[data-admin-remove]").forEach(button => button.addEventListener("click",async()=>{
         const v=items[Number(button.dataset.adminRemove)];
-        if(!confirm("¿Retirar la publicación "+vehicleCode(v)+"?"))return;
-        const token=prompt("Clave administrativa:");
-        if(!token)return;
         button.disabled=true;
+        button.textContent="Borrando…";
         try{
-          const result=await apiPost({action:"vehicleAdminDelete",id:vehicleCode(v),admin_token:token});
-          if(!result.success)throw new Error(result.error||"No se pudo retirar");
-          alert(result.message||"Publicación retirada.");await loadVehicles();
-        }catch(error){alert(error.message);}finally{button.disabled=false;}
+          const result=await apiPost({action:"vehicleAdminDelete",id:vehicleCode(v),admin_token:motorAdminToken});
+          if(!result.success)throw new Error(result.error||"No se pudo borrar");
+          button.closest(".vehicle").remove();
+          homeVehicles=homeVehicles.filter(item=>vehicleCode(item)!==vehicleCode(v));
+        }catch(error){alert(error.message);button.disabled=false;button.textContent="Borrado administrativo";}
       }));
     }
     let homeRotationStart = 0;
