@@ -96,7 +96,8 @@ function createVehicle(d){
 function myVehicles(e){
   var password=val(param(e,'password',''));if(!password)throw new Error('Ingresa tu contraseña');
   var t=table(C.V,H.V),list=[];
-  t.r.forEach(function(r){var x=obj(r,t.p);if(checkPassword(password,val(x.HASH_CONTRASENA))&&norm(x.ESTADO)!=='ELIMINADO')list.push(cleanVehicle(x));});
+  t.r.forEach(function(r){var x=obj(r,t.p),state=norm(x.ESTADO);if(checkPassword(password,val(x.HASH_CONTRASENA))&&state!=='ELIMINADO')list.push(cleanVehicle(x));});
+  list.sort(function(a,b){return (date(b.FECHA_PUBLICACION)||0)-(date(a.FECHA_PUBLICACION)||0);});
   return {success:true,total:list.length,vehicles:list};
 }
 function editVehicle(d){
@@ -146,11 +147,10 @@ function cloudinaryDelete_(url){
   var result=JSON.parse(response.getContentText());if(result.result!=='ok'&&result.result!=='not found')throw new Error('Cloudinary: '+(result.error&&result.error.message||result.result||response.getResponseCode()));
 }
 function serviceTypeKey(value){var key=norm(value);return key==='FLETE'?'FLETES':key;}
-function nationalServiceCategory(category){return ['FLETES','GRUAS','UBER'].indexOf(serviceTypeKey(category))>=0;}
 function services(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),mun=norm(param(e,'municipality','')),list=[];
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;if(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category))return;
-    var national=norm(x.COBERTURA)==='NACIONAL'&&nationalServiceCategory(category);
+    var national=norm(x.COBERTURA)==='NACIONAL';
     var deps=norm(x.DEPARTAMENTO).split(',').map(function(z){return z.trim();}).filter(Boolean);
     if(dep&&!national&&deps.indexOf(dep)<0)return;
     if(mun&&!national&&norm(x.MUNICIPIO)!==mun)return;
@@ -163,15 +163,15 @@ function serviceDepartments(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),set={};
   var all=['ATLANTIDA','CHOLUTECA','COLON','COMAYAGUA','COPAN','CORTES','EL PARAISO','FRANCISCO MORAZAN','GRACIAS A DIOS','INTIBUCA','ISLAS DE LA BAHIA','LA PAZ','LEMPIRA','OCOTEPEQUE','OLANCHO','SANTA BARBARA','VALLE','YORO'];
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category)))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
-    if(norm(x.COBERTURA)==='NACIONAL'&&nationalServiceCategory(category)){all.forEach(function(d){set[d]=true;});return;}
+    if(norm(x.COBERTURA)==='NACIONAL'){all.forEach(function(d){set[d]=true;});return;}
     norm(x.DEPARTAMENTO).split(',').forEach(function(d){d=d.trim();if(d)set[d]=true;});
   });
   return {success:true,departments:Object.keys(set).sort()};
 }
 function serviceMunicipalities(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),set={},national=false;
-  t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&norm(x.TIPO_SERVICIO)!==category))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
-    if(norm(x.COBERTURA)==='NACIONAL'&&nationalServiceCategory(category)){national=true;return;}
+  t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category)))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
+    if(norm(x.COBERTURA)==='NACIONAL'){national=true;return;}
     var deps=norm(x.DEPARTAMENTO).split(',').map(function(z){return z.trim();});if(dep&&deps.indexOf(dep)<0)return;var m=val(x.MUNICIPIO);if(m)set[m]=true;
   });
   return {success:true,national:national,municipalities:Object.keys(set).sort()};
@@ -211,9 +211,24 @@ function adComplete(d){
   }finally{lock.releaseLock();}
 }
 function expireVehicles(){
-  var t=table(C.V,H.V),count=0,now=Date.now();
-  t.r.forEach(function(r,i){var x=obj(r,t.p),end=date(x.FECHA_VENCIMIENTO);if(active(x.ESTADO)&&end&&end.getTime()<=now){cell(t,i+2,'ESTADO','ELIMINANDO');cell(t,i+2,'FECHA_ACTUALIZACION',new Date());try{removeVehicleImages_(t,i+2);count++;}catch(e){cell(t,i+2,'OBSERVACIONES_ADMIN','Pendiente Cloudinary: '+e.message);}}});
-  return {success:true,expired:count};
+  var t=table(C.V,H.V),count=0,pending=0,now=Date.now();
+  t.r.forEach(function(r,i){
+    var x=obj(r,t.p),state=norm(x.ESTADO),end=date(x.FECHA_VENCIMIENTO);
+    var expired=active(state)&&end&&end.getTime()<=now;
+    if(!expired&&state!=='ELIMINANDO')return;
+    if(expired){cell(t,i+2,'ESTADO','ELIMINANDO');cell(t,i+2,'FECHA_ACTUALIZACION',new Date());}
+    try{
+      var result=removeVehicleImages_(t,i+2);
+      if(result&&result.success)count++;else pending++;
+    }catch(e){cell(t,i+2,'OBSERVACIONES_ADMIN','Pendiente Cloudinary: '+e.message);pending++;}
+  });
+  return {success:true,expired:count,pending:pending};
+}
+function installMotorExpiryTrigger(){
+  var triggers=ScriptApp.getProjectTriggers();
+  triggers.forEach(function(trigger){if(trigger.getHandlerFunction()==='expireVehicles')ScriptApp.deleteTrigger(trigger);});
+  ScriptApp.newTrigger('expireVehicles').timeBased().everyHours(1).create();
+  return {success:true,message:'Limpieza automática de publicaciones vencidas configurada cada hora.'};
 }
 function setMotorSecrets(){
   var ui=SpreadsheetApp.getUi(),props=PropertiesService.getScriptProperties();
