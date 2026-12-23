@@ -739,7 +739,7 @@
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
     }
     let homeRotationStart = 0;
-    function renderHomeRotation(){if(!homeVehicles.length)return;const visible=[];for(let i=0;i<Math.min(4,homeVehicles.length);i++)visible.push(homeVehicles[(homeRotationStart+i)%homeVehicles.length]);showVehicles(visible,grid);}
+    function renderHomeRotation(){if(!homeVehicles.length)return;grid.style.gridTemplateColumns="minmax(0,1fr)";showVehicles([homeVehicles[homeRotationStart%homeVehicles.length]],grid);}
     async function loadVehicles(params = {}) {
       if (params.type) grid.setAttribute('aria-busy','true');
       try {
@@ -752,7 +752,7 @@
           if (homeRotationTimer) clearInterval(homeRotationTimer);
           homeRotationStart = 0;
           renderHomeRotation();
-          homeRotationTimer = homeVehicles.length > 4 ? setInterval(() => { homeRotationStart = (homeRotationStart + 1) % homeVehicles.length; renderHomeRotation(); },3000) : null;
+          homeRotationTimer = homeVehicles.length > 1 ? setInterval(() => { homeRotationStart = (homeRotationStart + 1) % homeVehicles.length; renderHomeRotation(); },3000) : null;
         }
         grid.removeAttribute('aria-busy');
         statusLine.textContent = "Conectado a MOTOR HN";
