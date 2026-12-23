@@ -598,7 +598,7 @@
 
     <section aria-labelledby="recent-title">
       <div class="section-head">
-        <div class="section-title"><span class="star">★</span><h2 id="recent-title">Vehículos recientes</h2></div>
+        <div class="section-title"><span class="star">★</span><h2 id="recent-title">Vehículos</h2></div>
         <button type="button" class="category-search-btn" id="viewAllBtn" aria-label="Abrir categorías"><span aria-hidden="true">☷</span> Categorías</button>
       </div>
       <div id="vehicleGrid" class="vehicle-grid">
@@ -662,7 +662,7 @@
       <label>Lateral izquierda<input name="foto_izquierda" type="file" accept="image/*"></label><label>Lateral derecha<input name="foto_derecha" type="file" accept="image/*"></label>
       <label>Departamento<input name="departamento" required></label><label>Municipio<input name="municipio" required></label>
       <label>Contraseña para editar o eliminar<input name="password" type="password" minlength="6" autocomplete="new-password" required><small>Guardá esta contraseña: la necesitarás para administrar tu publicación.</small></label>
-      <label class="form-check form-wide"><input name="acepta_30_dias" type="checkbox" required> Acepto que el anuncio estará publicado durante 30 días.</label>
+      <label class="form-check form-wide"><input name="acepta_30_dias" type="checkbox" required> Acepto que el anuncio estará publicado durante 21 días.</label>
       <button class="action form-wide" type="submit" id="sendVehicle">Publicar vehículo</button><p class="form-wide" id="formMessage"></p>
     </form>
   </section>
@@ -704,7 +704,7 @@
       }, 0);
     });
     runAdSequence();
-    const MOTOR_HN_API_URL = "https://script.google.com/macros/s/AKfycbxqiZGfqefLBuCSJ5XgJ2mEwtKW8cFvIePdXfGgoKM_U9wMT5xuJ7P2DkvzIz6NUlSC/exec";
+    const MOTOR_HN_API_URL = "https://script.google.com/macros/s/AKfycbz6578byeVBe9qI5_JSx3N0eexLaiTLh8knsXHK7udNLke94Ra-YDoXEsSmFddszyGY0A/exec";
     const grid = document.getElementById("vehicleGrid");
     const modal = document.getElementById("publishModal");
     const categoryPanel = document.getElementById("categoryPanel");
@@ -819,14 +819,16 @@
       grid.setAttribute("aria-busy","true");
       grid.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículos"><i></i><i></i><i></i></div>';
       try {
-        homeVehicles = await getSheetVehicles();
+        const data = await apiGet("vehicles");
+        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+        homeVehicles = (data.vehicles || []).slice(0,50);
         renderHomeRotation();
         grid.removeAttribute("aria-busy");
-        statusLine.textContent = "Conectado a Google Sheets";
+        statusLine.textContent = "Conectado a MOTOR HN";
       } catch (err) {
         grid.removeAttribute("aria-busy");
-        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos desde Google Sheets: ' + esc(err.message) + '</div>';
-        statusLine.textContent = "Error al consultar Google Sheets";
+        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
+        statusLine.textContent = "Error al consultar MOTOR HN";
       }
     }
     function openPublish() { modal.style.display = "block"; modal.scrollTop = 0; }
