@@ -70,12 +70,16 @@ jobs:
           echo "=== DEPLOYMENTS ==="
           clasp list-deployments
 
-      - name: Test deployed web endpoint
+      - name: Compare both deployed web endpoints
         run: |
-          echo "=== HEALTH ENDPOINT HTTP TEST ==="
-          curl -sS -L --max-time 30 -D /tmp/motor_headers.txt "https://script.google.com/macros/s/AKfycbz6578byeVBe9qI5_JSx3N0eexLaiTLh8knsXHK7udNLke94Ra-YDoXEsSmFddszyGY0A/exec?action=health" -o /tmp/motor_body.txt || true
-          echo "--- RESPONSE HEADERS ---"
-          cat /tmp/motor_headers.txt
-          echo "--- RESPONSE BODY (first 2000 chars) ---"
-          head -c 2000 /tmp/motor_body.txt
-          echo
+          for TARGET in "FRONTEND|AKfycbz6578byeVBe9qI5_JSx3N0eexLaiTLh8knsXHK7udNLke94Ra-YDoXEsSmFddszyGY0A" "HEAD|AKfycbyCjf6USA-Y6Icpm_UKC__XuSUA1RL0mGVozMTUi_yO"; do
+            LABEL="${TARGET%%|*}"
+            DEPLOYMENT="${TARGET#*|}"
+            echo "=== $LABEL ENDPOINT ==="
+            curl -sS -L --max-time 30 -D "/tmp/${LABEL}_headers.txt" "https://script.google.com/macros/s/${DEPLOYMENT}/exec?action=health" -o "/tmp/${LABEL}_body.txt" || true
+            echo "--- HTTP HEADERS ---"
+            cat "/tmp/${LABEL}_headers.txt"
+            echo "--- RESPONSE BODY (first 2000 chars) ---"
+            head -c 2000 "/tmp/${LABEL}_body.txt"
+            echo
+          done
