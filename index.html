@@ -737,9 +737,21 @@
       target.innerHTML = items.map((v,index) => {
         const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL;
         const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
-        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "" : " price-negotiable") + '">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button></div></article>';
+        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "" : " price-negotiable") + '">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button><button type="button" class="admin-remove-ad" data-admin-remove="' + index + '" style="margin-top:6px;font-size:11px">Retirar anuncio</button></div></article>';
       }).join("");
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
+      target.querySelectorAll("[data-admin-remove]").forEach(button => button.addEventListener("click",async()=>{
+        const v=items[Number(button.dataset.adminRemove)];
+        if(!confirm("¿Retirar la publicación "+vehicleCode(v)+"?"))return;
+        const token=prompt("Clave administrativa:");
+        if(!token)return;
+        button.disabled=true;
+        try{
+          const result=await apiPost({action:"vehicleAdminDelete",id:vehicleCode(v),admin_token:token});
+          if(!result.success)throw new Error(result.error||"No se pudo retirar");
+          alert(result.message||"Publicación retirada.");await loadVehicles();
+        }catch(error){alert(error.message);}finally{button.disabled=false;}
+      }));
     }
     let homeRotationStart = 0;
     function renderHomeRotation(){if(!homeVehicles.length)return;grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
