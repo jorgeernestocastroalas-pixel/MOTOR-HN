@@ -741,7 +741,7 @@
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
     }
     let homeRotationStart = 0;
-    function renderHomeRotation(){if(!homeVehicles.length)return;grid.style.gridTemplateColumns="minmax(0,1fr)";showVehicles([homeVehicles[homeRotationStart%homeVehicles.length]],grid);}
+    function renderHomeRotation(){if(!homeVehicles.length)return;grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
     async function loadVehicles(params = {}) {
       if (params.type) grid.setAttribute('aria-busy','true');
       try {
@@ -750,11 +750,11 @@
         if (params.type) {
           // Los resultados por categoría se muestran únicamente en el panel de navegación.
         } else {
-          homeVehicles = (data.vehicles || []).slice().sort((a,b)=>codeNumber(a)-codeNumber(b));
+          homeVehicles = (data.vehicles || []).slice(0,50);
           if (homeRotationTimer) clearInterval(homeRotationTimer);
           homeRotationStart = 0;
           renderHomeRotation();
-          homeRotationTimer = homeVehicles.length > 1 ? setInterval(() => { homeRotationStart = (homeRotationStart + 1) % homeVehicles.length; renderHomeRotation(); },3000) : null;
+          homeRotationTimer = null;
         }
         grid.removeAttribute('aria-busy');
         statusLine.textContent = "Conectado a MOTOR HN";
