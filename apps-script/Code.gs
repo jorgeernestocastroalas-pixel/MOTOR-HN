@@ -162,7 +162,7 @@ function services(e){
 function serviceDepartments(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),set={};
   var all=['ATLANTIDA','CHOLUTECA','COLON','COMAYAGUA','COPAN','CORTES','EL PARAISO','FRANCISCO MORAZAN','GRACIAS A DIOS','INTIBUCA','ISLAS DE LA BAHIA','LA PAZ','LEMPIRA','OCOTEPEQUE','OLANCHO','SANTA BARBARA','VALLE','YORO'];
-  t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&norm(x.TIPO_SERVICIO)!==category))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
+  t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category)))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
     if(norm(x.COBERTURA)==='NACIONAL'&&nationalServiceCategory(category)){all.forEach(function(d){set[d]=true;});return;}
     norm(x.DEPARTAMENTO).split(',').forEach(function(d){d=d.trim();if(d)set[d]=true;});
   });
