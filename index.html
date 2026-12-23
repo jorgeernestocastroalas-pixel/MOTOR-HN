@@ -752,7 +752,7 @@
           if (homeRotationTimer) clearInterval(homeRotationTimer);
           homeRotationStart = 0;
           renderHomeRotation();
-          homeRotationTimer = homeVehicles.length > 4 ? setInterval(() => { homeRotationStart = (homeRotationStart + 1) % homeVehicles.length; renderHomeRotation(); },5000) : null;
+          homeRotationTimer = homeVehicles.length > 4 ? setInterval(() => { homeRotationStart = (homeRotationStart + 1) % homeVehicles.length; renderHomeRotation(); },3000) : null;
         }
         grid.removeAttribute('aria-busy');
         statusLine.textContent = "Conectado a MOTOR HN";
