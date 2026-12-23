@@ -718,11 +718,48 @@
     async function apiGet(action, params = {}) {
       const u = new URL(MOTOR_HN_API_URL);
       u.searchParams.set("action", action);
-      Object.entries(params).forEach(([k,v]) => { if (v) u.searchParams.set(k,v); });
-      const r = await fetch(u.toString());
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
+      Object.entries(params).forEach(([k,v]) => { if (v !== undefined && v !== null && v !== "") u.searchParams.set(k,v); });
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const r = await fetch(u.toString(), {signal:controller.signal, cache:"no-store"});
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const data = await r.json();
+        if (data && data.success === false) throw new Error(data.error || "La consulta no pudo completarse");
+        return data;
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error("La conexión tardó más de 15 segundos. Intenta nuevamente.");
+        throw error;
+      } finally { clearTimeout(timeout); }
     }
+    async function showPaidInterstitial() {
+      try {
+        const deviceKey = "motor_hn_device_v1";
+        let device = localStorage.getItem(deviceKey);
+        if (!device) { device = (crypto.randomUUID ? crypto.randomUUID() : "d"+Date.now()+Math.random().toString(16).slice(2)); localStorage.setItem(deviceKey,device); }
+        const result = await apiGet("adNext",{device});
+        if (!result.available || !result.ad) return;
+        const ad = result.ad, seconds = Number(result.duration_seconds || 10);
+        const layer = document.createElement("div");
+        layer.id = "motorPaidAdLayer";
+        layer.style.cssText = "position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:16px";
+        const media = String(ad.FORMATO||"").toUpperCase().includes("VIDEO")
+          ? document.createElement("video") : document.createElement("img");
+        media.src = ad.URL_IMAGEN_VIDEO; media.style.cssText = "max-width:100%;max-height:78vh;object-fit:contain";
+        if (media.tagName === "VIDEO") { media.autoplay=true; media.muted=true; media.playsInline=true; media.controls=false; }
+        const label=document.createElement("div"); label.textContent=ad.NOMBRE_ANUNCIO||"Publicidad"; label.style.cssText="margin:12px 0";
+        const progress=document.createElement("progress"); progress.max=seconds; progress.value=0; progress.style.cssText="width:min(90vw,420px)";
+        const close=document.createElement("button"); close.type="button"; close.textContent="10"; close.disabled=true; close.style.cssText="margin-top:14px;padding:10px 22px";
+        layer.append(media,label,progress,close); document.body.appendChild(layer);
+        const start=Date.now();
+        const tick=setInterval(()=>{const elapsed=Math.min(seconds,(Date.now()-start)/1000);progress.value=elapsed;close.textContent=elapsed>=seconds?"Cerrar":String(Math.ceil(seconds-elapsed));if(elapsed>=seconds){clearInterval(tick);close.disabled=false;}},100);
+        await new Promise(resolve=>close.addEventListener("click",resolve,{once:true}));
+        clearInterval(tick);
+        try { await apiPost({action:"adComplete",token:result.token}); } catch(e) { console.warn("No se pudo registrar la visualización",e); }
+        layer.remove();
+      } catch(error) { console.warn("Publicidad intermedia:",error); }
+    }
+    setTimeout(showPaidInterstitial, 7000);
     async function apiPost(data) {
       const r = await fetch(MOTOR_HN_API_URL, {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
       if (!r.ok) throw new Error("HTTP " + r.status);
