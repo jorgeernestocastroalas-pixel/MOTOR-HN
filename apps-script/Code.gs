@@ -78,7 +78,7 @@ function vehicle(e){
   return {success:false,error:'No se encontró la publicación'};
 }
 function createVehicle(d){
-  var fields=['tipo_vehiculo','marca','modelo','anio','precio_hnl','descripcion','foto_frontal_url','departamento','municipio','whatsapp','password'];
+  var fields=['tipo_vehiculo','marca','modelo','anio','descripcion','foto_frontal_url','departamento','municipio','whatsapp','password'];
   fields.forEach(function(k){if(val(d[k])==='')throw new Error('Falta el campo '+k);});
   if(d.acepta_30_dias!==true)throw new Error('Debes aceptar los 21 días de publicación');
   if(val(d.password).length<6)throw new Error('La contraseña debe tener al menos 6 caracteres');
