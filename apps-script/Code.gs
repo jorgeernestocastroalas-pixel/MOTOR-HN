@@ -169,7 +169,7 @@ function cloudinaryDelete_(url){
   var response=UrlFetchApp.fetch('https://api.cloudinary.com/v1_1/'+cloud+'/image/destroy',{method:'post',payload:{public_id:publicId,timestamp:String(timestamp),api_key:key,signature:sig},muteHttpExceptions:true});
   var result=JSON.parse(response.getContentText());if(result.result!=='ok'&&result.result!=='not found')throw new Error('Cloudinary: '+(result.error&&result.error.message||result.result||response.getResponseCode()));
 }
-function serviceTypeKey(value){var key=norm(value);return key==='FLETE'?'FLETES':key;}
+function serviceTypeKey(value){return norm(value);}
 function services(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),mun=norm(param(e,'municipality','')),list=[];
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;if(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category))return;
