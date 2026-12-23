@@ -780,7 +780,17 @@
       return Number.isNaN(parsed) ? 0 : parsed;
     }
     async function getSheetVehicles() {
-      const response = await fetch(MOTOR_HN_SHEET_CSV, {cache:"no-store"});
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      let response;
+      try {
+        response = await fetch(MOTOR_HN_SHEET_CSV, {cache:"no-store",signal:controller.signal});
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error("Google Sheets tardó más de 15 segundos en responder. Revisá la conexión e intentá nuevamente.");
+        throw new Error("No se pudo establecer conexión con Google Sheets: " + (error.message || "error de red"));
+      } finally {
+        clearTimeout(timeout);
+      }
       if (!response.ok) throw new Error("No se pudo leer Google Sheets (HTTP " + response.status + ").");
       const csv = await response.text();
       const rows = parseSheetCsv(csv);
