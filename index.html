@@ -577,6 +577,7 @@
           <button type="button" class="servicio-card-btn" data-service="CARWASH"><span class="ico-srv ico-srv-carwash" aria-hidden="true"></span><span class="servicio-label">Car Wash</span></button>
           <button type="button" class="servicio-card-btn" data-service="FLETES"><span class="ico-srv ico-srv-fletes" aria-hidden="true"></span><span class="servicio-label">Fletes</span></button>
           <button type="button" class="servicio-card-btn" data-service="GRUAS"><span class="ico-srv ico-srv-gruas" aria-hidden="true"></span><span class="servicio-label">Grúas</span></button>
+          <button type="button" class="servicio-card-btn" data-service="COVER"><span aria-hidden="true" style="font-size:25px;line-height:1">🛡️</span><span class="servicio-label">Cover</span></button>
           <button type="button" class="servicio-card-btn" data-service="UBER"><span class="ico-srv ico-srv-uber" aria-hidden="true"></span><span class="servicio-label">Uber</span></button>
         </div>
         <button type="button" class="carousel-nav-arrow next" onclick="moverCarruselServicios(1)" aria-label="Siguiente">&#10095;</button>
@@ -909,36 +910,26 @@
       }
       grid.setAttribute("aria-busy","true");
       grid.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículos"><i></i><i></i><i></i></div>';
-      let rendered = false;
-      let failures = 0;
-      const finishError = message => {
-        failures++;
-        if (!rendered && failures === 2) {
-          grid.removeAttribute("aria-busy");
-          grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(message) + '</div>';
-          statusLine.textContent = "Error al consultar MOTOR HN";
-        }
-      };
-      const applyVehicles = items => {
-        const merged = new Map(homeVehicles.map(v => [vehicleCode(v), v]).filter(([id]) => id));
-        (items || []).forEach(v => {
-          const id = vehicleCode(v);
-          if (!id) return;
-          merged.set(id, { ...(merged.get(id) || {}), ...v });
-        });
-        homeVehicles = Array.from(merged.values())
-          .sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION))
+      try {
+        const data = await apiGet("vehicles");
+        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+        homeVehicles = (data.vehicles || [])
+          .sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION) || vehicleCode(b).localeCompare(vehicleCode(a)))
           .slice(0,50);
         renderHomeRotation();
-        grid.removeAttribute("aria-busy");
-        rendered = true;
         statusLine.textContent = "Conectado a MOTOR HN";
-      };
-      getSheetVehicles().then(applyVehicles).catch(error => finishError(error.message));
-      apiGet("vehicles").then(data => {
-        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
-        applyVehicles(data.vehicles || []);
-      }).catch(error => finishError(error.message));
+      } catch (apiError) {
+        try {
+          homeVehicles = await getSheetVehicles();
+          renderHomeRotation();
+          statusLine.textContent = "Conectado a Google Sheets";
+        } catch (sheetError) {
+          grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(apiError.message || sheetError.message) + '</div>';
+          statusLine.textContent = "Error al consultar MOTOR HN";
+        }
+      } finally {
+        grid.removeAttribute("aria-busy");
+      }
     }
     function openPublish() { modal.style.display = "block"; modal.scrollTop = 0; }
     function closePublish() { modal.style.display = "none"; }
@@ -1081,7 +1072,8 @@
     const serviceResultsPanel = document.getElementById("serviceResultsPanel");
     const serviceResultsTitle = document.getElementById("serviceResultsTitle");
     const serviceResultsContent = document.getElementById("serviceResultsContent");
-    const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
+    const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber",COVER:"Cover"};
+    const serviceDepartmentOnly = new Set(["COVER","GRUAS","FLETES"]);
     function closeServicesModal(){serviceResultsPanel.hidden=true;}
     document.getElementById("closeServiceResults").addEventListener("click",closeServicesModal);
     serviceResultsPanel.addEventListener("click",event=>{if(event.target===serviceResultsPanel)closeServicesModal();});
@@ -1125,7 +1117,7 @@
         const d=await apiGet("serviceDepartments",{category}),deps=d.departments||[];
         if(!deps.length){serviceResultsContent.innerHTML='<div class="service-empty"><strong>NO HAY PROVEEDORES ACTIVOS.</strong><p>¡Registra tu servicio!</p></div>';return;}
         serviceResultsContent.innerHTML='<h3 style="color:#facc15">Selecciona departamento</h3>'+deps.map(x=>'<button type="button" class="action" data-service-dep="'+esc(x)+'" style="margin:4px">'+esc(x)+'</button>').join("");
-        serviceResultsContent.querySelectorAll("[data-service-dep]").forEach(btn=>btn.addEventListener("click",()=>openServiceMunicipalities(category,btn.dataset.serviceDep)));
+        serviceResultsContent.querySelectorAll("[data-service-dep]").forEach(btn=>btn.addEventListener("click",()=>serviceDepartmentOnly.has(norm(category))?showServiceProviders(category,btn.dataset.serviceDep,""):openServiceMunicipalities(category,btn.dataset.serviceDep)));
       }catch(e){serviceResultsContent.textContent=e.message;}
     }
     async function openServiceMunicipalities(category,department){
