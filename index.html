@@ -667,6 +667,11 @@
     </form>
   </section>
 
+  <section id="myAdsPanel" class="overlay-modal" style="display:none;position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;padding:18px">
+    <div class="section-head"><h2>Mis anuncios</h2><button type="button" class="action dark" id="closeMyAds">Cerrar ✕</button></div>
+    <label>Contraseña de publicación<input id="myAdsPassword" type="password" autocomplete="current-password"></label>
+    <button type="button" class="action" id="findMyAds">Consultar anuncios</button><div id="myAdsResults"></div>
+  </section>
   <nav class="nav">
     <button data-nav="inicio" class="active"><span>⌂</span>Inicio</button>
     <button data-nav="publicar"><span>⊕</span>Publicar</button>
@@ -1108,13 +1113,71 @@
       } catch (err) { message.textContent = "No se pudo publicar: " + err.message; }
       finally { button.disabled = false; }
     });
+    const myAdsPanel=document.getElementById("myAdsPanel"),myAdsResults=document.getElementById("myAdsResults");
+    document.getElementById("closeMyAds").addEventListener("click",()=>myAdsPanel.style.display="none");
+    document.getElementById("findMyAds").addEventListener("click",async()=>{
+      const password=document.getElementById("myAdsPassword").value.trim();
+      if(!password){alert("Escribe tu contraseña.");return;}
+      myAdsResults.textContent="Consultando…";
+      try{
+        const data=await apiGet("myVehicles",{password});
+        if(!data.success)throw new Error(data.error||"No se pudieron consultar los anuncios");
+        const list=data.vehicles||[];
+        if(!list.length){myAdsResults.innerHTML='<p>No hay anuncios asociados a esa contraseña.</p>';return;}
+        myAdsResults.innerHTML=list.map((v,i)=>'<article style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0"><strong>'+esc([v.MARCA,v.MODELO,v["AÑO"]].filter(Boolean).join(" "))+'</strong><p>'+esc(v.ID_PUBLICACION)+' · '+esc(v.ESTADO)+'</p><button type="button" data-edit-ad="'+i+'">Editar datos</button> <button type="button" data-delete-ad="'+i+'">Borrar</button></article>').join("");
+        myAdsResults.querySelectorAll("[data-edit-ad]").forEach(b=>b.addEventListener("click",async()=>{
+          const v=list[Number(b.dataset.editAd)];
+          const fields=[["marca","Marca",v.MARCA],["modelo","Modelo",v.MODELO],["anio","Año",v["AÑO"]],["precio_hnl","Precio",v.PRECIO_HNL],["descripcion","Descripción",v.DESCRIPCION],["departamento","Departamento",v.DEPARTAMENTO],["municipio","Municipio",v.MUNICIPIO],["whatsapp","WhatsApp",v.WHATSAPP]];
+          const payload={action:"vehicleEdit",id:v.ID_PUBLICACION,password};
+          for(const [key,label,current] of fields){const value=prompt(label,current??"");if(value===null)return;payload[key]=value;}
+          const result=await apiPost(payload);if(!result.success)throw new Error(result.error||"No se pudo editar");
+          alert("Anuncio actualizado.");document.getElementById("findMyAds").click();loadVehicles();
+        }));
+        myAdsResults.querySelectorAll("[data-delete-ad]").forEach(b=>b.addEventListener("click",async()=>{
+          const v=list[Number(b.dataset.deleteAd)];if(!confirm("¿Borrar el anuncio "+v.ID_PUBLICACION+"?"))return;
+          const result=await apiPost({action:"vehicleDelete",id:v.ID_PUBLICACION,password});
+          if(!result.success)throw new Error(result.error||"No se pudo borrar");
+          alert(result.message||"Anuncio eliminado.");document.getElementById("findMyAds").click();loadVehicles();
+        }));
+      }catch(err){myAdsResults.textContent=err.message;}
+    });
+    document.querySelectorAll(".servicio-card-btn").forEach(button=>button.addEventListener("click",()=>openServiceSearch(button.dataset.service)));
+    const servicePanel=document.getElementById("serviceResultsPanel"),serviceTitle=document.getElementById("serviceResultsTitle"),serviceContent=document.getElementById("serviceResultsContent");
+    document.getElementById("closeServiceResults").addEventListener("click",()=>servicePanel.hidden=true);
+    async function openServiceSearch(category){
+      servicePanel.hidden=false;serviceTitle.textContent=category;serviceContent.textContent="Cargando departamentos…";
+      try{
+        const d=await apiGet("serviceDepartments",{category});
+        const deps=d.departments||[];
+        if(!deps.length){serviceContent.innerHTML='<p>No hay proveedores activos en esta categoría.</p>';return;}
+        serviceContent.innerHTML='<h3>Selecciona departamento</h3>'+deps.map(x=>'<button type="button" data-service-dep="'+esc(x)+'">'+esc(x)+'</button>').join("");
+        serviceContent.querySelectorAll("[data-service-dep]").forEach(b=>b.addEventListener("click",()=>openServiceMunicipalities(category,b.dataset.serviceDep)));
+      }catch(e){serviceContent.textContent=e.message;}
+    }
+    async function openServiceMunicipalities(category,department){
+      serviceTitle.textContent=category+" · "+department;serviceContent.textContent="Cargando municipios…";
+      try{
+        const d=await apiGet("serviceMunicipalities",{category,department}),munis=d.municipalities||[];
+        serviceContent.innerHTML='<button type="button" id="serviceAllMunicipalities">Ver todo el departamento</button><h3>Selecciona municipio</h3>'+munis.map(x=>'<button type="button" data-service-mun="'+esc(x)+'">'+esc(x)+'</button>').join("");
+        document.getElementById("serviceAllMunicipalities").addEventListener("click",()=>showServiceProviders(category,department,""));
+        serviceContent.querySelectorAll("[data-service-mun]").forEach(b=>b.addEventListener("click",()=>showServiceProviders(category,department,b.dataset.serviceMun)));
+      }catch(e){serviceContent.textContent=e.message;}
+    }
+    async function showServiceProviders(category,department,municipality){
+      serviceTitle.textContent=category+" · "+(municipality||department);serviceContent.textContent="Buscando proveedores…";
+      try{
+        const d=await apiGet("services",{category,department,municipality}),items=d.services||[];
+        if(!items.length){serviceContent.innerHTML="<p>No hay proveedores en esta ubicación.</p>";return;}
+        serviceContent.innerHTML=items.map(x=>'<article style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0"><strong>'+esc(x.NOMBRE_COMERCIAL||x.NOMBRE||"Proveedor")+'</strong><p>'+esc(x.ESPECIALIDADES||x.DESCRIPCION||"")+'</p><p>'+esc([x.MUNICIPIO,x.DEPARTAMENTO].filter(Boolean).join(", "))+'</p><p>'+esc(x.DIRECCION_REFERENCIA||"")+'</p><p>'+esc(x.HORARIOS||"")+'</p>'+(x.WHATSAPP?'<a href="https://wa.me/'+esc(String(x.WHATSAPP).replace(/[^0-9]/g,""))+'" target="_blank" rel="noopener">WhatsApp</a>':"")+(x.URL_DESTINO?'<p><a href="'+esc(x.URL_DESTINO)+'" target="_blank" rel="noopener">Más información</a></p>':"")+'</article>').join("");
+      }catch(e){serviceContent.textContent=e.message;}
+    }
     document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click",() => {
       document.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("active"));
       button.classList.add("active");
       const target = button.dataset.nav;
       if (target === "inicio") window.scrollTo({top:0,behavior:"smooth"});
       else if (target === "publicar") openPublish();
-      else if (target === "mis-anuncios") alert("Para administrar tus anuncios se necesitará el código de publicación y la contraseña que registraste al publicarlo. Esta sección todavía no está habilitada.");
+      else if (target === "mis-anuncios") { myAdsPanel.style.display="block"; myAdsResults.innerHTML=""; document.getElementById("myAdsPassword").value=""; }
       else window.location.href = "https://wa.me/50488362713";
     }));
     loadVehicles();
