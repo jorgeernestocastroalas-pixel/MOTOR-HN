@@ -1,3 +1,4 @@
+
 name: Deploy Apps Script
 
 on:
@@ -12,6 +13,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,9 +32,20 @@ jobs:
           CLASP_JSON: ${{ secrets.CLASP_JSON }}
           CLASP_DEPLOYMENT_ID: ${{ secrets.CLASP_DEPLOYMENT_ID }}
         run: |
-          test -n "$CLASPRC_JSON" || (echo "Missing GitHub secret: CLASPRC_JSON" && exit 1)
-          test -n "$CLASP_JSON" || (echo "Missing GitHub secret: CLASP_JSON" && exit 1)
-          test -n "$CLASP_DEPLOYMENT_ID" || (echo "Missing GitHub secret: CLASP_DEPLOYMENT_ID" && exit 1)
+          test -n "$CLASPRC_JSON" || (echo "Missing CLASPRC_JSON" && exit 1)
+          test -n "$CLASP_JSON" || (echo "Missing CLASP_JSON" && exit 1)
+          test -n "$CLASP_DEPLOYMENT_ID" || (echo "Missing CLASP_DEPLOYMENT_ID" && exit 1)
+
+          node -e '
+            const p = JSON.parse(process.env.CLASPRC_JSON);
+            const t = p.tokens?.default;
+
+            if (!t || !t.client_id || !t.client_secret || !t.refresh_token) {
+              throw new Error("Invalid clasp authentication structure");
+            }
+
+            console.log("CLASP authentication JSON validated successfully.");
+          '
 
       - name: Configure clasp authentication and project
         env:
@@ -41,7 +54,13 @@ jobs:
         run: |
           printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
           printf '%s' "$CLASP_JSON" > .clasp.json
-          node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('.clasp.json','utf8')); p.rootDir='apps-script'; fs.writeFileSync('.clasp.json', JSON.stringify(p, null, 2));"
+
+          node -e "
+            const fs = require('fs');
+            const p = JSON.parse(fs.readFileSync('.clasp.json', 'utf8'));
+            p.rootDir = 'apps-script';
+            fs.writeFileSync('.clasp.json', JSON.stringify(p, null, 2));
+          "
 
       - name: Push source and update existing deployment
         env:
