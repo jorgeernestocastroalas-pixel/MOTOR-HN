@@ -1236,36 +1236,6 @@
         }));
       }catch(err){myAdsResults.textContent=err.message;}
     });
-    document.querySelectorAll(".servicio-card-btn").forEach(button=>button.addEventListener("click",()=>openServiceSearch(button.dataset.service)));
-    const servicePanel=document.getElementById("serviceResultsPanel"),serviceTitle=document.getElementById("serviceResultsTitle"),serviceContent=document.getElementById("serviceResultsContent");
-    document.getElementById("closeServiceResults").addEventListener("click",()=>servicePanel.hidden=true);
-    async function openServiceSearch(category){
-      servicePanel.hidden=false;serviceTitle.textContent=category;serviceContent.textContent="Cargando departamentos…";
-      try{
-        const d=await apiGet("serviceDepartments",{category});
-        const deps=d.departments||[];
-        if(!deps.length){serviceContent.innerHTML='<p>No hay proveedores activos en esta categoría.</p>';return;}
-        serviceContent.innerHTML='<h3>Selecciona departamento</h3>'+deps.map(x=>'<button type="button" data-service-dep="'+esc(x)+'">'+esc(x)+'</button>').join("");
-        serviceContent.querySelectorAll("[data-service-dep]").forEach(b=>b.addEventListener("click",()=>openServiceMunicipalities(category,b.dataset.serviceDep)));
-      }catch(e){serviceContent.textContent=e.message;}
-    }
-    async function openServiceMunicipalities(category,department){
-      serviceTitle.textContent=category+" · "+department;serviceContent.textContent="Cargando municipios…";
-      try{
-        const d=await apiGet("serviceMunicipalities",{category,department}),munis=d.municipalities||[];
-        serviceContent.innerHTML='<button type="button" id="serviceAllMunicipalities">Ver todo el departamento</button><h3>Selecciona municipio</h3>'+munis.map(x=>'<button type="button" data-service-mun="'+esc(x)+'">'+esc(x)+'</button>').join("");
-        document.getElementById("serviceAllMunicipalities").addEventListener("click",()=>showServiceProviders(category,department,""));
-        serviceContent.querySelectorAll("[data-service-mun]").forEach(b=>b.addEventListener("click",()=>showServiceProviders(category,department,b.dataset.serviceMun)));
-      }catch(e){serviceContent.textContent=e.message;}
-    }
-    async function showServiceProviders(category,department,municipality){
-      serviceTitle.textContent=category+" · "+(municipality||department);serviceContent.textContent="Buscando proveedores…";
-      try{
-        const d=await apiGet("services",{category,department,municipality}),items=d.services||[];
-        if(!items.length){serviceContent.innerHTML="<p>No hay proveedores en esta ubicación.</p>";return;}
-        serviceContent.innerHTML=items.map(x=>'<article style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0"><strong>'+esc(x.NOMBRE_COMERCIAL||x.NOMBRE||"Proveedor")+'</strong><p>'+esc(x.ESPECIALIDADES||x.DESCRIPCION||"")+'</p><p>'+esc([x.MUNICIPIO,x.DEPARTAMENTO].filter(Boolean).join(", "))+'</p><p>'+esc(x.DIRECCION_REFERENCIA||"")+'</p><p>'+esc(x.HORARIOS||"")+'</p>'+(x.WHATSAPP?'<a href="https://wa.me/'+esc(String(x.WHATSAPP).replace(/[^0-9]/g,""))+'" target="_blank" rel="noopener">WhatsApp</a>':"")+(x.URL_DESTINO?'<p><a href="'+esc(x.URL_DESTINO)+'" target="_blank" rel="noopener">Más información</a></p>':"")+'</article>').join("");
-      }catch(e){serviceContent.textContent=e.message;}
-    }
     document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click",() => {
       document.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("active"));
       button.classList.add("active");
