@@ -1081,7 +1081,7 @@
     function serviceName(x){return x.NOMBRE_COMERCIAL||x.nombre_comercial||x.NOMBRE||x.nombre||"Proveedor";}
     function serviceLogo(x){return x.FOTO_LOGO_URL||x.LOGO_URL||x.logo_url||"";}
     function renderServiceList(items,category,department){
-      serviceResultsTitle.textContent=serviceCategoryNames[category]||category;
+      serviceResultsTitle.textContent=(serviceCategoryNames[category]||category)+(department?" · "+department:"");
       serviceResultsContent.innerHTML=items.map((x,i)=>'<article class="service-result-card">'+
         (serviceLogo(x)?'<div style="width:76px;height:76px;margin:0 auto 10px;border:2px solid #facc15;border-radius:12px;background:#080c14;display:grid;place-items:center;overflow:hidden"><img src="'+esc(serviceLogo(x))+'" alt="" style="width:100%;height:100%;object-fit:contain"></div>':'')+
         '<strong>'+esc(serviceName(x))+'</strong><p>'+esc(x.ESPECIALIDADES||x.DESCRIPCION||"")+'</p><p>'+esc(x.COBERTURA||"")+'</p>'+
