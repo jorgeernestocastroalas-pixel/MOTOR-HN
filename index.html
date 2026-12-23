@@ -892,13 +892,21 @@
         }
       };
       const applyVehicles = items => {
-        homeVehicles = (items || []).slice(0,50);
+        const merged = new Map(homeVehicles.map(v => [vehicleCode(v), v]).filter(([id]) => id));
+        (items || []).forEach(v => {
+          const id = vehicleCode(v);
+          if (!id) return;
+          merged.set(id, { ...(merged.get(id) || {}), ...v });
+        });
+        homeVehicles = Array.from(merged.values())
+          .sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION))
+          .slice(0,50);
         renderHomeRotation();
         grid.removeAttribute("aria-busy");
         rendered = true;
         statusLine.textContent = "Conectado a MOTOR HN";
       };
-      getSheetVehicles().then(items => { if (!rendered) applyVehicles(items); }).catch(error => finishError(error.message));
+      getSheetVehicles().then(applyVehicles).catch(error => finishError(error.message));
       apiGet("vehicles").then(data => {
         if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
         applyVehicles(data.vehicles || []);
