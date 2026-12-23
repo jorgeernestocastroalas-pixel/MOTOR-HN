@@ -1,4 +1,3 @@
-
 name: Deploy Apps Script
 
 on:
@@ -39,12 +38,12 @@ jobs:
           node -e '
             const p = JSON.parse(process.env.CLASPRC_JSON);
             const t = p.tokens?.default;
-
             if (!t || !t.client_id || !t.client_secret || !t.refresh_token) {
               throw new Error("Invalid clasp authentication structure");
             }
-
+            const frontendId = "AKfycbz6578byeVBe9qI5_JSx3N0eexLaiTLh8knsXHK7udNLke94Ra-YDoXEsSmFddszyGY0A";
             console.log("CLASP authentication JSON validated successfully.");
+            console.log("FRONTEND_ENDPOINT_MATCHES_DEPLOYMENT=" + (frontendId === process.env.CLASP_DEPLOYMENT_ID));
           '
 
       - name: Configure clasp authentication and project
