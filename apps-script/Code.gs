@@ -145,10 +145,11 @@ function cloudinaryDelete_(url){
   var response=UrlFetchApp.fetch('https://api.cloudinary.com/v1_1/'+cloud+'/image/destroy',{method:'post',payload:{public_id:publicId,timestamp:String(timestamp),api_key:key,signature:sig},muteHttpExceptions:true});
   var result=JSON.parse(response.getContentText());if(result.result!=='ok'&&result.result!=='not found')throw new Error('Cloudinary: '+(result.error&&result.error.message||result.result||response.getResponseCode()));
 }
+function nationalServiceCategory(category){return ['FLETES','GRUAS','UBER'].indexOf(norm(category))>=0;}
 function services(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),mun=norm(param(e,'municipality','')),list=[];
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;if(category&&norm(x.TIPO_SERVICIO)!==category)return;
-    var national=norm(x.COBERTURA)==='NACIONAL';
+    var national=norm(x.COBERTURA)==='NACIONAL'&&nationalServiceCategory(category);
     var deps=norm(x.DEPARTAMENTO).split(',').map(function(z){return z.trim();}).filter(Boolean);
     if(dep&&!national&&deps.indexOf(dep)<0)return;
     if(mun&&!national&&norm(x.MUNICIPIO)!==mun)return;
@@ -161,7 +162,7 @@ function serviceDepartments(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),set={};
   var all=['ATLANTIDA','CHOLUTECA','COLON','COMAYAGUA','COPAN','CORTES','EL PARAISO','FRANCISCO MORAZAN','GRACIAS A DIOS','INTIBUCA','ISLAS DE LA BAHIA','LA PAZ','LEMPIRA','OCOTEPEQUE','OLANCHO','SANTA BARBARA','VALLE','YORO'];
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&norm(x.TIPO_SERVICIO)!==category))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
-    if(norm(x.COBERTURA)==='NACIONAL'){all.forEach(function(d){set[d]=true;});return;}
+    if(norm(x.COBERTURA)==='NACIONAL'&&nationalServiceCategory(category)){all.forEach(function(d){set[d]=true;});return;}
     norm(x.DEPARTAMENTO).split(',').forEach(function(d){d=d.trim();if(d)set[d]=true;});
   });
   return {success:true,departments:Object.keys(set).sort()};
@@ -169,7 +170,7 @@ function serviceDepartments(e){
 function serviceMunicipalities(e){
   var t=table(C.S,H.S),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),set={},national=false;
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&norm(x.TIPO_SERVICIO)!==category))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
-    if(norm(x.COBERTURA)==='NACIONAL'){national=true;return;}
+    if(norm(x.COBERTURA)==='NACIONAL'&&nationalServiceCategory(category)){national=true;return;}
     var deps=norm(x.DEPARTAMENTO).split(',').map(function(z){return z.trim();});if(dep&&deps.indexOf(dep)<0)return;var m=val(x.MUNICIPIO);if(m)set[m]=true;
   });
   return {success:true,national:national,municipalities:Object.keys(set).sort()};
