@@ -775,12 +775,13 @@
     }
     let homeVehicles = [];
     let homeRotationTimer = null;
+    function imageUrl(value){const raw=String(value||"").trim();const markdown=raw.match(/^\[?(https?:\/\/[^\]]+)\]?\((https?:\/\/[^)]+)\)$/);return markdown?markdown[2]:raw.replace(/^\[|\]$/g,"");}
     function vehicleCode(v){return String(v.ID_PUBLICACION || v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}
     function codeNumber(v){const m=vehicleCode(v).match(/(\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}
     function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
-        const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL;
+        const photo = imageUrl(v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL);
         const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
         return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "" : " price-negotiable") + '">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button><button type="button" class="admin-remove-ad" data-admin-remove="' + index + '" style="margin-top:6px;font-size:11px">Retirar anuncio</button></div></article>';
       }).join("");
@@ -858,7 +859,7 @@
       const now = Date.now();
       return rows.filter(row => {
         const status = String(row.ESTADO || "").trim().toLocaleUpperCase("es-HN");
-        if (status && status !== "DISPONIBLE") return false;
+        if (status && !["DISPONIBLE","ACTIVO","ACTIVE","PUBLICADO","VIGENTE","SI","1"].includes(status)) return false;
         const expiry = sheetDateValue(row.FECHA_VENCIMIENTO);
         if (expiry && expiry <= now) return false;
         return true;
@@ -881,12 +882,18 @@
       grid.setAttribute("aria-busy","true");
       grid.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículos"><i></i><i></i><i></i></div>';
       try {
-        const data = await apiGet("vehicles");
-        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
-        homeVehicles = (data.vehicles || []).slice(0,50);
+        let data;
+        try {
+          data = await apiGet("vehicles");
+          if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+          homeVehicles = (data.vehicles || []).slice(0,50);
+        } catch (apiError) {
+          homeVehicles = await getSheetVehicles();
+          statusLine.textContent = "Conectado a MOTOR HN · modo alternativo";
+        }
         renderHomeRotation();
         grid.removeAttribute("aria-busy");
-        statusLine.textContent = "Conectado a MOTOR HN";
+        if (!statusLine.textContent.includes("modo alternativo")) statusLine.textContent = "Conectado a MOTOR HN";
       } catch (err) {
         grid.removeAttribute("aria-busy");
         grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
