@@ -577,7 +577,6 @@
           <button type="button" class="servicio-card-btn" data-service="CARWASH"><span class="ico-srv ico-srv-carwash" aria-hidden="true"></span><span class="servicio-label">Car Wash</span></button>
           <button type="button" class="servicio-card-btn" data-service="FLETES"><span class="ico-srv ico-srv-fletes" aria-hidden="true"></span><span class="servicio-label">Fletes</span></button>
           <button type="button" class="servicio-card-btn" data-service="GRUAS"><span class="ico-srv ico-srv-gruas" aria-hidden="true"></span><span class="servicio-label">Grúas</span></button>
-          <button type="button" class="servicio-card-btn" data-service="COVER"><span aria-hidden="true" style="font-size:25px;line-height:1">🛡️</span><span class="servicio-label">Cover</span></button>
           <button type="button" class="servicio-card-btn" data-service="UBER"><span class="ico-srv ico-srv-uber" aria-hidden="true"></span><span class="servicio-label">Uber</span></button>
         </div>
         <button type="button" class="carousel-nav-arrow next" onclick="moverCarruselServicios(1)" aria-label="Siguiente">&#10095;</button>
@@ -828,8 +827,16 @@
         }catch(error){alert(error.message);button.disabled=false;button.textContent="Borrado administrativo";}
       }));
     }
-    let homeRotationStart = 0;
-    function renderHomeRotation(){grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
+    function mixVehicleTypes(items){
+      const groups=new Map();
+      (items||[]).forEach(vehicle=>{const type=String(vehicle.TIPO_VEHICULO||"OTROS").trim().toLocaleUpperCase("es-HN");if(!groups.has(type))groups.set(type,[]);groups.get(type).push(vehicle);});
+      const queues=Array.from(groups.values()).map(group=>group.sort((a,b)=>sheetDateValue(b.FECHA_PUBLICACION)-sheetDateValue(a.FECHA_PUBLICACION)));
+      queues.sort((a,b)=>sheetDateValue(b[0]?.FECHA_PUBLICACION)-sheetDateValue(a[0]?.FECHA_PUBLICACION));
+      const mixed=[];let index=0,remaining=true;
+      while(remaining){remaining=false;queues.forEach(queue=>{if(index<queue.length){mixed.push(queue[index]);remaining=true;}});index++;}
+      return mixed;
+    }
+    function renderHomeRotation(){grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(mixVehicleTypes(homeVehicles).slice(0,50),grid);}
     const MOTOR_HN_SHEET_CSV = "https://docs.google.com/spreadsheets/d/12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8/export?format=csv&gid=382852765";
     function parseSheetCsv(csv) {
       const rows = [];
@@ -892,7 +899,8 @@
         const expiry = sheetDateValue(row.FECHA_VENCIMIENTO);
         if (expiry && expiry <= now) return false;
         return true;
-      }).sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION)).slice(0,50);
+      });
+      return mixVehicleTypes(rows).slice(0,50);
     }
     async function loadVehicles(params = {}) {
       if (params.type) {
@@ -913,9 +921,7 @@
       try {
         const data = await apiGet("vehicles");
         if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
-        homeVehicles = (data.vehicles || [])
-          .sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION) || vehicleCode(b).localeCompare(vehicleCode(a)))
-          .slice(0,50);
+        homeVehicles = data.vehicles || [];
         renderHomeRotation();
         statusLine.textContent = "Conectado a MOTOR HN";
       } catch (apiError) {
@@ -1072,8 +1078,8 @@
     const serviceResultsPanel = document.getElementById("serviceResultsPanel");
     const serviceResultsTitle = document.getElementById("serviceResultsTitle");
     const serviceResultsContent = document.getElementById("serviceResultsContent");
-    const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber",COVER:"Cover"};
-    const serviceDepartmentOnly = new Set(["COVER","GRUAS","FLETES"]);
+    const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
+    const serviceDepartmentOnly = new Set(["GRUAS","FLETES"]);
     function closeServicesModal(){serviceResultsPanel.hidden=true;}
     document.getElementById("closeServiceResults").addEventListener("click",closeServicesModal);
     serviceResultsPanel.addEventListener("click",event=>{if(event.target===serviceResultsPanel)closeServicesModal();});
