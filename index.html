@@ -728,7 +728,7 @@
         if (data && data.success === false) throw new Error(data.error || "La consulta no pudo completarse");
         return data;
       } catch (error) {
-        if (error.name === "AbortError") throw new Error("La conexión tardó más de 15 segundos. Intenta nuevamente.");
+        if (error.name === "AbortError") throw new Error("La conexión tardó más de 8 segundos. Intenta nuevamente.");
         throw error;
       } finally { clearTimeout(timeout); }
     }
@@ -759,7 +759,6 @@
         layer.remove();
       } catch(error) { console.warn("Publicidad intermedia:",error); }
     }
-    setTimeout(showPaidInterstitial, 7000);
     async function apiPost(data) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
@@ -770,7 +769,7 @@
         if (result && result.success === false) throw new Error(result.error || "La operación no pudo completarse");
         return result;
       } catch (error) {
-        if (error.name === "AbortError") throw new Error("La operación tardó más de 25 segundos. Intenta nuevamente.");
+        if (error.name === "AbortError") throw new Error("La operación tardó más de 12 segundos. Intenta nuevamente.");
         throw error;
       } finally { clearTimeout(timeout); }
     }
@@ -845,7 +844,7 @@
       try {
         response = await fetch(MOTOR_HN_SHEET_CSV, {cache:"no-store",signal:controller.signal});
       } catch (error) {
-        if (error.name === "AbortError") throw new Error("Google Sheets tardó más de 15 segundos en responder. Revisá la conexión e intentá nuevamente.");
+        if (error.name === "AbortError") throw new Error("Google Sheets tardó más de 8 segundos en responder. Revisá la conexión e intentá nuevamente.");
         throw new Error("No se pudo establecer conexión con Google Sheets: " + (error.message || "error de red"));
       } finally {
         clearTimeout(timeout);
@@ -937,6 +936,7 @@
       vehicleDetailModal.classList.add("open");
       document.body.classList.add("detail-open");
       vehicleDetailModal.scrollTop = 0;
+      showPaidInterstitial();
     }
     async function openSharedVehicleFromUrl() {
       const code = new URLSearchParams(window.location.search).get("vehicle");
