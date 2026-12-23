@@ -68,3 +68,5 @@ jobs:
         run: |
           clasp push --force
           clasp create-deployment --deploymentId "$CLASP_DEPLOYMENT_ID" --description "GitHub Actions $GITHUB_SHA"
+          echo "=== DEPLOYMENTS ==="
+          clasp list-deployments
