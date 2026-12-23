@@ -17,9 +17,9 @@
     #adsterra-home-header{top:env(safe-area-inset-top,0px)}
     #adsterra-home-footer{bottom:calc(82px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;transform:translateY(120%)}
     .ad-slot.ad-visible{visibility:visible;opacity:1;transform:translateY(0);transition:transform .35s ease,opacity .35s ease,visibility 0s}
-    body.is-typing .ad-slot,body.detail-open .ad-slot{visibility:hidden!important;opacity:0!important;transition:transform .5s ease,opacity .5s ease,visibility 0s linear .5s!important}
-    body.is-typing #adsterra-home-header,body.detail-open #adsterra-home-header{transform:translateY(-120%)!important}
-    body.is-typing #adsterra-home-footer,body.detail-open #adsterra-home-footer{transform:translateY(120%)!important}
+    body.is-typing .ad-slot,body.detail-open .ad-slot,body.service-detail-open .ad-slot{visibility:hidden!important;opacity:0!important;transition:transform .5s ease,opacity .5s ease,visibility 0s linear .5s!important}
+    body.is-typing #adsterra-home-header,body.detail-open #adsterra-home-header,body.service-detail-open #adsterra-home-header{transform:translateY(-120%)!important}
+    body.is-typing #adsterra-home-footer,body.detail-open #adsterra-home-footer,body.service-detail-open #adsterra-home-footer{transform:translateY(120%)!important}
     
 
     @media(min-width:600px){.ad-slot{height:54px}.ad-inner{transform:scale(.6)}#adsterra-home-footer{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
@@ -690,16 +690,44 @@
     const adHeader = document.getElementById("adsterra-home-header");
     const adFooter = document.getElementById("adsterra-home-footer");
     const adWait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    function generalAdsAllowed() {
+      return !document.body.classList.contains("is-typing") &&
+        !document.body.classList.contains("detail-open") &&
+        !document.body.classList.contains("service-detail-open");
+    }
+    function hideGeneralAds() {
+      adHeader.classList.remove("ad-visible");
+      adFooter.classList.remove("ad-visible");
+    }
+    async function waitInAdScreen(ms) {
+      const started = Date.now();
+      while (Date.now() - started < ms) {
+        if (!generalAdsAllowed()) return false;
+        await adWait(Math.min(200, ms - (Date.now() - started)));
+      }
+      return generalAdsAllowed();
+    }
     async function runAdSequence() {
-      await adWait(7000);
-      let showHeader = true;
+      let activeAd = null;
       while (true) {
-        const activeAd = showHeader ? adHeader : adFooter;
+        if (!generalAdsAllowed()) {
+          hideGeneralAds();
+          activeAd = null;
+          await adWait(200);
+          continue;
+        }
+        if (!activeAd) {
+          if (!await waitInAdScreen(7000)) continue;
+          activeAd = adHeader;
+        }
+        hideGeneralAds();
         activeAd.classList.add("ad-visible");
-        await adWait(4000);
-        activeAd.classList.remove("ad-visible");
-        showHeader = !showHeader;
-        await adWait(45000);
+        if (!await waitInAdScreen(30000)) {
+          hideGeneralAds();
+          activeAd = null;
+          continue;
+        }
+        activeAd = activeAd === adHeader ? adFooter : adHeader;
       }
     }
     document.addEventListener("focusin", event => {
@@ -1080,13 +1108,14 @@
     const serviceResultsContent = document.getElementById("serviceResultsContent");
     const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
     const serviceDepartmentOnly = new Set(["GRUAS","FLETES"]);
-    function closeServicesModal(){serviceResultsPanel.hidden=true;}
+    function closeServicesModal(){serviceResultsPanel.hidden=true;document.body.classList.remove("service-detail-open");}
     document.getElementById("closeServiceResults").addEventListener("click",closeServicesModal);
     serviceResultsPanel.addEventListener("click",event=>{if(event.target===serviceResultsPanel)closeServicesModal();});
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!serviceResultsPanel.hidden)closeServicesModal();});
     function serviceName(x){return x.NOMBRE_COMERCIAL||x.nombre_comercial||x.NOMBRE||x.nombre||"Proveedor";}
     function serviceLogo(x){return x.FOTO_LOGO_URL||x.LOGO_URL||x.logo_url||"";}
     function renderServiceList(items,category,department){
+      document.body.classList.remove("service-detail-open");
       serviceResultsTitle.textContent=(serviceCategoryNames[category]||category)+(department?" · "+department:"");
       serviceResultsContent.innerHTML=items.map((x,i)=>'<article class="service-result-card">'+
         (serviceLogo(x)?'<div style="width:76px;height:76px;margin:0 auto 10px;border:2px solid #facc15;border-radius:12px;background:#080c14;display:grid;place-items:center;overflow:hidden"><img src="'+esc(serviceLogo(x))+'" alt="" style="width:100%;height:100%;object-fit:contain"></div>':'')+
@@ -1095,6 +1124,7 @@
       serviceResultsContent.querySelectorAll("[data-service-detail]").forEach(btn=>btn.addEventListener("click",()=>renderServiceDetail(items[Number(btn.dataset.serviceDetail)],items,category,department)));
     }
     function renderServiceDetail(x,items,category,department){
+      document.body.classList.add("service-detail-open");
       const name=serviceName(x),logo=serviceLogo(x),national=norm(x.COBERTURA)==="NACIONAL";
       const fields=[
         ["Nombre",name],["Tipo de servicio",x.TIPO_SERVICIO],["Cobertura",x.COBERTURA],
