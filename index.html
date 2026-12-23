@@ -11,12 +11,12 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
     button{font:inherit;cursor:pointer}
-    .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity;transform:translateY(-120%);transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity 1.4s ease,visibility 0s linear 1.4s}
+    .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity;transform:translateY(-120%);transition:transform .35s ease,opacity .35s ease,visibility 0s linear .35s}
     .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
     .ad-inner iframe{display:block;width:728px!important;height:90px!important;max-width:none!important}
     #adsterra-home-header{top:env(safe-area-inset-top,0px)}
     #adsterra-home-footer{bottom:calc(82px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;transform:translateY(120%)}
-    .ad-slot.ad-visible{visibility:visible;opacity:1;transform:translateY(0);transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity 1.4s ease,visibility 0s}
+    .ad-slot.ad-visible{visibility:visible;opacity:1;transform:translateY(0);transition:transform .35s ease,opacity .35s ease,visibility 0s}
     body.is-typing .ad-slot,body.detail-open .ad-slot{visibility:hidden!important;opacity:0!important;transition:transform .5s ease,opacity .5s ease,visibility 0s linear .5s!important}
     body.is-typing #adsterra-home-header,body.detail-open #adsterra-home-header{transform:translateY(-120%)!important}
     body.is-typing #adsterra-home-footer,body.detail-open #adsterra-home-footer{transform:translateY(120%)!important}
@@ -56,6 +56,9 @@
     .browse-categories-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #a98520}
     .browse-categories-cta span{display:block;margin-top:4px;font-size:12px;font-weight:700}
     .action.dark{background:#222b36;color:#fff;border:1px solid #536171;box-shadow:none}
+    .category-search-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border:1.5px solid #e5bd25;border-radius:12px;background:linear-gradient(145deg,#202a3b,#111722);color:#fff;font-size:14px;font-weight:900;white-space:nowrap;box-shadow:0 3px 10px #0006}
+    .category-search-btn span{font-size:19px;color:#ffd000;line-height:1}
+    .category-search-btn:active{transform:scale(.97);background:#29364a}
     .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .vehicle{overflow:hidden;background:#f5f6f7;color:#101318;border-radius:13px;border:2px solid #d4d9df;box-shadow:0 5px 14px #0008}
     .vehicle-photo{height:118px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#35485b,#111b29 65%,#070b11);color:#d9e2ed;font-size:48px}
@@ -198,7 +201,7 @@
 
 
     /* MOTOR HN · Carrusel visual de servicios y banner de publicación */
-    .servicios-carousel-wrapper{position:relative;width:100%;max-width:480px;margin:10px auto 16px;padding:0 12px;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+    .servicios-carousel-wrapper{position:sticky;top:0;z-index:30;width:100%;max-width:480px;margin:0 auto 7px;padding:5px 12px;background:#080b10;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 5px 12px #0008}
     .servicios-track{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:4px 2px;-ms-overflow-style:none;scrollbar-width:none}
     .servicios-track::-webkit-scrollbar{display:none}
     .servicio-card-btn{flex:0 0 84px;height:84px;scroll-snap-align:start;background:linear-gradient(180deg,#1b2230 0%,#0d111a 100%);border:1.5px solid rgba(250,204,21,.72);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;color:#fff;cursor:pointer;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.45);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
@@ -227,7 +230,7 @@
       background:center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%20128%20128%22%20aria-hidden%3D%22true%22%20role%3D%22img%22%20class%3D%22iconify%20iconify--noto%22%20preserveAspectRatio%3D%22xMidYMid%20meet%22%3E%3Cpath%20d%3D%22M65.82%20111.42l-13.38.54c-4.53-.1-6.01-1.45-7.62-5.53l-3.41-8.6l6.28-1.31l2.95%207.45a1.99%201.99%200%200%200%201.99%201.26l10.5-.76c2.93-.31%203.41-2%202.78-3.59l-3.16-7.97l7.98-2.78l3.47%208.77c1.09%202.76%201.83%205.82.57%208.31c-1.45%202.87-3.77%203.99-8.95%204.21z%22%20fill%3D%22%2382aec0%22%2F%3E%3Cpath%20d%3D%22M41.63%2098.38l1.82%204.59s.71-1.06%203.02-1.26c2.63-.23%203.66.96%203.66.96l-1.87-4.72l-6.63.43z%22%20fill%3D%22%232f7889%22%2F%3E%3Cpath%20d%3D%22M64.35%2096.92l8.85-.59c1.2%202.59%201.73%204.63%201.73%204.63s-1.85-1.55-5.29-1.32c-2.46.16-3.49%201.87-3.49%201.87l-1.8-4.59z%22%20fill%3D%22%232f7889%22%2F%3E%3Cellipse%20transform%3D%22rotate(-21.604%2015.324%2086.192)%22%20cx%3D%2215.33%22%20cy%3D%2286.2%22%20rx%3D%229.89%22%20ry%3D%2217.95%22%20fill%3D%22%23b8dade%22%2F%3E%3Cpath%20d%3D%22M26.58%2094.5c-1.96-1.48-7.27%202.58-7.27%202.58c-.68%204.75-5.93%203.38-5.93%203.38c2.89%202.44%205.98%203.44%208.56%202.42c2.74-1.08%204.33-4.25%204.64-8.38z%22%20fill%3D%22%2382aec0%22%2F%3E%3Cpath%20d%3D%22M80.96%2014.59L13.37%2069.62c-2.68%201.84-3.95%209.22-.63%2017.6s9.4%2013.24%2012.58%2012.18l86.86-5.94c9.43-3.73%2010.08-24.42%201.46-46.2s-23.25-36.4-32.68-32.67z%22%20fill%3D%22%23f44336%22%2F%3E%3Cpath%20d%3D%22M95.17%2080.52c3.19%204.71-1.91%204.92-22.42%208.34c-5.61.94-53.44%208.23-53.44%208.23c1.29%201.19%203.87%203.04%206.07%202.33c0%200%2085.21-5.32%2086.81-5.95L95.17%2080.52z%22%20fill%3D%22%23c62828%22%2F%3E%3Cpath%20d%3D%22M73.39%2027.74c1.4-1.01%203.41-2.57%203.89-5.27c.25-1.41.43-3.02.76-3.71c.65-1.37%203.14-4.51%203.14-4.51l-67.8%2055.37c-1.83%201.25-2.09%203.34-2.09%203.34c10.38-7.78%2051.78-37.75%2062.1-45.22z%22%20fill%3D%22%23c62828%22%2F%3E%3Cellipse%20transform%3D%22rotate(-21.604%20100.448%2052.485)%22%20cx%3D%22100.46%22%20cy%3D%2252.49%22%20rx%3D%2218.08%22%20ry%3D%2244.77%22%20fill%3D%22%23b8dade%22%2F%3E%3Cellipse%20transform%3D%22rotate(-21.604%20102.614%2051.627)%22%20cx%3D%22102.62%22%20cy%3D%2251.63%22%20rx%3D%2211.86%22%20ry%3D%2237.15%22%20fill%3D%22%232f7889%22%2F%3E%3ClinearGradient%20id%3D%22IconifyId17ecdb2904d178eab13617%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22115.708%22%20y1%3D%2283.059%22%20x2%3D%22103.15%22%20y2%3D%2252.92%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23353738%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23353738%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cpath%20d%3D%22M116.3%2086.17c6.09-2.41%204.9-19.83-2.65-38.91L91.6%2056c7.55%2019.07%2018.61%2032.58%2024.7%2030.17z%22%20fill%3D%22url(%23IconifyId17ecdb2904d178eab13617)%22%2F%3E%3Cpath%20d%3D%22M79.71%2037.64c-1.29-5.68-1.18-10.86-.36-14.91c.23-1.1.99-2.42%202.12-2.29c1.12.13%201.45%201.19%201.32%202.31c-.44%203.82-.1%209.08.92%2014.07c.23%201.11.21%202.56-1.36%203.12c-1.36.5-2.41-1.3-2.64-2.3z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M15%2075.47l55.73-37.52c1.7-1.13%203.81-3%204.23.76c.26%202.34.56%204.36.35%207.4c-.13%201.89-3.84%203.35-5%203.94L14.93%2078.84c-.84.42-2.4.81-2.14-.7c.29-1.63%201.76-2.37%202.21-2.67z%22%20opacity%3D%22.45%22%20fill%3D%22%23ffca28%22%2F%3E%3C%2Fsvg%3E");
     }
     .banner-publicar-text h3{margin:0;font-size:14.5px;font-weight:800;color:#facc15}
-    .banner-publicar-text p{margin:2px 0 0;font-size:11.5px;color:#e2e8f0}
+    .banner-publicar-text p{display:none}
     .btn-publicar-ahora{background:#facc15;color:#0b101b;border:0;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
     @media(max-width:370px){.servicio-card-btn{flex-basis:80px}.banner-publicar-vehiculo{gap:7px;padding:11px 10px}.banner-publicar-text h3{font-size:13px}.banner-publicar-text p{font-size:10.5px}.btn-publicar-ahora{padding:8px 10px;font-size:11px}}
 
@@ -588,7 +591,7 @@
     <section class="banner-publicar-vehiculo" aria-label="Publicar vehículo">
       <div class="banner-publicar-info">
         <span class="ico-megafono" aria-hidden="true"></span>
-        <div class="banner-publicar-text"><h3>¡Registra tu vehículo gratis!</h3><p>Haz que más personas lo encuentren en MOTOR HN.</p></div>
+        <div class="banner-publicar-text"><h3>¡Registra tu vehículo gratis!</h3></div>
       </div>
       <button type="button" class="btn-publicar-ahora" id="publishBtn">Registrar</button>
     </section>
@@ -596,15 +599,11 @@
     <section aria-labelledby="recent-title">
       <div class="section-head">
         <div class="section-title"><span class="star">★</span><h2 id="recent-title">Vehículos recientes</h2></div>
-        <button class="action" id="viewAllBtn">Ver todos ›</button>
+        <button type="button" class="category-search-btn" id="viewAllBtn" aria-label="Abrir categorías"><span aria-hidden="true">☷</span> Categorías</button>
       </div>
       <div id="vehicleGrid" class="vehicle-grid">
         <div class="empty">Cargando publicaciones…</div>
       </div>
-      <button type="button" class="browse-categories-cta" id="browseCategoriesBtn">
-        VEHÍCULOS POR CATEGORÍA
-        <span>Explora el inventario de MOTOR HN.</span>
-      </button>
       <div id="categoryPanel" class="overlay-modal category-modal">
         <div class="modal-tarjeta-vehiculos">
           <button type="button" class="modal-btn-cerrar" id="closeCategoryPanel" aria-label="Cerrar">✕</button>
@@ -685,17 +684,14 @@
     const adWait = ms => new Promise(resolve => setTimeout(resolve, ms));
     async function runAdSequence() {
       await adWait(7000);
+      let showHeader = true;
       while (true) {
-        adHeader.classList.add("ad-visible");
-        await adWait(6400);
-        adHeader.classList.remove("ad-visible");
-        const headerHiddenAt = Date.now();
-        await adWait(600);
-        adFooter.classList.add("ad-visible");
-        await adWait(5600);
-        adFooter.classList.remove("ad-visible");
-        await adWait(600);
-        await adWait(Math.max(0, 30000 - (Date.now() - headerHiddenAt)));
+        const activeAd = showHeader ? adHeader : adFooter;
+        activeAd.classList.add("ad-visible");
+        await adWait(4000);
+        activeAd.classList.remove("ad-visible");
+        showHeader = !showHeader;
+        await adWait(45000);
       }
     }
     document.addEventListener("focusin", event => {
@@ -839,7 +835,6 @@
     document.getElementById("closePublish").addEventListener("click",closePublish);
     function openCategoryPanel(){categoryPanel.classList.add("open");history.pushState({motorOverlay:"categories"},"","#categorias");}
     document.getElementById("viewAllBtn").addEventListener("click",openCategoryPanel);
-    document.getElementById("browseCategoriesBtn").addEventListener("click",openCategoryPanel);
     document.getElementById("closeCategoryPanel").addEventListener("click",()=>{if(history.state && history.state.motorOverlay)history.back();else categoryPanel.classList.remove("open");});
     const vehicleBrowse = document.getElementById("vehicleBrowse");
     const browseTitle = document.getElementById("browseTitle");
