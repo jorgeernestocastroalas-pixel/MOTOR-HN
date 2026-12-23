@@ -758,22 +758,47 @@
     const categoryPanel = document.getElementById("categoryPanel");
     const statusLine = document.getElementById("connectionStatus");
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function apiGetJsonp(url) {
+      return new Promise((resolve,reject) => {
+        const callback = "motorJsonp_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+        const script = document.createElement("script");
+        const cleanup = () => {
+          clearTimeout(timer);
+          delete window[callback];
+          script.remove();
+        };
+        const timer = setTimeout(() => { cleanup(); reject(new Error("Google Apps Script no respondió a la consulta.")); }, 20000);
+        window[callback] = data => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error("No se pudo conectar con Google Apps Script.")); };
+        const u = new URL(url);
+        u.searchParams.set("callback",callback);
+        script.src = u.toString();
+        document.head.appendChild(script);
+      });
+    }
     async function apiGet(action, params = {}) {
       const u = new URL(MOTOR_HN_API_URL);
       u.searchParams.set("action", action);
       Object.entries(params).forEach(([k,v]) => { if (v !== undefined && v !== null && v !== "") u.searchParams.set(k,v); });
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      let data;
       try {
         const r = await fetch(u.toString(), {signal:controller.signal, cache:"no-store"});
         if (!r.ok) throw new Error("HTTP " + r.status);
-        const data = await r.json();
-        if (data && data.success === false) throw new Error(data.error || "La consulta no pudo completarse");
-        return data;
+        data = await r.json();
       } catch (error) {
-        if (error.name === "AbortError") throw new Error("La conexión tardó más de 8 segundos. Intenta nuevamente.");
-        throw error;
+        clearTimeout(timeout);
+        if (error.name === "AbortError") {
+          data = await apiGetJsonp(u.toString());
+        } else if (error instanceof TypeError || /failed to fetch|networkerror/i.test(error.message || "")) {
+          data = await apiGetJsonp(u.toString());
+        } else {
+          throw error;
+        }
       } finally { clearTimeout(timeout); }
+      if (data && data.success === false) throw new Error(data.error || "La consulta no pudo completarse");
+      return data;
     }
     async function showPaidInterstitial() {
       try {
