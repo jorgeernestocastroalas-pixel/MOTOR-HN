@@ -11,12 +11,12 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding-bottom:84px}
     button{font:inherit;cursor:pointer}
-    .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity;transform:translateY(-120%);transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity 1.4s ease,visibility 0s linear 1.4s}
+    .ad-slot{width:100%;height:38px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:#080b10;border-bottom:1px solid #202b39;position:fixed;left:0;z-index:20;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity;transform:translateY(-120%);transition:transform .35s ease,opacity .35s ease,visibility 0s linear .35s}
     .ad-inner{position:relative;width:728px;height:90px;flex:0 0 728px;transform:scale(.42);transform-origin:top center}
     .ad-inner iframe{display:block;width:728px!important;height:90px!important;max-width:none!important}
     #adsterra-home-header{top:env(safe-area-inset-top,0px)}
     #adsterra-home-footer{bottom:calc(82px + env(safe-area-inset-bottom,0px));border-top:1px solid #202b39;border-bottom:0;transform:translateY(120%)}
-    .ad-slot.ad-visible{visibility:visible;opacity:1;transform:translateY(0);transition:transform 1.4s cubic-bezier(.22,.61,.36,1),opacity 1.4s ease,visibility 0s}
+    .ad-slot.ad-visible{visibility:visible;opacity:1;transform:translateY(0);transition:transform .35s ease,opacity .35s ease,visibility 0s}
     body.is-typing .ad-slot,body.detail-open .ad-slot{visibility:hidden!important;opacity:0!important;transition:transform .5s ease,opacity .5s ease,visibility 0s linear .5s!important}
     body.is-typing #adsterra-home-header,body.detail-open #adsterra-home-header{transform:translateY(-120%)!important}
     body.is-typing #adsterra-home-footer,body.detail-open #adsterra-home-footer{transform:translateY(120%)!important}
@@ -56,6 +56,9 @@
     .browse-categories-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #a98520}
     .browse-categories-cta span{display:block;margin-top:4px;font-size:12px;font-weight:700}
     .action.dark{background:#222b36;color:#fff;border:1px solid #536171;box-shadow:none}
+    .category-search-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border:1.5px solid #e5bd25;border-radius:12px;background:linear-gradient(145deg,#202a3b,#111722);color:#fff;font-size:14px;font-weight:900;white-space:nowrap;box-shadow:0 3px 10px #0006}
+    .category-search-btn span{font-size:19px;color:#ffd000;line-height:1}
+    .category-search-btn:active{transform:scale(.97);background:#29364a}
     .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .vehicle{overflow:hidden;background:#f5f6f7;color:#101318;border-radius:13px;border:2px solid #d4d9df;box-shadow:0 5px 14px #0008}
     .vehicle-photo{height:118px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#35485b,#111b29 65%,#070b11);color:#d9e2ed;font-size:48px}
@@ -198,7 +201,7 @@
 
 
     /* MOTOR HN · Carrusel visual de servicios y banner de publicación */
-    .servicios-carousel-wrapper{position:relative;width:100%;max-width:480px;margin:10px auto 16px;padding:0 12px;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+    .servicios-carousel-wrapper{position:sticky;top:0;z-index:30;width:100%;max-width:480px;margin:0 auto 7px;padding:5px 12px;background:#080b10;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 5px 12px #0008}
     .servicios-track{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:4px 2px;-ms-overflow-style:none;scrollbar-width:none}
     .servicios-track::-webkit-scrollbar{display:none}
     .servicio-card-btn{flex:0 0 84px;height:84px;scroll-snap-align:start;background:linear-gradient(180deg,#1b2230 0%,#0d111a 100%);border:1.5px solid rgba(250,204,21,.72);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;color:#fff;cursor:pointer;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.45);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
@@ -227,7 +230,7 @@
       background:center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%20128%20128%22%20aria-hidden%3D%22true%22%20role%3D%22img%22%20class%3D%22iconify%20iconify--noto%22%20preserveAspectRatio%3D%22xMidYMid%20meet%22%3E%3Cpath%20d%3D%22M65.82%20111.42l-13.38.54c-4.53-.1-6.01-1.45-7.62-5.53l-3.41-8.6l6.28-1.31l2.95%207.45a1.99%201.99%200%200%200%201.99%201.26l10.5-.76c2.93-.31%203.41-2%202.78-3.59l-3.16-7.97l7.98-2.78l3.47%208.77c1.09%202.76%201.83%205.82.57%208.31c-1.45%202.87-3.77%203.99-8.95%204.21z%22%20fill%3D%22%2382aec0%22%2F%3E%3Cpath%20d%3D%22M41.63%2098.38l1.82%204.59s.71-1.06%203.02-1.26c2.63-.23%203.66.96%203.66.96l-1.87-4.72l-6.63.43z%22%20fill%3D%22%232f7889%22%2F%3E%3Cpath%20d%3D%22M64.35%2096.92l8.85-.59c1.2%202.59%201.73%204.63%201.73%204.63s-1.85-1.55-5.29-1.32c-2.46.16-3.49%201.87-3.49%201.87l-1.8-4.59z%22%20fill%3D%22%232f7889%22%2F%3E%3Cellipse%20transform%3D%22rotate(-21.604%2015.324%2086.192)%22%20cx%3D%2215.33%22%20cy%3D%2286.2%22%20rx%3D%229.89%22%20ry%3D%2217.95%22%20fill%3D%22%23b8dade%22%2F%3E%3Cpath%20d%3D%22M26.58%2094.5c-1.96-1.48-7.27%202.58-7.27%202.58c-.68%204.75-5.93%203.38-5.93%203.38c2.89%202.44%205.98%203.44%208.56%202.42c2.74-1.08%204.33-4.25%204.64-8.38z%22%20fill%3D%22%2382aec0%22%2F%3E%3Cpath%20d%3D%22M80.96%2014.59L13.37%2069.62c-2.68%201.84-3.95%209.22-.63%2017.6s9.4%2013.24%2012.58%2012.18l86.86-5.94c9.43-3.73%2010.08-24.42%201.46-46.2s-23.25-36.4-32.68-32.67z%22%20fill%3D%22%23f44336%22%2F%3E%3Cpath%20d%3D%22M95.17%2080.52c3.19%204.71-1.91%204.92-22.42%208.34c-5.61.94-53.44%208.23-53.44%208.23c1.29%201.19%203.87%203.04%206.07%202.33c0%200%2085.21-5.32%2086.81-5.95L95.17%2080.52z%22%20fill%3D%22%23c62828%22%2F%3E%3Cpath%20d%3D%22M73.39%2027.74c1.4-1.01%203.41-2.57%203.89-5.27c.25-1.41.43-3.02.76-3.71c.65-1.37%203.14-4.51%203.14-4.51l-67.8%2055.37c-1.83%201.25-2.09%203.34-2.09%203.34c10.38-7.78%2051.78-37.75%2062.1-45.22z%22%20fill%3D%22%23c62828%22%2F%3E%3Cellipse%20transform%3D%22rotate(-21.604%20100.448%2052.485)%22%20cx%3D%22100.46%22%20cy%3D%2252.49%22%20rx%3D%2218.08%22%20ry%3D%2244.77%22%20fill%3D%22%23b8dade%22%2F%3E%3Cellipse%20transform%3D%22rotate(-21.604%20102.614%2051.627)%22%20cx%3D%22102.62%22%20cy%3D%2251.63%22%20rx%3D%2211.86%22%20ry%3D%2237.15%22%20fill%3D%22%232f7889%22%2F%3E%3ClinearGradient%20id%3D%22IconifyId17ecdb2904d178eab13617%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22115.708%22%20y1%3D%2283.059%22%20x2%3D%22103.15%22%20y2%3D%2252.92%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23353738%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23353738%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cpath%20d%3D%22M116.3%2086.17c6.09-2.41%204.9-19.83-2.65-38.91L91.6%2056c7.55%2019.07%2018.61%2032.58%2024.7%2030.17z%22%20fill%3D%22url(%23IconifyId17ecdb2904d178eab13617)%22%2F%3E%3Cpath%20d%3D%22M79.71%2037.64c-1.29-5.68-1.18-10.86-.36-14.91c.23-1.1.99-2.42%202.12-2.29c1.12.13%201.45%201.19%201.32%202.31c-.44%203.82-.1%209.08.92%2014.07c.23%201.11.21%202.56-1.36%203.12c-1.36.5-2.41-1.3-2.64-2.3z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M15%2075.47l55.73-37.52c1.7-1.13%203.81-3%204.23.76c.26%202.34.56%204.36.35%207.4c-.13%201.89-3.84%203.35-5%203.94L14.93%2078.84c-.84.42-2.4.81-2.14-.7c.29-1.63%201.76-2.37%202.21-2.67z%22%20opacity%3D%22.45%22%20fill%3D%22%23ffca28%22%2F%3E%3C%2Fsvg%3E");
     }
     .banner-publicar-text h3{margin:0;font-size:14.5px;font-weight:800;color:#facc15}
-    .banner-publicar-text p{margin:2px 0 0;font-size:11.5px;color:#e2e8f0}
+    .banner-publicar-text p{display:none}
     .btn-publicar-ahora{background:#facc15;color:#0b101b;border:0;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
     @media(max-width:370px){.servicio-card-btn{flex-basis:80px}.banner-publicar-vehiculo{gap:7px;padding:11px 10px}.banner-publicar-text h3{font-size:13px}.banner-publicar-text p{font-size:10.5px}.btn-publicar-ahora{padding:8px 10px;font-size:11px}}
 
@@ -588,23 +591,19 @@
     <section class="banner-publicar-vehiculo" aria-label="Publicar vehículo">
       <div class="banner-publicar-info">
         <span class="ico-megafono" aria-hidden="true"></span>
-        <div class="banner-publicar-text"><h3>¡Registra tu vehículo gratis!</h3><p>Haz que más personas lo encuentren en MOTOR HN.</p></div>
+        <div class="banner-publicar-text"><h3>¡Registra tu vehículo gratis!</h3></div>
       </div>
       <button type="button" class="btn-publicar-ahora" id="publishBtn">Registrar</button>
     </section>
 
     <section aria-labelledby="recent-title">
       <div class="section-head">
-        <div class="section-title"><span class="star">★</span><h2 id="recent-title">Vehículos recientes</h2></div>
-        <button class="action" id="viewAllBtn">Ver todos ›</button>
+        <div class="section-title"><span class="star">★</span><h2 id="recent-title">Vehículos</h2></div>
+        <button type="button" class="category-search-btn" id="viewAllBtn" aria-label="Abrir categorías"><span aria-hidden="true">☷</span> Categorías</button>
       </div>
       <div id="vehicleGrid" class="vehicle-grid">
         <div class="empty">Cargando publicaciones…</div>
       </div>
-      <button type="button" class="browse-categories-cta" id="browseCategoriesBtn">
-        VEHÍCULOS POR CATEGORÍA
-        <span>Explora el inventario de MOTOR HN.</span>
-      </button>
       <div id="categoryPanel" class="overlay-modal category-modal">
         <div class="modal-tarjeta-vehiculos">
           <button type="button" class="modal-btn-cerrar" id="closeCategoryPanel" aria-label="Cerrar">✕</button>
@@ -663,11 +662,16 @@
       <label>Lateral izquierda<input name="foto_izquierda" type="file" accept="image/*"></label><label>Lateral derecha<input name="foto_derecha" type="file" accept="image/*"></label>
       <label>Departamento<input name="departamento" required></label><label>Municipio<input name="municipio" required></label>
       <label>Contraseña para editar o eliminar<input name="password" type="password" minlength="6" autocomplete="new-password" required><small>Guardá esta contraseña: la necesitarás para administrar tu publicación.</small></label>
-      <label class="form-check form-wide"><input name="acepta_30_dias" type="checkbox" required> Acepto que el anuncio estará publicado durante 30 días.</label>
+      <label class="form-check form-wide"><input name="acepta_30_dias" type="checkbox" required> Acepto que el anuncio estará publicado durante 21 días.</label>
       <button class="action form-wide" type="submit" id="sendVehicle">Publicar vehículo</button><p class="form-wide" id="formMessage"></p>
     </form>
   </section>
 
+  <section id="myAdsPanel" class="overlay-modal" style="display:none;position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;padding:18px">
+    <div class="section-head"><h2>Mis anuncios</h2><button type="button" class="action dark" id="closeMyAds">Cerrar ✕</button></div>
+    <label>Contraseña de publicación<input id="myAdsPassword" type="password" autocomplete="current-password"></label>
+    <button type="button" class="action" id="findMyAds">Consultar anuncios</button><div id="myAdsResults"></div>
+  </section>
   <nav class="nav">
     <button data-nav="inicio" class="active"><span>⌂</span>Inicio</button>
     <button data-nav="publicar"><span>⊕</span>Publicar</button>
@@ -685,17 +689,14 @@
     const adWait = ms => new Promise(resolve => setTimeout(resolve, ms));
     async function runAdSequence() {
       await adWait(7000);
+      let showHeader = true;
       while (true) {
-        adHeader.classList.add("ad-visible");
-        await adWait(6400);
-        adHeader.classList.remove("ad-visible");
-        const headerHiddenAt = Date.now();
-        await adWait(600);
-        adFooter.classList.add("ad-visible");
-        await adWait(5600);
-        adFooter.classList.remove("ad-visible");
-        await adWait(600);
-        await adWait(Math.max(0, 30000 - (Date.now() - headerHiddenAt)));
+        const activeAd = showHeader ? adHeader : adFooter;
+        activeAd.classList.add("ad-visible");
+        await adWait(4000);
+        activeAd.classList.remove("ad-visible");
+        showHeader = !showHeader;
+        await adWait(45000);
       }
     }
     document.addEventListener("focusin", event => {
@@ -708,7 +709,7 @@
       }, 0);
     });
     runAdSequence();
-    const MOTOR_HN_API_URL = "https://script.google.com/macros/s/AKfycbxqiZGfqefLBuCSJ5XgJ2mEwtKW8cFvIePdXfGgoKM_U9wMT5xuJ7P2DkvzIz6NUlSC/exec";
+    const MOTOR_HN_API_URL = "https://script.google.com/macros/s/AKfycbz6578byeVBe9qI5_JSx3N0eexLaiTLh8knsXHK7udNLke94Ra-YDoXEsSmFddszyGY0A/exec";
     const grid = document.getElementById("vehicleGrid");
     const modal = document.getElementById("publishModal");
     const categoryPanel = document.getElementById("categoryPanel");
@@ -717,31 +718,89 @@
     async function apiGet(action, params = {}) {
       const u = new URL(MOTOR_HN_API_URL);
       u.searchParams.set("action", action);
-      Object.entries(params).forEach(([k,v]) => { if (v) u.searchParams.set(k,v); });
-      const r = await fetch(u.toString());
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
+      Object.entries(params).forEach(([k,v]) => { if (v !== undefined && v !== null && v !== "") u.searchParams.set(k,v); });
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      try {
+        const r = await fetch(u.toString(), {signal:controller.signal, cache:"no-store"});
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const data = await r.json();
+        if (data && data.success === false) throw new Error(data.error || "La consulta no pudo completarse");
+        return data;
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error("La conexión tardó más de 8 segundos. Intenta nuevamente.");
+        throw error;
+      } finally { clearTimeout(timeout); }
+    }
+    async function showPaidInterstitial() {
+      try {
+        const deviceKey = "motor_hn_device_v1";
+        let device = localStorage.getItem(deviceKey);
+        if (!device) { device = (crypto.randomUUID ? crypto.randomUUID() : "d"+Date.now()+Math.random().toString(16).slice(2)); localStorage.setItem(deviceKey,device); }
+        const result = await apiGet("adNext",{device});
+        if (!result.available || !result.ad) return;
+        const ad = result.ad, seconds = Number(result.duration_seconds || 10);
+        const layer = document.createElement("div");
+        layer.id = "motorPaidAdLayer";
+        layer.style.cssText = "position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:16px";
+        const media = String(ad.FORMATO||"").toUpperCase().includes("VIDEO")
+          ? document.createElement("video") : document.createElement("img");
+        media.src = ad.URL_IMAGEN_VIDEO; media.style.cssText = "max-width:100%;max-height:78vh;object-fit:contain";
+        if (media.tagName === "VIDEO") { media.autoplay=true; media.muted=true; media.playsInline=true; media.controls=false; }
+        const label=document.createElement("div"); label.textContent=ad.NOMBRE_ANUNCIO||"Publicidad"; label.style.cssText="margin:12px 0";
+        const progress=document.createElement("progress"); progress.max=seconds; progress.value=0; progress.style.cssText="width:min(90vw,420px)";
+        const close=document.createElement("button"); close.type="button"; close.textContent="10"; close.disabled=true; close.style.cssText="margin-top:14px;padding:10px 22px";
+        layer.append(media,label,progress,close); document.body.appendChild(layer);
+        const start=Date.now();
+        const tick=setInterval(()=>{const elapsed=Math.min(seconds,(Date.now()-start)/1000);progress.value=elapsed;close.textContent=elapsed>=seconds?"Cerrar":String(Math.ceil(seconds-elapsed));if(elapsed>=seconds){clearInterval(tick);close.disabled=false;}},100);
+        await new Promise(resolve=>close.addEventListener("click",resolve,{once:true}));
+        clearInterval(tick);
+        try { await apiPost({action:"adComplete",token:result.token}); } catch(e) { console.warn("No se pudo registrar la visualización",e); }
+        layer.remove();
+      } catch(error) { console.warn("Publicidad intermedia:",error); }
     }
     async function apiPost(data) {
-      const r = await fetch(MOTOR_HN_API_URL, {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      try {
+        const r = await fetch(MOTOR_HN_API_URL, {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data),signal:controller.signal});
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const result = await r.json();
+        if (result && result.success === false) throw new Error(result.error || "La operación no pudo completarse");
+        return result;
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error("La operación tardó más de 12 segundos. Intenta nuevamente.");
+        throw error;
+      } finally { clearTimeout(timeout); }
     }
     let homeVehicles = [];
     let homeRotationTimer = null;
+    function imageUrl(value){const raw=String(value||"").trim();const markdown=raw.match(/^\[?(https?:\/\/[^\]]+)\]?\((https?:\/\/[^)]+)\)$/);return markdown?markdown[2]:raw.replace(/^\[|\]$/g,"");}
     function vehicleCode(v){return String(v.ID_PUBLICACION || v.CODIGO || v.ID || v.CODIGO_VEHICULO || "");}
     function codeNumber(v){const m=vehicleCode(v).match(/(\d+)/);return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;}
     function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
-        const photo = v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL;
+        const photo = imageUrl(v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL);
         const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
-        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "" : " price-negotiable") + '">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button></div></article>';
+        return '<article class="vehicle"><div class="vehicle-photo">' + (photo ? '<img loading="lazy" src="' + esc(photo) + '" alt="' + title + '" style="width:100%;height:100%;object-fit:cover">' : '🚘') + '</div><div class="vehicle-info"><strong>' + title + '</strong><div class="vehicle-place">' + esc([v.MUNICIPIO,v.DEPARTAMENTO].filter(Boolean).join(", ")) + '</div><div class="vehicle-price' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "" : " price-negotiable") + '">' + (v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir") + '</div><button type="button" class="more-info" data-vehicle-index="' + index + '">Más información</button><button type="button" class="admin-remove-ad" data-admin-remove="' + index + '" style="margin-top:6px;font-size:11px">Retirar anuncio</button></div></article>';
       }).join("");
       target.querySelectorAll("[data-vehicle-index]").forEach(button => button.addEventListener("click",()=>openVehicleDetail(items[Number(button.dataset.vehicleIndex)])));
+      target.querySelectorAll("[data-admin-remove]").forEach(button => button.addEventListener("click",async()=>{
+        const v=items[Number(button.dataset.adminRemove)];
+        if(!confirm("¿Retirar la publicación "+vehicleCode(v)+"?"))return;
+        const token=prompt("Clave administrativa:");
+        if(!token)return;
+        button.disabled=true;
+        try{
+          const result=await apiPost({action:"vehicleAdminDelete",id:vehicleCode(v),admin_token:token});
+          if(!result.success)throw new Error(result.error||"No se pudo retirar");
+          alert(result.message||"Publicación retirada.");await loadVehicles();
+        }catch(error){alert(error.message);}finally{button.disabled=false;}
+      }));
     }
     let homeRotationStart = 0;
-    function renderHomeRotation(){if(!homeVehicles.length)return;grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
+    function renderHomeRotation(){grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
     const MOTOR_HN_SHEET_CSV = "https://docs.google.com/spreadsheets/d/12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8/export?format=csv&gid=382852765";
     function parseSheetCsv(csv) {
       const rows = [];
@@ -781,12 +840,12 @@
     }
     async function getSheetVehicles() {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15000);
+      const timeout = setTimeout(() => controller.abort(), 8000);
       let response;
       try {
         response = await fetch(MOTOR_HN_SHEET_CSV, {cache:"no-store",signal:controller.signal});
       } catch (error) {
-        if (error.name === "AbortError") throw new Error("Google Sheets tardó más de 15 segundos en responder. Revisá la conexión e intentá nuevamente.");
+        if (error.name === "AbortError") throw new Error("Google Sheets tardó más de 8 segundos en responder. Revisá la conexión e intentá nuevamente.");
         throw new Error("No se pudo establecer conexión con Google Sheets: " + (error.message || "error de red"));
       } finally {
         clearTimeout(timeout);
@@ -800,7 +859,7 @@
       const now = Date.now();
       return rows.filter(row => {
         const status = String(row.ESTADO || "").trim().toLocaleUpperCase("es-HN");
-        if (status && status !== "DISPONIBLE") return false;
+        if (status && !["DISPONIBLE","ACTIVO","ACTIVE","PUBLICADO","VIGENTE","SI","1"].includes(status)) return false;
         const expiry = sheetDateValue(row.FECHA_VENCIMIENTO);
         if (expiry && expiry <= now) return false;
         return true;
@@ -823,14 +882,22 @@
       grid.setAttribute("aria-busy","true");
       grid.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículos"><i></i><i></i><i></i></div>';
       try {
-        homeVehicles = await getSheetVehicles();
+        let data;
+        try {
+          data = await apiGet("vehicles");
+          if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+          homeVehicles = (data.vehicles || []).slice(0,50);
+        } catch (apiError) {
+          homeVehicles = await getSheetVehicles();
+          statusLine.textContent = "Conectado a MOTOR HN · modo alternativo";
+        }
         renderHomeRotation();
         grid.removeAttribute("aria-busy");
-        statusLine.textContent = "Conectado a Google Sheets";
+        if (!statusLine.textContent.includes("modo alternativo")) statusLine.textContent = "Conectado a MOTOR HN";
       } catch (err) {
         grid.removeAttribute("aria-busy");
-        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos desde Google Sheets: ' + esc(err.message) + '</div>';
-        statusLine.textContent = "Error al consultar Google Sheets";
+        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
+        statusLine.textContent = "Error al consultar MOTOR HN";
       }
     }
     function openPublish() { modal.style.display = "block"; modal.scrollTop = 0; }
@@ -839,7 +906,6 @@
     document.getElementById("closePublish").addEventListener("click",closePublish);
     function openCategoryPanel(){categoryPanel.classList.add("open");history.pushState({motorOverlay:"categories"},"","#categorias");}
     document.getElementById("viewAllBtn").addEventListener("click",openCategoryPanel);
-    document.getElementById("browseCategoriesBtn").addEventListener("click",openCategoryPanel);
     document.getElementById("closeCategoryPanel").addEventListener("click",()=>{if(history.state && history.state.motorOverlay)history.back();else categoryPanel.classList.remove("open");});
     const vehicleBrowse = document.getElementById("vehicleBrowse");
     const browseTitle = document.getElementById("browseTitle");
@@ -877,6 +943,7 @@
       vehicleDetailModal.classList.add("open");
       document.body.classList.add("detail-open");
       vehicleDetailModal.scrollTop = 0;
+      showPaidInterstitial();
     }
     async function openSharedVehicleFromUrl() {
       const code = new URLSearchParams(window.location.search).get("vehicle");
@@ -1111,13 +1178,71 @@
       } catch (err) { message.textContent = "No se pudo publicar: " + err.message; }
       finally { button.disabled = false; }
     });
+    const myAdsPanel=document.getElementById("myAdsPanel"),myAdsResults=document.getElementById("myAdsResults");
+    document.getElementById("closeMyAds").addEventListener("click",()=>myAdsPanel.style.display="none");
+    document.getElementById("findMyAds").addEventListener("click",async()=>{
+      const password=document.getElementById("myAdsPassword").value.trim();
+      if(!password){alert("Escribe tu contraseña.");return;}
+      myAdsResults.textContent="Consultando…";
+      try{
+        const data=await apiGet("myVehicles",{password});
+        if(!data.success)throw new Error(data.error||"No se pudieron consultar los anuncios");
+        const list=data.vehicles||[];
+        if(!list.length){myAdsResults.innerHTML='<p>No hay anuncios asociados a esa contraseña.</p>';return;}
+        myAdsResults.innerHTML=list.map((v,i)=>'<article style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0"><strong>'+esc([v.MARCA,v.MODELO,v["AÑO"]].filter(Boolean).join(" "))+'</strong><p>'+esc(v.ID_PUBLICACION)+' · '+esc(v.ESTADO)+'</p><button type="button" data-edit-ad="'+i+'">Editar datos</button> <button type="button" data-delete-ad="'+i+'">Borrar</button></article>').join("");
+        myAdsResults.querySelectorAll("[data-edit-ad]").forEach(b=>b.addEventListener("click",async()=>{
+          const v=list[Number(b.dataset.editAd)];
+          const fields=[["marca","Marca",v.MARCA],["modelo","Modelo",v.MODELO],["anio","Año",v["AÑO"]],["precio_hnl","Precio",v.PRECIO_HNL],["descripcion","Descripción",v.DESCRIPCION],["departamento","Departamento",v.DEPARTAMENTO],["municipio","Municipio",v.MUNICIPIO],["whatsapp","WhatsApp",v.WHATSAPP]];
+          const payload={action:"vehicleEdit",id:v.ID_PUBLICACION,password};
+          for(const [key,label,current] of fields){const value=prompt(label,current??"");if(value===null)return;payload[key]=value;}
+          const result=await apiPost(payload);if(!result.success)throw new Error(result.error||"No se pudo editar");
+          alert("Anuncio actualizado.");document.getElementById("findMyAds").click();loadVehicles();
+        }));
+        myAdsResults.querySelectorAll("[data-delete-ad]").forEach(b=>b.addEventListener("click",async()=>{
+          const v=list[Number(b.dataset.deleteAd)];if(!confirm("¿Borrar el anuncio "+v.ID_PUBLICACION+"?"))return;
+          const result=await apiPost({action:"vehicleDelete",id:v.ID_PUBLICACION,password});
+          if(!result.success)throw new Error(result.error||"No se pudo borrar");
+          alert(result.message||"Anuncio eliminado.");document.getElementById("findMyAds").click();loadVehicles();
+        }));
+      }catch(err){myAdsResults.textContent=err.message;}
+    });
+    document.querySelectorAll(".servicio-card-btn").forEach(button=>button.addEventListener("click",()=>openServiceSearch(button.dataset.service)));
+    const servicePanel=document.getElementById("serviceResultsPanel"),serviceTitle=document.getElementById("serviceResultsTitle"),serviceContent=document.getElementById("serviceResultsContent");
+    document.getElementById("closeServiceResults").addEventListener("click",()=>servicePanel.hidden=true);
+    async function openServiceSearch(category){
+      servicePanel.hidden=false;serviceTitle.textContent=category;serviceContent.textContent="Cargando departamentos…";
+      try{
+        const d=await apiGet("serviceDepartments",{category});
+        const deps=d.departments||[];
+        if(!deps.length){serviceContent.innerHTML='<p>No hay proveedores activos en esta categoría.</p>';return;}
+        serviceContent.innerHTML='<h3>Selecciona departamento</h3>'+deps.map(x=>'<button type="button" data-service-dep="'+esc(x)+'">'+esc(x)+'</button>').join("");
+        serviceContent.querySelectorAll("[data-service-dep]").forEach(b=>b.addEventListener("click",()=>openServiceMunicipalities(category,b.dataset.serviceDep)));
+      }catch(e){serviceContent.textContent=e.message;}
+    }
+    async function openServiceMunicipalities(category,department){
+      serviceTitle.textContent=category+" · "+department;serviceContent.textContent="Cargando municipios…";
+      try{
+        const d=await apiGet("serviceMunicipalities",{category,department}),munis=d.municipalities||[];
+        serviceContent.innerHTML='<button type="button" id="serviceAllMunicipalities">Ver todo el departamento</button><h3>Selecciona municipio</h3>'+munis.map(x=>'<button type="button" data-service-mun="'+esc(x)+'">'+esc(x)+'</button>').join("");
+        document.getElementById("serviceAllMunicipalities").addEventListener("click",()=>showServiceProviders(category,department,""));
+        serviceContent.querySelectorAll("[data-service-mun]").forEach(b=>b.addEventListener("click",()=>showServiceProviders(category,department,b.dataset.serviceMun)));
+      }catch(e){serviceContent.textContent=e.message;}
+    }
+    async function showServiceProviders(category,department,municipality){
+      serviceTitle.textContent=category+" · "+(municipality||department);serviceContent.textContent="Buscando proveedores…";
+      try{
+        const d=await apiGet("services",{category,department,municipality}),items=d.services||[];
+        if(!items.length){serviceContent.innerHTML="<p>No hay proveedores en esta ubicación.</p>";return;}
+        serviceContent.innerHTML=items.map(x=>'<article style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0"><strong>'+esc(x.NOMBRE_COMERCIAL||x.NOMBRE||"Proveedor")+'</strong><p>'+esc(x.ESPECIALIDADES||x.DESCRIPCION||"")+'</p><p>'+esc([x.MUNICIPIO,x.DEPARTAMENTO].filter(Boolean).join(", "))+'</p><p>'+esc(x.DIRECCION_REFERENCIA||"")+'</p><p>'+esc(x.HORARIOS||"")+'</p>'+(x.WHATSAPP?'<a href="https://wa.me/'+esc(String(x.WHATSAPP).replace(/[^0-9]/g,""))+'" target="_blank" rel="noopener">WhatsApp</a>':"")+(x.URL_DESTINO?'<p><a href="'+esc(x.URL_DESTINO)+'" target="_blank" rel="noopener">Más información</a></p>':"")+'</article>').join("");
+      }catch(e){serviceContent.textContent=e.message;}
+    }
     document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click",() => {
       document.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("active"));
       button.classList.add("active");
       const target = button.dataset.nav;
       if (target === "inicio") window.scrollTo({top:0,behavior:"smooth"});
       else if (target === "publicar") openPublish();
-      else if (target === "mis-anuncios") alert("Para administrar tus anuncios se necesitará el código de publicación y la contraseña que registraste al publicarlo. Esta sección todavía no está habilitada.");
+      else if (target === "mis-anuncios") { myAdsPanel.style.display="block"; myAdsResults.innerHTML=""; document.getElementById("myAdsPassword").value=""; }
       else window.location.href = "https://wa.me/50488362713";
     }));
     loadVehicles();
