@@ -1081,86 +1081,76 @@
     const serviceResultsPanel = document.getElementById("serviceResultsPanel");
     const serviceResultsTitle = document.getElementById("serviceResultsTitle");
     const serviceResultsContent = document.getElementById("serviceResultsContent");
-    const closeServiceResults = document.getElementById("closeServiceResults");
     const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
-    function closeServicesModal(){serviceResultsPanel.hidden = true;}
-    closeServiceResults.addEventListener("click",closeServicesModal);
+    function closeServicesModal(){serviceResultsPanel.hidden=true;}
+    document.getElementById("closeServiceResults").addEventListener("click",closeServicesModal);
     serviceResultsPanel.addEventListener("click",event=>{if(event.target===serviceResultsPanel)closeServicesModal();});
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!serviceResultsPanel.hidden)closeServicesModal();});
-    document.querySelectorAll("[data-service]").forEach(button => button.addEventListener("click",async () => {
-      const category = button.dataset.service;
-      serviceResultsPanel.hidden = false;
-      serviceResultsTitle.textContent = serviceCategoryNames[category] || "Servicios";
-      serviceResultsContent.innerHTML = '<div class="empty">Consultando servicios…</div>';
-      try {
-        const response = await apiGet("services",{category});
-        if (!response || response.success === false || response.ok === false) {
-          throw new Error(response && (response.error || response.detail) || "No se pudieron cargar los servicios.");
-        }
-        // Admite tanto la respuesta directa de la API como el formato {ok:true,data:[...]} de Apps Script.
-        const payload = response.data !== undefined ? response.data : response;
-        const allServices = Array.isArray(payload) ? payload : (Array.isArray(payload.services) ? payload.services : []);
-        const services = allServices.filter(service => {
-          const type = norm(service.TIPO_SERVICIO || service.tipo_servicio || service.CATEGORIA || service.categoria || "");
-          return !type || type === norm(category);
-        });
-        if (!services.length) {
-          serviceResultsContent.innerHTML = '<div class="service-empty"><strong>EN ESTOS MOMENTOS NO HAY SERVICIOS.</strong><p>¡REGISTRA EL TUYO!</p><p>Contáctate con Soporte para publicar tu servicio.</p><small>Encontrarás el botón <b>Soporte</b> en la esquina inferior derecha de la pantalla.</small></div>';
-          return;
-        }
-        function renderServiceList() {
-          serviceResultsContent.innerHTML = services.map((service,index) => {
-            const name = service.NOMBRE_COMERCIAL || service.nombre_comercial || service.nombre || service.NOMBRE || "Servicio publicado";
-            const department = service.DEPARTAMENTO || service.departamento || "";
-            const municipality = service.MUNICIPIO || service.municipio || "";
-            const details = [department, municipality].filter(Boolean);
-            const logo = service.FOTO_LOGO_URL || service.LOGO_URL || service.logo_url || "";
-            return '<article class="service-result-card">' +
-              (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" style="display:block;width:100%;max-height:100px;object-fit:contain;margin-bottom:8px">' : '') +
-              '<strong>' + esc(name) + '</strong>' +
-              details.map(value => '<p>' + esc(value) + '</p>').join("") +
-              '<button type="button" class="action" data-service-index="' + index + '" style="margin-top:10px">Ver ficha ›</button></article>';
-          }).join("");
-        }
-        function renderServiceDetail(service) {
-          const name = service.NOMBRE_COMERCIAL || service.nombre_comercial || service.nombre || service.NOMBRE || "Servicio publicado";
-          const logo = service.FOTO_LOGO_URL || service.LOGO_URL || service.logo_url || "";
-          const fields = [
-            ["Tipo de servicio", service.TIPO_SERVICIO || service.tipo_servicio || ""],
-            ["Departamento", service.DEPARTAMENTO || service.departamento || ""],
-            ["Municipio", service.MUNICIPIO || service.municipio || ""],
-            ["Cobertura", service.COBERTURA || service.cobertura || ""],
-            ["Especialidades", service.ESPECIALIDADES || service.especialidades || ""],
-            ["Descripción", service.DESCRIPCION || service.descripcion || ""],
-            ["Dirección / referencia", service.DIRECCION_REFERENCIA || service.direccion_referencia || ""],
-            ["Teléfono", service.TELEFONO || service.telefono || ""],
-            ["Horario", service.HORARIOS || service.horarios || ""]
-          ].filter(item => item[1] !== null && item[1] !== undefined && String(item[1]).trim() !== "");
-          const website = service.URL_DESTINO || service.url_destino || "";
-          const whatsappNumber = String(service.WHATSAPP || service.whatsapp || "").replace(/[^0-9]/g, "");
-          const whatsappButton = whatsappNumber
-            ? '<a class="whatsapp-action" href="https://wa.me/' + esc(whatsappNumber) + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:14px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>'
-            : "";
-          serviceResultsContent.innerHTML =
-            '<button type="button" class="action" id="backToServiceList">‹ Volver a servicios</button>' +
-            '<article class="service-result-card" style="padding:18px;margin-top:12px">' +
-            (logo ? '<img src="' + esc(logo) + '" alt="" style="display:block;width:100%;max-height:150px;object-fit:contain;margin:0 auto 14px">' : '') +
-            '<h3 style="color:#facc15;text-align:center;margin:4px 0 14px">' + esc(name) + '</h3>' +
-            fields.map(item => '<p style="margin:9px 0"><b style="color:#facc15">' + esc(item[0]) + ':</b> ' + esc(item[1]) + '</p>').join("") +
-            whatsappButton +
-            (website ? '<p style="margin-top:12px"><a href="' + esc(website) + '" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>' : '') +
-            '</article>';
-          document.getElementById("backToServiceList").addEventListener("click",renderServiceList);
-        }
-        renderServiceList();
-        serviceResultsContent.onclick = event => {
-          const button = event.target.closest("[data-service-index]");
-          if (button) renderServiceDetail(services[Number(button.dataset.serviceIndex)]);
-        };
-      } catch (err) {
-        serviceResultsContent.innerHTML = '<div class="service-empty"><strong>No se pudieron consultar los servicios.</strong><p>' + esc(err.message) + '</p></div>';
-      }
-    }));
+    function serviceName(x){return x.NOMBRE_COMERCIAL||x.nombre_comercial||x.NOMBRE||x.nombre||"Proveedor";}
+    function serviceLogo(x){return x.FOTO_LOGO_URL||x.LOGO_URL||x.logo_url||"";}
+    function renderServiceList(items,category,department){
+      serviceResultsTitle.textContent=serviceCategoryNames[category]||category;
+      serviceResultsContent.innerHTML=items.map((x,i)=>'<article class="service-result-card">'+
+        (serviceLogo(x)?'<div style="width:76px;height:76px;margin:0 auto 10px;border:2px solid #facc15;border-radius:12px;background:#080c14;display:grid;place-items:center;overflow:hidden"><img src="'+esc(serviceLogo(x))+'" alt="" style="width:100%;height:100%;object-fit:contain"></div>':'')+
+        '<strong>'+esc(serviceName(x))+'</strong><p>'+esc(x.ESPECIALIDADES||x.DESCRIPCION||"")+'</p><p>'+esc(x.COBERTURA||"")+'</p>'+
+        '<button type="button" class="action" data-service-detail="'+i+'" style="margin-top:10px">Ver ficha ›</button></article>').join("");
+      serviceResultsContent.querySelectorAll("[data-service-detail]").forEach(btn=>btn.addEventListener("click",()=>renderServiceDetail(items[Number(btn.dataset.serviceDetail)],items,category,department)));
+    }
+    function renderServiceDetail(x,items,category,department){
+      const name=serviceName(x),logo=serviceLogo(x),national=norm(x.COBERTURA)==="NACIONAL";
+      const fields=[
+        ["Nombre",name],["Tipo de servicio",x.TIPO_SERVICIO],["Cobertura",x.COBERTURA],
+        ["Departamento",national?"Los 18 departamentos":(x.DEPARTAMENTO||department)],
+        ["Municipio",national?"Cobertura nacional":x.MUNICIPIO],
+        ["Especialidades",x.ESPECIALIDADES],["Descripción",x.DESCRIPCION],
+        ["Dirección / referencia",x.DIRECCION_REFERENCIA],["Horario",x.HORARIOS],
+        ["Teléfono",x.TELEFONO]
+      ].filter(v=>v[1]!==null&&v[1]!==undefined&&String(v[1]).trim()!=="");
+      const phone=String(x.TELEFONO||"").replace(/[^0-9+]/g,"");
+      const wa=String(x.WHATSAPP||"").replace(/[^0-9]/g,"");
+      const website=x.URL_DESTINO||"";
+      serviceResultsContent.innerHTML='<button type="button" class="action" id="backToServiceList">‹ Volver a servicios</button>'+
+        '<article class="service-result-card" style="padding:18px;margin-top:12px">'+
+        (logo?'<div style="width:104px;height:104px;margin:0 auto 14px;border:2px solid #facc15;border-radius:14px;background:#080c14;display:grid;place-items:center;overflow:hidden"><img src="'+esc(logo)+'" alt="" style="width:100%;height:100%;object-fit:contain"></div>':'')+
+        '<h3 style="color:#facc15;text-align:center;margin:4px 0 14px">'+esc(name)+'</h3>'+
+        fields.map(v=>'<p style="margin:9px 0"><b style="color:#facc15">'+esc(v[0])+':</b> '+esc(v[1])+'</p>').join("")+
+        (phone?'<a class="action" href="tel:'+esc(phone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Llamar: '+esc(x.TELEFONO)+'</a>':'')+
+        (wa?'<a class="whatsapp-action" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:12px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>':'')+
+        (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+'</article>';
+      document.getElementById("backToServiceList").addEventListener("click",()=>renderServiceList(items,category,department));
+    }
+    async function openServiceSearch(category){
+      serviceResultsPanel.hidden=false;serviceResultsTitle.textContent=serviceCategoryNames[category]||category;serviceResultsContent.innerHTML='<div class="empty">Cargando departamentos…</div>';
+      try{
+        const d=await apiGet("serviceDepartments",{category}),deps=d.departments||[];
+        if(!deps.length){serviceResultsContent.innerHTML='<div class="service-empty"><strong>NO HAY PROVEEDORES ACTIVOS.</strong><p>¡Registra tu servicio!</p></div>';return;}
+        serviceResultsContent.innerHTML='<h3 style="color:#facc15">Selecciona departamento</h3>'+deps.map(x=>'<button type="button" class="action" data-service-dep="'+esc(x)+'" style="margin:4px">'+esc(x)+'</button>').join("");
+        serviceResultsContent.querySelectorAll("[data-service-dep]").forEach(btn=>btn.addEventListener("click",()=>openServiceMunicipalities(category,btn.dataset.serviceDep)));
+      }catch(e){serviceResultsContent.textContent=e.message;}
+    }
+    async function openServiceMunicipalities(category,department){
+      serviceResultsTitle.textContent=(serviceCategoryNames[category]||category)+" · "+department;
+      serviceResultsContent.innerHTML='<div class="empty">Consultando cobertura…</div>';
+      try{
+        const d=await apiGet("serviceMunicipalities",{category,department});
+        if(d.national){await showServiceProviders(category,department,"");return;}
+        const munis=d.municipalities||[];
+        serviceResultsContent.innerHTML='<button type="button" class="action" id="serviceAllMunicipalities">Ver todo el departamento</button><h3 style="color:#facc15">Selecciona municipio</h3>'+
+          (munis.length?munis.map(x=>'<button type="button" class="action" data-service-mun="'+esc(x)+'" style="margin:4px">'+esc(x)+'</button>').join(""):'<p>No hay municipios registrados para este departamento.</p>');
+        document.getElementById("serviceAllMunicipalities").addEventListener("click",()=>showServiceProviders(category,department,""));
+        serviceResultsContent.querySelectorAll("[data-service-mun]").forEach(btn=>btn.addEventListener("click",()=>showServiceProviders(category,department,btn.dataset.serviceMun)));
+      }catch(e){serviceResultsContent.textContent=e.message;}
+    }
+    async function showServiceProviders(category,department,municipality){
+      serviceResultsTitle.textContent=(serviceCategoryNames[category]||category)+" · "+(municipality||department);
+      serviceResultsContent.innerHTML='<div class="empty">Buscando proveedores…</div>';
+      try{
+        const d=await apiGet("services",{category,department,municipality}),items=d.services||[];
+        if(!items.length){serviceResultsContent.innerHTML='<p>No hay proveedores en esta ubicación.</p>';return;}
+        renderServiceList(items,category,department);
+      }catch(e){serviceResultsContent.textContent=e.message;}
+    }
+    document.querySelectorAll("[data-service]").forEach(btn=>btn.addEventListener("click",()=>openServiceSearch(btn.dataset.service)));
     const vehiclePriceInput = document.getElementById("vehiclePrice");
     vehiclePriceInput.addEventListener("input", () => {
       const raw = vehiclePriceInput.value;
