@@ -1,7 +1,7 @@
 var C = {
   ID: '12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8',
   V: 382852765, S: 1504182605, A: 1896578438,
-  DIAS: 21, SEGUNDOS: 10, MAX_VEHICULOS: 50
+  DIAS: 21, SEGUNDOS: 10, MAX_VEHICULOS: 50, PAQUETE_IMPRESIONES: 10000, PRECIO_PAQUETE_HNL: 2000
 };
 
 var H = {
@@ -173,7 +173,7 @@ function ads(e){
 function eligibleAd(x){
   if(!active(x.ESTADO)||!val(x.URL_IMAGEN_VIDEO))return false;var start=date(x.FECHA_INICIO),end=date(x.FECHA_FINAL),now=Date.now();
   if(start&&start.getTime()>now)return false;if(end&&end.getTime()<now)return false;
-  var total=Number(x.IMPRESIONES_CONTRATADAS||0),used=Number(x.IMPRESIONES_VALIDAS||0);if(total>0&&used>=total)return false;return true;
+  var total=Number(x.IMPRESIONES_CONTRATADAS||0),used=Number(x.IMPRESIONES_VALIDAS||0);if(total!==C.PAQUETE_IMPRESIONES||used>=total)return false;return true;
 }
 function interstitial(x){var s=norm(x.TIPO_ESPACIO+' '+x.FORMATO+' '+x.POSICION_BOTONERA);return s.indexOf('INTER')>=0||s.indexOf('VERTICAL')>=0;}
 function adNext(e){
