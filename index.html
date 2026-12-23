@@ -881,24 +881,30 @@
       }
       grid.setAttribute("aria-busy","true");
       grid.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículos"><i></i><i></i><i></i></div>';
-      try {
-        let data;
-        try {
-          data = await apiGet("vehicles");
-          if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
-          homeVehicles = (data.vehicles || []).slice(0,50);
-        } catch (apiError) {
-          homeVehicles = await getSheetVehicles();
-          statusLine.textContent = "Conectado a MOTOR HN · modo alternativo";
+      let rendered = false;
+      let failures = 0;
+      const finishError = message => {
+        failures++;
+        if (!rendered && failures === 2) {
+          grid.removeAttribute("aria-busy");
+          grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(message) + '</div>';
+          statusLine.textContent = "Error al consultar MOTOR HN";
         }
+      };
+      const applyVehicles = items => {
+        homeVehicles = (items || []).slice(0,50);
         renderHomeRotation();
         grid.removeAttribute("aria-busy");
-        if (!statusLine.textContent.includes("modo alternativo")) statusLine.textContent = "Conectado a MOTOR HN";
-      } catch (err) {
-        grid.removeAttribute("aria-busy");
-        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(err.message) + '</div>';
-        statusLine.textContent = "Error al consultar MOTOR HN";
-      }
+        rendered = true;
+        statusLine.textContent = "Conectado a MOTOR HN";
+      };
+      getSheetVehicles().then(items => {
+        if (!rendered) applyVehicles(items);
+      }).catch(error => finishError(error.message));
+      apiGet("vehicles").then(data => {
+        if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
+        applyVehicles(data.vehicles || []);
+      }).catch(error => finishError(error.message));
     }
     function openPublish() { modal.style.display = "block"; modal.scrollTop = 0; }
     function closePublish() { modal.style.display = "none"; }
