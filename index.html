@@ -893,14 +893,14 @@
         throw new Error("La pestaña VEHICULOS no devolvió los encabezados esperados.");
       }
       const now = Date.now();
-      return rows.filter(row => {
+      const validRows = rows.filter(row => {
         const status = String(row.ESTADO || "").trim().toLocaleUpperCase("es-HN");
         if (status && !["DISPONIBLE","ACTIVO","ACTIVE","PUBLICADO","VIGENTE","SI","1"].includes(status)) return false;
         const expiry = sheetDateValue(row.FECHA_VENCIMIENTO);
         if (expiry && expiry <= now) return false;
         return true;
       });
-      return mixVehicleTypes(rows).slice(0,50);
+      return mixVehicleTypes(validRows).slice(0,50);
     }
     async function loadVehicles(params = {}) {
       if (params.type) {
