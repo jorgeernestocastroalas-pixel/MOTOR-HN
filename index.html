@@ -799,7 +799,7 @@
       }));
     }
     let homeRotationStart = 0;
-    function renderHomeRotation(){if(!homeVehicles.length)return;grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
+    function renderHomeRotation(){grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
     const MOTOR_HN_SHEET_CSV = "https://docs.google.com/spreadsheets/d/12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8/export?format=csv&gid=382852765";
     function parseSheetCsv(csv) {
       const rows = [];
