@@ -1129,7 +1129,7 @@
     function serviceName(x){return x.NOMBRE_COMERCIAL||x.nombre_comercial||x.NOMBRE||x.nombre||"Proveedor";}
     function serviceLogo(x){return x.FOTO_LOGO_URL||x.LOGO_URL||x.logo_url||"";}
     function servicePhotos(x){
-      const raw=x.FOTOS_ADICIONALES_URLS||x.FOTOS_URLS||x.FOTOGRAFIAS||"";
+      const raw=x.FOTOS_ADICIONALES_URLS||"";
       if(Array.isArray(raw))return raw.filter(Boolean);
       const value=String(raw||"").trim();if(!value)return [];
       try{const parsed=JSON.parse(value);if(Array.isArray(parsed))return parsed.filter(Boolean);if(typeof parsed==="string")return [parsed];}catch(e){}
