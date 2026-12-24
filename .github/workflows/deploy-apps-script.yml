@@ -47,6 +47,20 @@ jobs:
             console.log("CLASP authentication JSON validated successfully.");
           '
 
+      - name: Verify frontend API URL matches Apps Script deployment
+        env:
+          CLASP_DEPLOYMENT_ID: ${{ secrets.CLASP_DEPLOYMENT_ID }}
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const match = html.match(/https:\\/\\/script\\.google\\.com\\/macros\\/s\\/([^/]+)\\/exec/);
+          if (!match) throw new Error('No se encontró la URL de Apps Script en index.html');
+          const matches = match[1] === process.env.CLASP_DEPLOYMENT_ID;
+          console.log('Frontend API deployment ID matches workflow deployment ID: ' + (matches ? 'YES' : 'NO'));
+          if (!matches) throw new Error('El frontend apunta a un despliegue distinto del que actualiza GitHub Actions');
+          NODE
+
       - name: Configure clasp authentication and project
         env:
           CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
