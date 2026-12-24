@@ -846,30 +846,19 @@
       }));
     }
     let homeRotationStart = 0;
-    let homeRotationTimer = null;
-    function homeVisibleVehicles(){
-      const count=Math.min(50,homeVehicles.length);
-      return Array.from({length:count},(_,i)=>homeVehicles[(homeRotationStart+i)%homeVehicles.length]);
-    }
     function renderHomeRotation(){
       grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
       if (!homeVehicles.length) { showVehicles([],grid); return; }
-      if (homeVehicles.length <= 50) {
-        homeRotationStart=0;
-        if(homeRotationTimer){clearInterval(homeRotationTimer);homeRotationTimer=null;}
-        showVehicles(homeVehicles,grid);
-        return;
-      }
-      // Cada visita comienza en un punto distinto del inventario que excede los 50 espacios.
-      if(homeRotationStart===0) homeRotationStart=1+Math.floor(Math.random()*(homeVehicles.length-50));
-      homeRotationStart=homeRotationStart%homeVehicles.length;
-      showVehicles(homeVisibleVehicles(),grid);
-      if(!homeRotationTimer){
-        homeRotationTimer=setInterval(()=>{
-          if(document.hidden||document.body.classList.contains("detail-open"))return;
-          homeRotationStart=(homeRotationStart+1)%homeVehicles.length;
-          showVehicles(homeVisibleVehicles(),grid);
-        },30000);
+      homeRotationStart = homeRotationStart % homeVehicles.length;
+      const visible = Array.from({length:Math.min(50,homeVehicles.length)},(_,i)=>homeVehicles[(homeRotationStart+i)%homeVehicles.length]);
+      showVehicles(visible,grid);
+      if (homeVehicles.length > 1 && !homeRotationTimer) {
+        homeRotationTimer = setInterval(() => {
+          if (document.hidden || document.body.classList.contains("detail-open")) return;
+          homeRotationStart = (homeRotationStart + 1) % homeVehicles.length;
+          const next = Array.from({length:Math.min(50,homeVehicles.length)},(_,i)=>homeVehicles[(homeRotationStart+i)%homeVehicles.length]);
+          showVehicles(next,grid);
+        }, 5000);
       }
     }
     const MOTOR_HN_SHEET_CSV = "https://docs.google.com/spreadsheets/d/12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8/export?format=csv&gid=382852765";
@@ -1129,7 +1118,7 @@
     function serviceName(x){return x.NOMBRE_COMERCIAL||x.nombre_comercial||x.NOMBRE||x.nombre||"Proveedor";}
     function serviceLogo(x){return x.FOTO_LOGO_URL||x.LOGO_URL||x.logo_url||"";}
     function servicePhotos(x){
-      const raw=x.FOTOS_ADICIONALES_URLS||"";
+      const raw=x.FOTOS_ADICIONALES_URLS||x.FOTOS_URLS||x.FOTOGRAFIAS||"";
       if(Array.isArray(raw))return raw.filter(Boolean);
       const value=String(raw||"").trim();if(!value)return [];
       try{const parsed=JSON.parse(value);if(Array.isArray(parsed))return parsed.filter(Boolean);if(typeof parsed==="string")return [parsed];}catch(e){}
@@ -1164,7 +1153,7 @@
       const website=x.URL_DESTINO||"";
       serviceResultsContent.innerHTML='<button type="button" class="action" id="backToServiceList">‹ Volver a servicios</button>'+
         '<article class="service-result-card" style="padding:18px;margin-top:12px">'+
-        '<div class="service-brand-row service-brand-detail"><h3 class="service-brand-name">'+esc(name)+'</h3></div>'+
+        '<div class="service-brand-row service-brand-detail">'+(logo?'<div class="service-brand-logo"><img src="'+esc(logo)+'" alt="Logo de '+esc(name)+'"></div>':'')+'<h3 class="service-brand-name">'+esc(name)+'</h3></div>'+
         fields.map(v=>'<p style="margin:9px 0"><b style="color:#facc15">'+esc(v[0])+':</b> '+esc(v[1])+'</p>').join("")+
         (phone?'<a class="action" href="tel:'+esc(phone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Llamar: '+esc(x.TELEFONO)+'</a>':'')+
         (wa?'<a class="whatsapp-action" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:12px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>':'')+
