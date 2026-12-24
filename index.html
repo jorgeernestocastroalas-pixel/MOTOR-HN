@@ -927,23 +927,27 @@
       }
       grid.setAttribute("aria-busy","true");
       grid.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículos"><i></i><i></i><i></i></div>';
-      try {
-        const data = await apiGet("vehicles");
+      const apiSource = apiGet("vehicles").then(data => {
         if (!data.success) throw new Error(data.error || "No se pudieron cargar los vehículos");
-        homeVehicles = (data.vehicles || [])
-          .sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION) || vehicleCode(b).localeCompare(vehicleCode(a)))
-          .slice(0,50);
+        return {
+          source:"MOTOR HN",
+          vehicles:(data.vehicles || [])
+            .sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION) || vehicleCode(b).localeCompare(vehicleCode(a)))
+            .slice(0,50)
+        };
+      });
+      const sheetSource = getSheetVehicles().then(vehicles => ({source:"Google Sheets",vehicles}));
+      try {
+        // Ambas fuentes comienzan al mismo tiempo; se muestra la primera respuesta válida.
+        const result = await Promise.any([apiSource,sheetSource]);
+        homeVehicles = result.vehicles;
         renderHomeRotation();
-        statusLine.textContent = "Conectado a MOTOR HN";
-      } catch (apiError) {
-        try {
-          homeVehicles = await getSheetVehicles();
-          renderHomeRotation();
-          statusLine.textContent = "Conectado a Google Sheets";
-        } catch (sheetError) {
-          grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(apiError.message || sheetError.message) + '</div>';
-          statusLine.textContent = "Error al consultar MOTOR HN";
-        }
+        statusLine.textContent = "Conectado a " + result.source;
+      } catch (error) {
+        const reasons = error.errors || [];
+        const message = reasons.map(item => item && item.message).filter(Boolean).join(" · ") || "No se pudo consultar el inventario.";
+        grid.innerHTML = '<div class="empty">No se pudieron cargar los vehículos: ' + esc(message) + '</div>';
+        statusLine.textContent = "Error al consultar MOTOR HN";
       } finally {
         grid.removeAttribute("aria-busy");
       }
