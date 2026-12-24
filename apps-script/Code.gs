@@ -156,8 +156,15 @@ function cloudinaryDelete_(url){
   var result=JSON.parse(response.getContentText());if(result.result!=='ok'&&result.result!=='not found')throw new Error('Cloudinary: '+(result.error&&result.error.message||result.result||response.getResponseCode()));
 }
 function serviceTypeKey(value){var key=norm(value);return key==='FLETE'?'FLETES':key;}
+function serviceTable(){
+  var cache=CacheService.getScriptCache(),key='MOTOR_SERVICES_TABLE_V1',saved=cache.get(key);
+  if(saved){try{return JSON.parse(saved);}catch(ignore){}}
+  var t=table(C.S,H.S),snapshot={h:t.h,p:t.p,r:t.r},packed=JSON.stringify(snapshot);
+  if(packed.length<90000){try{cache.put(key,packed,30);}catch(ignore){}}
+  return snapshot;
+}
 function services(e){
-  var t=table(C.S,H.S),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),mun=norm(param(e,'municipality','')),list=[];
+  var t=serviceTable(),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),mun=norm(param(e,'municipality','')),list=[];
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;if(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category))return;
     var national=norm(x.COBERTURA)==='NACIONAL';
     var deps=norm(x.DEPARTAMENTO).split(',').map(function(z){return z.trim();}).filter(Boolean);
@@ -169,7 +176,7 @@ function services(e){
   return {success:true,total:list.length,services:list};
 }
 function serviceDepartments(e){
-  var t=table(C.S,H.S),category=norm(param(e,'category','')),set={};
+  var t=serviceTable(),category=norm(param(e,'category','')),set={};
   var all=['ATLANTIDA','CHOLUTECA','COLON','COMAYAGUA','COPAN','CORTES','EL PARAISO','FRANCISCO MORAZAN','GRACIAS A DIOS','INTIBUCA','ISLAS DE LA BAHIA','LA PAZ','LEMPIRA','OCOTEPEQUE','OLANCHO','SANTA BARBARA','VALLE','YORO'];
   t.r.forEach(function(r){var x=obj(r,t.p);if(!active(x.ESTADO)||(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category)))return;var end=date(x.FECHA_FIN_MEMBRESIA);if(x.FECHA_FIN_MEMBRESIA&&(!end||end.getTime()<Date.now()))return;
     if(norm(x.COBERTURA)==='NACIONAL'){all.forEach(function(d){set[d]=true;});return;}
@@ -178,7 +185,7 @@ function serviceDepartments(e){
   return {success:true,departments:Object.keys(set).sort()};
 }
 function serviceMunicipalities(e){
-  var t=table(C.S,H.S),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),set={},national=false,direct=[];
+  var t=serviceTable(),category=norm(param(e,'category','')),dep=norm(param(e,'department','')),set={},national=false,direct=[];
   t.r.forEach(function(r){
     var x=obj(r,t.p);
     if(!active(x.ESTADO)||(category&&serviceTypeKey(x.TIPO_SERVICIO)!==serviceTypeKey(category)))return;
@@ -258,7 +265,7 @@ function setMotorSecrets(){
   ui.alert('Configuración guardada en las propiedades privadas del proyecto.');
 }
 function testMotorHN(){
-  var v=table(C.V,H.V),s=table(C.S,H.S),a=table(C.A,H.A);
+  var v=table(C.V,H.V),s=serviceTable(),a=table(C.A,H.A);
   var result={success:true,vehicles:v.r.length,services:s.r.length,ads:a.r.length,vehicleLimit:C.MAX_VEHICULOS,validityDays:C.DIAS};
   Logger.log(JSON.stringify(result));return result;
 }
