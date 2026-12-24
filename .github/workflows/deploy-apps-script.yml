@@ -84,3 +84,36 @@ jobs:
         run: |
           clasp push --force
           clasp create-deployment --deploymentId "$CLASP_DEPLOYMENT_ID" --description "GitHub Actions $GITHUB_SHA"
+
+      - name: Verify deployed Apps Script API responses
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const prefix = 'https://script.google.com/macros/s/';
+          const start = html.indexOf(prefix);
+          if (start < 0) throw new Error('No se encontró la URL de Apps Script');
+          const api = html.slice(start, html.indexOf('"', start));
+          async function check(action, params = {}) {
+            const url = new URL(api);
+            url.searchParams.set('action', action);
+            for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+            const response = await fetch(url, { redirect: 'follow' });
+            const body = await response.text();
+            console.log(action + ': HTTP ' + response.status + ' | final URL: ' + response.url + ' | content-type: ' + (response.headers.get('content-type') || 'none'));
+            if (!response.ok) throw new Error(action + ' respondió HTTP ' + response.status + ': ' + body.slice(0, 300));
+            let data;
+            try { data = JSON.parse(body); }
+            catch { throw new Error(action + ' no devolvió JSON: ' + body.slice(0, 300)); }
+            if (data.success === false) throw new Error(action + ' devolvió error: ' + data.error);
+            console.log(action + ': respuesta JSON válida');
+            return data;
+          }
+          (async () => {
+            await check('health');
+            const departments = await check('serviceDepartments', { category: 'FLETES' });
+            await check('services', { category: 'FLETES' });
+            const first = departments.departments && departments.departments[0];
+            if (first) await check('serviceMunicipalities', { category: 'FLETES', department: first });
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
