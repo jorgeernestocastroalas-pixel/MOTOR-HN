@@ -1072,7 +1072,7 @@
     const serviceResultsTitle = document.getElementById("serviceResultsTitle");
     const serviceResultsContent = document.getElementById("serviceResultsContent");
     const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
-    const serviceDepartmentOnly = new Set(["GRUAS","FLETES","UBER"]);
+    const serviceDepartmentOnly = new Set(["GRUAS","UBER"]);
     function closeServicesModal(){serviceResultsPanel.hidden=true;}
     document.getElementById("closeServiceResults").addEventListener("click",closeServicesModal);
     serviceResultsPanel.addEventListener("click",event=>{if(event.target===serviceResultsPanel)closeServicesModal();});
