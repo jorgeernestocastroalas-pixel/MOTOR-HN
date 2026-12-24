@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" style="background:#080b10;color:#fff">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -414,7 +414,7 @@
 
   </style>
 </head>
-<body>
+<body style="background:#080b10;color:#fff">
   <header style="width:100%;max-width:480px;margin:0 auto 8px auto;background:#080c14;border-bottom:2px solid #facc15;overflow:hidden;line-height:0;">
   <svg viewBox="0 0 480 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOTOR HN - Tu mundo automotor">
     <defs>
@@ -846,7 +846,21 @@
       }));
     }
     let homeRotationStart = 0;
-    function renderHomeRotation(){grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";showVehicles(homeVehicles.slice(0,50),grid);}
+    function renderHomeRotation(){
+      grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+      if (!homeVehicles.length) { showVehicles([],grid); return; }
+      homeRotationStart = homeRotationStart % homeVehicles.length;
+      const visible = Array.from({length:Math.min(50,homeVehicles.length)},(_,i)=>homeVehicles[(homeRotationStart+i)%homeVehicles.length]);
+      showVehicles(visible,grid);
+      if (homeVehicles.length > 1 && !homeRotationTimer) {
+        homeRotationTimer = setInterval(() => {
+          if (document.hidden || document.body.classList.contains("detail-open")) return;
+          homeRotationStart = (homeRotationStart + 1) % homeVehicles.length;
+          const next = Array.from({length:Math.min(50,homeVehicles.length)},(_,i)=>homeVehicles[(homeRotationStart+i)%homeVehicles.length]);
+          showVehicles(next,grid);
+        }, 5000);
+      }
+    }
     const MOTOR_HN_SHEET_CSV = "https://docs.google.com/spreadsheets/d/12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8/export?format=csv&gid=382852765";
     function parseSheetCsv(csv) {
       const rows = [];
@@ -871,14 +885,18 @@
       });
     }
     function sheetDateValue(value) {
+      if (value instanceof Date) return Number.isNaN(value.getTime()) ? 0 : value.getTime();
+      if (typeof value === "number" && Number.isFinite(value)) {
+        return value > 100000000000 ? value : (value > 20000 && value < 100000 ? Date.UTC(1899,11,30) + value * 86400000 : 0);
+      }
       const raw = String(value || "").trim();
       if (!raw) return 0;
-      const local = raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+      const local = raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})(?:[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
       if (local) {
         const first = Number(local[1]), second = Number(local[2]), year = Number(local[3]);
         const day = first > 12 ? first : (second > 12 ? second : first);
         const month = first > 12 ? second : (second > 12 ? first : second);
-        const date = new Date(year, month - 1, day);
+        const date = new Date(year, month - 1, day, Number(local[4] || 0), Number(local[5] || 0), Number(local[6] || 0));
         return Number.isNaN(date.getTime()) ? 0 : date.getTime();
       }
       const parsed = Date.parse(raw);
@@ -909,7 +927,7 @@
         const expiry = sheetDateValue(row.FECHA_VENCIMIENTO);
         if (expiry && expiry <= now) return false;
         return true;
-      }).sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION)).slice(0,50);
+      }).sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION));
     }
     async function loadVehicles(params = {}) {
       if (params.type) {
@@ -933,7 +951,6 @@
           source:"MOTOR HN",
           vehicles:(data.vehicles || [])
             .sort((a,b) => sheetDateValue(b.FECHA_PUBLICACION) - sheetDateValue(a.FECHA_PUBLICACION) || vehicleCode(b).localeCompare(vehicleCode(a)))
-            .slice(0,50)
         };
       });
       const sheetSource = getSheetVehicles().then(vehicles => ({source:"Google Sheets",vehicles}));
