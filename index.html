@@ -61,9 +61,10 @@
     .category-search-btn:active{transform:scale(.97);background:#29364a}
     .vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .vehicle{overflow:hidden;background:#f5f6f7;color:#101318;border-radius:13px;border:2px solid #d4d9df;box-shadow:0 5px 14px #0008}
-    .vehicle-photo{height:118px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#35485b,#111b29 65%,#070b11);color:#d9e2ed;font-size:48px}
-    .vehicle-photo:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#0005)}
-    .vehicle-info{padding:9px 10px 10px}
+    .vehicle-photo{height:118px;min-height:118px;flex:0 0 118px;width:100%;position:relative;display:block;overflow:hidden;background:linear-gradient(145deg,#35485b,#111b29 65%,#070b11);color:#d9e2ed;font-size:48px}
+    .vehicle-photo img{display:block;position:relative;width:100%;height:100%;object-fit:cover}
+    .vehicle-photo:after{content:"";position:absolute;z-index:1;pointer-events:none;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#0005)}
+    .vehicle-info{position:relative;z-index:2;display:flex;flex-direction:column;min-width:0;padding:9px 10px 10px}
     .vehicle-info strong{display:block;font-size:13px;line-height:1.25}
     .vehicle-place{font-size:11px;color:#555e68;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .vehicle-price{font-size:19px;font-weight:1000;margin-top:5px;color:#090c11}
