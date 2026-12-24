@@ -858,7 +858,7 @@
           homeRotationStart = (homeRotationStart + 1) % homeVehicles.length;
           const next = Array.from({length:Math.min(50,homeVehicles.length)},(_,i)=>homeVehicles[(homeRotationStart+i)%homeVehicles.length]);
           showVehicles(next,grid);
-        }, 5000);
+        }, 15000);
       }
     }
     const MOTOR_HN_SHEET_CSV = "https://docs.google.com/spreadsheets/d/12-WGsFJjhQUCBc0QoYqaiKR-HTHvyukCUY45G10z1a8/export?format=csv&gid=382852765";
