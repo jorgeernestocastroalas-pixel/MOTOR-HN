@@ -72,9 +72,19 @@ function vehicles(e){
 }
 function vehicle(e){
   var id=val(param(e,'id',''));if(!id)throw new Error('Falta el ID');
-  var t=table(C.V,H.V);
-  for(var i=0;i<t.r.length;i++){var x=obj(t.r[i],t.p);if(val(x.ID_PUBLICACION)!==id)continue;var end=date(x.FECHA_VENCIMIENTO);if(!active(x.ESTADO)||!end||end.getTime()<=Date.now())return {success:false,error:'Publicación no disponible'};return {success:true,vehicle:cleanVehicle(x)};}
-  return {success:false,error:'No se encontró la publicación'};
+  var s=db().getSheetById(C.V);
+  if(!s)throw new Error('No se encontró la hoja de vehículos');
+  var n=s.getLastColumn(),last=s.getLastRow();
+  if(!n||last<2)return {success:false,error:'No se encontró la publicación'};
+  var h=s.getRange(1,1,1,n).getDisplayValues()[0].map(function(x){return String(x).trim();}),p={};
+  h.forEach(function(x,i){p[x]=i;});
+  H.V.forEach(function(x){if(p[x]===undefined)throw new Error('Falta columna: '+x);});
+  var idCol=p.ID_PUBLICACION+1;
+  var found=s.getRange(2,idCol,last-1,1).createTextFinder(id).matchEntireCell(true).findNext();
+  if(!found)return {success:false,error:'No se encontró la publicación'};
+  var row=s.getRange(found.getRow(),1,1,n).getValues()[0],x=obj(row,p),end=date(x.FECHA_VENCIMIENTO);
+  if(!active(x.ESTADO)||!end||end.getTime()<=Date.now())return {success:false,error:'Publicación no disponible'};
+  return {success:true,vehicle:cleanVehicle(x)};
 }
 function createVehicle(d){
   var fields=['tipo_vehiculo','marca','modelo','anio','precio_hnl','descripcion','foto_frontal_url','departamento','municipio','whatsapp','password'];
