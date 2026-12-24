@@ -577,7 +577,6 @@
           <button type="button" class="servicio-card-btn" data-service="CARWASH"><span class="ico-srv ico-srv-carwash" aria-hidden="true"></span><span class="servicio-label">Car Wash</span></button>
           <button type="button" class="servicio-card-btn" data-service="FLETES"><span class="ico-srv ico-srv-fletes" aria-hidden="true"></span><span class="servicio-label">Fletes</span></button>
           <button type="button" class="servicio-card-btn" data-service="GRUAS"><span class="ico-srv ico-srv-gruas" aria-hidden="true"></span><span class="servicio-label">Grúas</span></button>
-          <button type="button" class="servicio-card-btn" data-service="COVER"><span aria-hidden="true" style="font-size:25px;line-height:1">🛡️</span><span class="servicio-label">Cover</span></button>
           <button type="button" class="servicio-card-btn" data-service="UBER"><span class="ico-srv ico-srv-uber" aria-hidden="true"></span><span class="servicio-label">Uber</span></button>
         </div>
         <button type="button" class="carousel-nav-arrow next" onclick="moverCarruselServicios(1)" aria-label="Siguiente">&#10095;</button>
@@ -1072,8 +1071,8 @@
     const serviceResultsPanel = document.getElementById("serviceResultsPanel");
     const serviceResultsTitle = document.getElementById("serviceResultsTitle");
     const serviceResultsContent = document.getElementById("serviceResultsContent");
-    const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber",COVER:"Cover"};
-    const serviceDepartmentOnly = new Set(["COVER","GRUAS","FLETES"]);
+    const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
+    const serviceDepartmentOnly = new Set(["GRUAS","FLETES","UBER"]);
     function closeServicesModal(){serviceResultsPanel.hidden=true;}
     document.getElementById("closeServiceResults").addEventListener("click",closeServicesModal);
     serviceResultsPanel.addEventListener("click",event=>{if(event.target===serviceResultsPanel)closeServicesModal();});
@@ -1126,10 +1125,20 @@
       try{
         const d=await apiGet("serviceMunicipalities",{category,department});
         if(d.national){await showServiceProviders(category,department,"");return;}
-        const munis=d.municipalities||[];
-        serviceResultsContent.innerHTML='<button type="button" class="action" id="serviceAllMunicipalities">Ver todo el departamento</button><h3 style="color:#facc15">Selecciona municipio</h3>'+
-          (munis.length?munis.map(x=>'<button type="button" class="action" data-service-mun="'+esc(x)+'" style="margin:4px">'+esc(x)+'</button>').join(""):'<p>No hay municipios registrados para este departamento.</p>');
-        document.getElementById("serviceAllMunicipalities").addEventListener("click",()=>showServiceProviders(category,department,""));
+        const munis=d.municipalities||[],direct=d.directServices||[];
+        let html='';
+        if(direct.length)html+='<h3 style="color:#facc15">Proveedores con cobertura en varios departamentos</h3><div id="directServiceProviders"></div>';
+        if(munis.length)html+='<h3 style="color:#facc15">Selecciona municipio</h3>'+munis.map(x=>'<button type="button" class="action" data-service-mun="'+esc(x)+'" style="margin:4px">'+esc(x)+'</button>').join("");
+        if(!direct.length&&!munis.length)html='<p>No hay proveedores registrados para este departamento.</p>';
+        serviceResultsContent.innerHTML=html;
+        if(direct.length){
+          const host=document.getElementById("directServiceProviders");
+          host.innerHTML=direct.map((x,i)=>'<article class="service-result-card">'+
+            (serviceLogo(x)?'<div style="width:76px;height:76px;margin:0 auto 10px;border:2px solid #facc15;border-radius:12px;background:#080c14;display:grid;place-items:center;overflow:hidden"><img src="'+esc(serviceLogo(x))+'" alt="" style="width:100%;height:100%;object-fit:contain"></div>':'')+
+            '<strong>'+esc(serviceName(x))+'</strong><p>'+esc(x.ESPECIALIDADES||x.DESCRIPCION||"")+'</p><p>'+esc(x.COBERTURA||"")+'</p>'+
+            '<button type="button" class="action" data-direct-service-detail="'+i+'" style="margin-top:10px">Ver ficha ›</button></article>').join("");
+          host.querySelectorAll("[data-direct-service-detail]").forEach(btn=>btn.addEventListener("click",()=>renderServiceDetail(direct[Number(btn.dataset.directServiceDetail)],direct,category,department)));
+        }
         serviceResultsContent.querySelectorAll("[data-service-mun]").forEach(btn=>btn.addEventListener("click",()=>showServiceProviders(category,department,btn.dataset.serviceMun)));
       }catch(e){serviceResultsContent.textContent=e.message;}
     }
