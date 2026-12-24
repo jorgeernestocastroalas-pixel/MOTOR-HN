@@ -54,9 +54,11 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const match = html.match(/https:\\/\\/script\\.google\\.com\\/macros\\/s\\/([^/]+)\\/exec/);
-          if (!match) throw new Error('No se encontró la URL de Apps Script en index.html');
-          const matches = match[1] === process.env.CLASP_DEPLOYMENT_ID;
+          const prefix = 'https://script.google.com/macros/s/';
+          const start = html.indexOf(prefix);
+          if (start < 0) throw new Error('No se encontró la URL de Apps Script en index.html');
+          const deploymentId = html.slice(start + prefix.length).split('/')[0];
+          const matches = deploymentId === process.env.CLASP_DEPLOYMENT_ID;
           console.log('Frontend API deployment ID matches workflow deployment ID: ' + (matches ? 'YES' : 'NO'));
           if (!matches) throw new Error('El frontend apunta a un despliegue distinto del que actualiza GitHub Actions');
           NODE
