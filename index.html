@@ -1072,7 +1072,6 @@
     const serviceResultsTitle = document.getElementById("serviceResultsTitle");
     const serviceResultsContent = document.getElementById("serviceResultsContent");
     const serviceCategoryNames = {TALLERES:"Talleres",REPUESTOS:"Repuestos",CARWASH:"Car Wash",FLETES:"Fletes",GRUAS:"Grúas",UBER:"Uber"};
-    const serviceDepartmentOnly = new Set(["GRUAS","UBER"]);
     function closeServicesModal(){serviceResultsPanel.hidden=true;}
     document.getElementById("closeServiceResults").addEventListener("click",closeServicesModal);
     serviceResultsPanel.addEventListener("click",event=>{if(event.target===serviceResultsPanel)closeServicesModal();});
@@ -1116,7 +1115,7 @@
         const d=await apiGet("serviceDepartments",{category}),deps=d.departments||[];
         if(!deps.length){serviceResultsContent.innerHTML='<div class="service-empty"><strong>NO HAY PROVEEDORES ACTIVOS.</strong><p>¡Registra tu servicio!</p></div>';return;}
         serviceResultsContent.innerHTML='<h3 style="color:#facc15">Selecciona departamento</h3>'+deps.map(x=>'<button type="button" class="action" data-service-dep="'+esc(x)+'" style="margin:4px">'+esc(x)+'</button>').join("");
-        serviceResultsContent.querySelectorAll("[data-service-dep]").forEach(btn=>btn.addEventListener("click",()=>serviceDepartmentOnly.has(norm(category))?showServiceProviders(category,btn.dataset.serviceDep,""):openServiceMunicipalities(category,btn.dataset.serviceDep)));
+        serviceResultsContent.querySelectorAll("[data-service-dep]").forEach(btn=>btn.addEventListener("click",()=>openServiceMunicipalities(category,btn.dataset.serviceDep)));
       }catch(e){serviceResultsContent.textContent=e.message;}
     }
     async function openServiceMunicipalities(category,department){
