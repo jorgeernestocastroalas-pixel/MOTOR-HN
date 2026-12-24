@@ -1016,7 +1016,7 @@
     }
     function sharedVehicleCodeFromUrl() {
       const queryCode = new URLSearchParams(window.location.search).get("vehicle");
-      const pathCode = decodeURIComponent(window.location.pathname.replace(/^\\/+|\\/+$/g,""));
+      const pathCode = decodeURIComponent(window.location.pathname.replace(/^\/+|\/+$/g,""));
       return queryCode || (pathCode && pathCode !== "index.html" ? pathCode : "");
     }
     async function openSharedVehicleFromUrl() {
