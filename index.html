@@ -401,8 +401,10 @@
     .service-department-btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:62px;padding:8px 6px;border:1px solid #81734f;border-radius:11px;background:#39372f;color:#f0eadb;font-size:12px;font-weight:800;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .15s,border-color .15s}
     .service-department-btn:active{background:#514a39;border-color:#a6976e;transform:scale(.98)}
     .service-brand-row{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-width:0;margin-bottom:10px}
-    .service-brand-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border:1px solid #5a5b53;border-radius:10px;background:#10151b}
-    .service-brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+    .service-brand-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border:0;border-radius:0;background:transparent}
+    .service-brand-logo img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+    .service-detail-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+    .service-detail-photo{width:100%;max-height:280px;object-fit:contain;display:block;border-radius:8px;background:transparent}
     .service-brand-name{display:block;min-width:0;margin:0;color:#d8c99e;font-size:15px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}
     .service-brand-detail{margin:4px 0 18px}
     .service-brand-detail .service-brand-logo{width:72px;height:72px;flex-basis:72px}
@@ -1093,6 +1095,13 @@
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!serviceResultsPanel.hidden)closeServicesModal();});
     function serviceName(x){return x.NOMBRE_COMERCIAL||x.nombre_comercial||x.NOMBRE||x.nombre||"Proveedor";}
     function serviceLogo(x){return x.FOTO_LOGO_URL||x.LOGO_URL||x.logo_url||"";}
+    function servicePhotos(x){
+      const raw=x.FOTOS_ADICIONALES_URLS||x.FOTOS_URLS||x.FOTOGRAFIAS||"";
+      if(Array.isArray(raw))return raw.filter(Boolean);
+      const value=String(raw||"").trim();if(!value)return [];
+      try{const parsed=JSON.parse(value);if(Array.isArray(parsed))return parsed.filter(Boolean);if(typeof parsed==="string")return [parsed];}catch(e){}
+      return value.split(/[\n,;]+/).map(url=>url.trim()).filter(Boolean);
+    }
     function serviceBrandMarkup(x){
       const logo=serviceLogo(x);
       return '<div class="service-brand-row">'+
@@ -1108,7 +1117,7 @@
       serviceResultsContent.querySelectorAll("[data-service-detail]").forEach(btn=>btn.addEventListener("click",()=>renderServiceDetail(items[Number(btn.dataset.serviceDetail)],items,category,department)));
     }
     function renderServiceDetail(x,items,category,department){
-      const name=serviceName(x),logo=serviceLogo(x),national=norm(x.COBERTURA)==="NACIONAL";
+      const name=serviceName(x),logo=serviceLogo(x),photos=servicePhotos(x),national=norm(x.COBERTURA)==="NACIONAL";
       const fields=[
         ["Nombre",name],["Tipo de servicio",x.TIPO_SERVICIO],["Cobertura",x.COBERTURA],
         ["Departamento",national?"Los 18 departamentos":(x.DEPARTAMENTO||department)],
@@ -1126,7 +1135,7 @@
         fields.map(v=>'<p style="margin:9px 0"><b style="color:#facc15">'+esc(v[0])+':</b> '+esc(v[1])+'</p>').join("")+
         (phone?'<a class="action" href="tel:'+esc(phone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Llamar: '+esc(x.TELEFONO)+'</a>':'')+
         (wa?'<a class="whatsapp-action" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:12px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>':'')+
-        (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+'</article>';
+        (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+(photos.length?'<div class="service-detail-photos">'+photos.map((url,i)=>'<img class="service-detail-photo" src="'+esc(url)+'" alt="Fotografía de '+esc(name)+' '+(i+1)+'" loading="lazy">').join("")+'</div>':'')+'</article>';
       document.getElementById("backToServiceList").addEventListener("click",()=>renderServiceList(items,category,department));
     }
     async function openServiceSearch(category){
