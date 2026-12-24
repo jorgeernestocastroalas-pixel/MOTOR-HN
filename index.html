@@ -1014,18 +1014,29 @@
       vehicleDetailModal.scrollTop = 0;
       showPaidInterstitial();
     }
+    function sharedVehicleCodeFromUrl() {
+      const queryCode = new URLSearchParams(window.location.search).get("vehicle");
+      const pathCode = decodeURIComponent(window.location.pathname.replace(/^\\/+|\\/+$/g,""));
+      return queryCode || (pathCode && pathCode !== "index.html" ? pathCode : "");
+    }
     async function openSharedVehicleFromUrl() {
-      const code = new URLSearchParams(window.location.search).get("vehicle");
+      const code = sharedVehicleCodeFromUrl();
       if (!code) return;
+      vehicleDetailModal.classList.add("open");
+      document.body.classList.add("detail-open");
+      vehicleDetailContent.innerHTML = '<div class="loading-dots" aria-label="Cargando vehículo"><i></i><i></i><i></i></div>';
       try {
         const data = await apiGet("vehicle",{id:code});
         if (!data.success || !data.vehicle) throw new Error(data.error || "No se encontró la publicación.");
         history.replaceState({motorVehicle:code},"","/" + encodeURIComponent(code));
         openVehicleDetail(data.vehicle);
       } catch (error) {
+        vehicleDetailModal.classList.remove("open");
+        document.body.classList.remove("detail-open");
         statusLine.textContent = "No se pudo abrir la publicación";
         alert(error.message || "No se pudo abrir este vehículo.");
         history.replaceState(null,"","/");
+        loadVehicles();
       }
     }
     let browseLevel = "closed";
@@ -1296,8 +1307,8 @@
       else if (target === "mis-anuncios") { myAdsPanel.style.display="block"; myAdsResults.innerHTML=""; document.getElementById("myAdsPassword").value=""; }
       else window.location.href = "https://wa.me/50488362713";
     }));
-    loadVehicles();
-    openSharedVehicleFromUrl();
+    if (sharedVehicleCodeFromUrl()) openSharedVehicleFromUrl();
+    else loadVehicles();
   </script>
 </body>
 </html>
