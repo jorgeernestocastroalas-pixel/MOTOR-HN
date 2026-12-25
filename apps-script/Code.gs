@@ -157,10 +157,26 @@ function cloudinaryDelete_(url){
 }
 function serviceTypeKey(value){var key=norm(value);return key==='FLETE'?'FLETES':key;}
 function serviceTable(){
-  var cache=CacheService.getScriptCache(),key='MOTOR_SERVICES_TABLE_V1',saved=cache.get(key);
-  if(saved){try{return JSON.parse(saved);}catch(ignore){}}
-  var t=table(C.S,H.S),snapshot={h:t.h,p:t.p,r:t.r},packed=JSON.stringify(snapshot);
-  if(packed.length<90000){try{cache.put(key,packed,30);}catch(ignore){}}
+  var cache=CacheService.getScriptCache(),key='MOTOR_SERVICES_TABLE_V2',meta=cache.get(key+'_META');
+  if(meta){
+    try{
+      var count=Number(meta),parts=[];
+      for(var i=0;i<count;i++){var part=cache.get(key+'_'+i);if(part===null)throw new Error('Cache incompleta');parts.push(part);}
+      var bytes=Utilities.base64Decode(parts.join(''));
+      var packed=Utilities.ungzip(Utilities.newBlob(bytes)).getDataAsString('UTF-8');
+      return JSON.parse(packed);
+    }catch(ignore){}
+  }
+  var t=table(C.S,H.S),snapshot={h:t.h,p:t.p,r:t.r};
+  try{
+    var zipped=Utilities.gzip(Utilities.newBlob(JSON.stringify(snapshot),'application/json'));
+    var encoded=Utilities.base64Encode(zipped.getBytes()),chunkSize=80000,parts=[];
+    for(var p=0;p<encoded.length;p+=chunkSize)parts.push(encoded.substring(p,p+chunkSize));
+    if(parts.length&&parts.length<=10){
+      for(var j=0;j<parts.length;j++)cache.put(key+'_'+j,parts[j],120);
+      cache.put(key+'_META',String(parts.length),120);
+    }
+  }catch(ignore){}
   return snapshot;
 }
 function services(e){
