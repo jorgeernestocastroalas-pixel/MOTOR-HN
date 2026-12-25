@@ -1300,21 +1300,57 @@
           const photo=imageUrl(v.FOTO_PRINCIPAL_URL||v.FOTO_LATERAL_DERECHA_URL||v.FOTO_DERECHA_URL);
           const price=v.PRECIO_HNL!==undefined&&v.PRECIO_HNL!==null&&String(v.PRECIO_HNL).trim()!==""&&Number(v.PRECIO_HNL)>0?"L "+Number(v.PRECIO_HNL).toLocaleString("es-HN"):"Precio a convenir";
           const code=vehicleCode(v);
-          return '<article style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1px solid #d8dee7;border-radius:13px;padding:12px;margin:12px 0;background:#fff;color:#17212d;box-shadow:0 2px 7px #15223812">'+
+          const fields=[
+            ["marca","Marca",v.MARCA],["modelo","Modelo",v.MODELO],["anio","Año",v["AÑO"]||v.ANIO],
+            ["precio_hnl","Precio",v.PRECIO_HNL],["descripcion","Descripción",v.DESCRIPCION],
+            ["departamento","Departamento",v.DEPARTAMENTO],["municipio","Municipio",v.MUNICIPIO],
+            ["whatsapp","WhatsApp",v.WHATSAPP]
+          ];
+          const rows=fields.map(([key,label,value])=>'<div data-field-row="'+key+'" style="display:grid;grid-template-columns:minmax(82px, .8fr) minmax(0,1.5fr) auto;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #e5e9ef">'+
+            '<strong style="font-size:12px;color:#596579">'+esc(label)+'</strong>'+
+            '<span data-field-value="'+key+'" style="min-width:0;overflow-wrap:anywhere;font-size:13px;color:#17212d">'+esc(value===undefined||value===null||String(value)===""?"—":value)+'</span>'+
+            '<button type="button" data-edit-field="'+key+'" style="border:0;border-radius:7px;padding:7px 10px;background:#1769aa;color:#fff;font-size:12px;font-weight:800">Editar</button></div>').join("");
+          return '<article data-ad-card="'+i+'" style="border:1px solid #d8dee7;border-radius:13px;padding:12px;margin:12px 0;background:#fff;color:#17212d;box-shadow:0 2px 7px #15223812">'+
+            '<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">'+
             '<div style="width:112px;height:86px;flex:0 0 112px;border-radius:9px;overflow:hidden;background:#e9edf2;display:grid;place-items:center;color:#657184;font-size:30px">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="'+esc(title)+'" style="width:100%;height:100%;object-fit:cover">':'🚘')+'</div>'+
-            '<div style="flex:1 1 150px;min-width:0"><strong style="display:block;font-size:16px;line-height:1.3;color:#17212d">'+esc(title||"Vehículo publicado")+'</strong>'+
+            '<div style="flex:1;min-width:0"><strong style="display:block;font-size:16px;line-height:1.3;color:#17212d">'+esc(title||"Vehículo publicado")+'</strong>'+
             '<div style="margin-top:5px;font-weight:800;color:#17613a">'+esc(price)+'</div>'+
             '<div style="margin-top:4px;font-size:12px;color:#596579">Código: '+esc(code||"No disponible")+'</div>'+
-            '<div style="margin-top:3px;font-size:12px;color:#737e8d">Estado: '+esc(v.ESTADO||"Sin estado")+'</div></div>'+
-            '<div style="display:flex;gap:8px;flex:1 1 100%"><button type="button" data-edit-ad="'+i+'" style="flex:1;min-height:42px;border:0;border-radius:8px;background:#1769aa;color:#fff;font-weight:700">Editar</button><button type="button" data-delete-ad="'+i+'" style="flex:1;min-height:42px;border:0;border-radius:8px;background:#b4232f;color:#fff;font-weight:700">Borrar</button></div></article>';
+            '<div style="margin-top:3px;font-size:12px;color:#737e8d">Estado: '+esc(v.ESTADO||"Sin estado")+'</div></div></div>'+
+            '<div style="border-top:2px solid #dce3eb">'+rows+'</div>'+
+            '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-delete-ad="'+i+'" style="flex:1;min-height:42px;border:0;border-radius:8px;background:#b4232f;color:#fff;font-weight:700">Borrar anuncio</button></div></article>';
         }).join("");
-        myAdsResults.querySelectorAll("[data-edit-ad]").forEach(b=>b.addEventListener("click",async()=>{
-          const v=list[Number(b.dataset.editAd)];
-          const fields=[["marca","Marca",v.MARCA],["modelo","Modelo",v.MODELO],["anio","Año",v["AÑO"]],["precio_hnl","Precio",v.PRECIO_HNL],["descripcion","Descripción",v.DESCRIPCION],["departamento","Departamento",v.DEPARTAMENTO],["municipio","Municipio",v.MUNICIPIO],["whatsapp","WhatsApp",v.WHATSAPP]];
+        myAdsResults.querySelectorAll("[data-edit-field]").forEach(b=>b.addEventListener("click",()=>{
+          const row=b.closest("[data-field-row]"),key=b.dataset.editField;
+          const value=row.querySelector("[data-field-value]");
+          const current=String(list[Number(b.closest("[data-ad-card]").dataset.adCard)][({marca:"MARCA",modelo:"MODELO",anio:"AÑO",precio_hnl:"PRECIO_HNL",descripcion:"DESCRIPCION",departamento:"DEPARTAMENTO",municipio:"MUNICIPIO",whatsapp:"WHATSAPP"})[key]]??"");
+          const editor=key==="descripcion"?'<textarea data-field-editor rows="3" style="width:100%;min-width:0;padding:9px;border:1px solid #9aa8b8;border-radius:7px;font:inherit;color:#17212d;background:#fff">'+esc(current)+'</textarea>':'<input data-field-editor type="text" value="'+esc(current)+'" style="width:100%;min-width:0;padding:9px;border:1px solid #9aa8b8;border-radius:7px;font:inherit;color:#17212d;background:#fff">';
+          value.innerHTML=editor;
+          const actions=document.createElement("span");
+          actions.style.cssText="grid-column:2/4;display:flex;gap:7px;justify-content:flex-end";
+          actions.innerHTML='<button type="button" data-save-field="'+key+'" style="border:0;border-radius:7px;padding:8px 12px;background:#16803c;color:#fff;font-weight:800">Guardar</button><button type="button" data-cancel-field style="border:1px solid #aab4c0;border-radius:7px;padding:8px 12px;background:#f2f4f7;color:#263445;font-weight:700">Cancelar</button>';
+          row.appendChild(actions);
+          b.disabled=true;b.style.opacity=".5";
+          value.querySelector("[data-field-editor]").focus();
+        }));
+        myAdsResults.querySelectorAll("[data-cancel-field]").forEach(b=>b.addEventListener("click",()=>document.getElementById("findMyAds").click()));
+        myAdsResults.querySelectorAll("[data-save-field]").forEach(b=>b.addEventListener("click",async()=>{
+          const card=b.closest("[data-ad-card]"),v=list[Number(card.dataset.adCard)],key=b.dataset.saveField;
+          const input=card.querySelector("[data-field-editor]");
+          const value=input.value.trim();
+          const fieldMap={marca:"MARCA",modelo:"MODELO",anio:"AÑO",precio_hnl:"PRECIO_HNL",descripcion:"DESCRIPCION",departamento:"DEPARTAMENTO",municipio:"MUNICIPIO",whatsapp:"WHATSAPP"};
           const payload={action:"vehicleEdit",id:v.ID_PUBLICACION,password};
-          for(const [key,label,current] of fields){const value=prompt(label,current??"");if(value===null)return;payload[key]=value;}
-          const result=await apiPost(payload);if(!result.success)throw new Error(result.error||"No se pudo editar");
-          alert("Anuncio actualizado.");document.getElementById("findMyAds").click();loadVehicles();
+          payload.marca=v.MARCA??"";payload.modelo=v.MODELO??"";payload.anio=v["AÑO"]??v.ANIO??"";
+          payload.precio_hnl=String(v.PRECIO_HNL??"").replace(/,/g,"");payload.descripcion=v.DESCRIPCION??"";
+          payload.departamento=v.DEPARTAMENTO??"";payload.municipio=v.MUNICIPIO??"";payload.whatsapp=v.WHATSAPP??"";
+          payload[key]=key==="precio_hnl"?value.replace(/,/g,""):value;
+          b.disabled=true;b.textContent="Guardando…";
+          try{
+            const result=await apiPost(payload);
+            if(!result.success)throw new Error(result.error||"No se pudo editar el campo");
+            alert("Campo actualizado.");
+            document.getElementById("findMyAds").click();loadVehicles();
+          }catch(err){alert(err.message);b.disabled=false;b.textContent="Guardar";}
         }));
         myAdsResults.querySelectorAll("[data-delete-ad]").forEach(b=>b.addEventListener("click",async()=>{
           const v=list[Number(b.dataset.deleteAd)];if(!confirm("¿Borrar el anuncio "+v.ID_PUBLICACION+"?"))return;
