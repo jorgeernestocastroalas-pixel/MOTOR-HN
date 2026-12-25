@@ -395,9 +395,9 @@
     .service-empty p{margin:7px 0;color:#f1f5f9;font-size:13px;line-height:1.55}
     .service-empty small{display:block;margin-top:12px;color:#cbd5e1;font-size:12px;line-height:1.45}
     .service-result-card{padding:12px;margin:8px 0;border:1px solid #394455;border-radius:10px;background:#1b2533}
-    .service-result-card a.action,.service-result-card a.whatsapp-action{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;box-sizing:border-box;padding:14px 18px;margin:12px 0;border:0;border-radius:999px;text-align:center;text-decoration:none;font-size:16px;font-weight:900;line-height:1.2}
-    .service-result-card a.action{background:var(--yellow);color:#090b0f;box-shadow:0 3px 0 #a27f00}
-    .service-result-card a.whatsapp-action{background:#18c65b;color:#06140a;box-shadow:0 3px 0 #087b32}
+    .service-result-card a.service-contact-btn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;min-height:44px;box-sizing:border-box;padding:8px 14px;margin:10px 0;border:0;border-radius:999px!important;text-align:center;text-decoration:none;font-size:15px;font-weight:700;line-height:1.2}
+    .service-result-card a.action.service-contact-btn{background:var(--yellow);color:#090b0f;box-shadow:0 2px 0 #a27f00}
+    .service-result-card a.whatsapp-action.service-contact-btn{background:#18c65b;color:#06140a;box-shadow:0 2px 0 #087b32}
     .service-result-card strong{display:block;color:#facc15;font-size:14px}
     .service-result-card p{margin:5px 0 0;color:#e2e8f0;font-size:12px;line-height:1.45}
   
@@ -1180,8 +1180,8 @@
         (photos.length?'<div class="service-detail-photos">'+photos.map((url,i)=>'<img class="service-detail-photo" src="'+esc(url)+'" alt="Imagen publicitaria de '+esc(name)+' '+(i+1)+'" loading="lazy" decoding="async" style="filter:none;opacity:1">').join("")+'</div>':'')+
         '<h3 class="service-detail-title">'+esc(name)+'</h3>'+
         fields.map(v=>'<p style="margin:9px 0"><b style="color:#facc15">'+esc(v[0])+':</b> '+esc(v[1])+'</p>').join("")+
-        (phone?'<a class="action" href="tel:'+esc(phone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Llamar: '+esc(x.TELEFONO)+'</a>':'')+
-        (wa?'<a class="whatsapp-action" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:12px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>':'')+
+        (phone?'<a class="action service-contact-btn" href="tel:'+esc(phone)+'">Llamar: '+esc(x.TELEFONO)+'</a>':'')+
+        (wa?'<a class="whatsapp-action service-contact-btn" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">Contactar por WhatsApp</a>':'')+
         (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+'</article>';
 
     }
