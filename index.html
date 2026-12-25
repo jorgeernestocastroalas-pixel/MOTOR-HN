@@ -405,8 +405,8 @@
     .service-brand-row{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-width:0;margin-bottom:10px}
     .service-brand-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border:0;border-radius:0}
     .service-brand-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:none;opacity:1}
-    .service-detail-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
-    .service-detail-photo{width:100%;max-height:280px;object-fit:contain;display:block;border-radius:8px;background:transparent}
+    .service-detail-photos{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 18px}
+    .service-detail-photo{width:100%;max-height:340px;object-fit:contain;display:block;border-radius:8px;background:transparent}
     .service-brand-name{display:block;min-width:0;margin:0;color:#d8c99e;font-size:15px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}
     .service-brand-detail{margin:4px 0 18px}
     .service-brand-detail .service-brand-logo{width:72px;height:72px;flex-basis:72px}
@@ -1159,19 +1159,19 @@
         ["Departamento",national?"Los 18 departamentos":(x.DEPARTAMENTO||department)],
         ["Municipio",national?"Cobertura nacional":x.MUNICIPIO],
         ["Especialidades",x.ESPECIALIDADES],["Descripción",x.DESCRIPCION],
-        ["Dirección / referencia",x.DIRECCION_REFERENCIA],["Horario",x.HORARIOS],
-        ["Teléfono",x.TELEFONO]
+        ["Dirección / referencia",x.DIRECCION_REFERENCIA],["Horario",x.HORARIOS]
       ].filter(v=>v[1]!==null&&v[1]!==undefined&&String(v[1]).trim()!=="");
       const phone=String(x.TELEFONO||"").replace(/[^0-9+]/g,"");
       const wa=String(x.WHATSAPP||"").replace(/[^0-9]/g,"");
       const website=x.URL_DESTINO||"";
       serviceResultsContent.innerHTML='<button type="button" class="action" id="backToServiceList">‹ Volver a servicios</button>'+
         '<article class="service-result-card" style="padding:18px;margin-top:12px">'+
+        (photos.length?'<div class="service-detail-photos">'+photos.map((url,i)=>'<img class="service-detail-photo" src="'+esc(url)+'" alt="Imagen publicitaria de '+esc(name)+' '+(i+1)+'" loading="lazy" decoding="async" style="filter:none;opacity:1">').join("")+'</div>':'')+
         '<div class="service-brand-row service-brand-detail">'+(logo?'<div class="service-brand-logo"><img src="'+esc(logo)+'" alt="Logo de '+esc(name)+'"></div>':'')+'<h3 class="service-brand-name">'+esc(name)+'</h3></div>'+
         fields.map(v=>'<p style="margin:9px 0"><b style="color:#facc15">'+esc(v[0])+':</b> '+esc(v[1])+'</p>').join("")+
         (phone?'<a class="action" href="tel:'+esc(phone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Llamar: '+esc(x.TELEFONO)+'</a>':'')+
         (wa?'<a class="whatsapp-action" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:12px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>':'')+
-        (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+(photos.length?'<div class="service-detail-photos">'+photos.map((url,i)=>'<img class="service-detail-photo" src="'+esc(url)+'" alt="Fotografía de '+esc(name)+' '+(i+1)+'" loading="lazy" decoding="async" style="filter:none;opacity:1">').join("")+'</div>':'')+'</article>';
+        (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+'</article>';
       document.getElementById("backToServiceList").addEventListener("click",()=>renderServiceList(items,category,department));
     }
     async function openServiceSearch(category){
