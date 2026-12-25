@@ -402,8 +402,8 @@
     .service-department-btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:62px;padding:8px 6px;border:1px solid #81734f;border-radius:11px;background:#39372f;color:#f0eadb;font-size:12px;font-weight:800;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .15s,border-color .15s}
     .service-department-btn:active{background:#514a39;border-color:#a6976e;transform:scale(.98)}
     .service-brand-row{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-width:0;margin-bottom:10px}
-    .service-brand-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border:0;border-radius:0;background:transparent}
-    .service-brand-logo img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+    .service-brand-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border:0;border-radius:0}
+    .service-brand-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:none;opacity:1}
     .service-detail-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
     .service-detail-photo{width:100%;max-height:280px;object-fit:contain;display:block;border-radius:8px;background:transparent}
     .service-brand-name{display:block;min-width:0;margin:0;color:#d8c99e;font-size:15px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}
@@ -1168,7 +1168,7 @@
         fields.map(v=>'<p style="margin:9px 0"><b style="color:#facc15">'+esc(v[0])+':</b> '+esc(v[1])+'</p>').join("")+
         (phone?'<a class="action" href="tel:'+esc(phone)+'" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Llamar: '+esc(x.TELEFONO)+'</a>':'')+
         (wa?'<a class="whatsapp-action" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:14px;margin:12px 0;border-radius:10px;font-weight:900">Contactar por WhatsApp</a>':'')+
-        (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+(photos.length?'<div class="service-detail-photos">'+photos.map((url,i)=>'<img class="service-detail-photo" src="'+esc(url)+'" alt="Fotografía de '+esc(name)+' '+(i+1)+'" loading="lazy">').join("")+'</div>':'')+'</article>';
+        (website?'<p style="margin-top:12px"><a href="'+esc(website)+'" target="_blank" rel="noopener" style="color:#facc15">Visitar enlace</a></p>':'')+(photos.length?'<div class="service-detail-photos">'+photos.map((url,i)=>'<img class="service-detail-photo" src="'+esc(url)+'" alt="Fotografía de '+esc(name)+' '+(i+1)+'" loading="lazy" decoding="async" style="filter:none;opacity:1">').join("")+'</div>':'')+'</article>';
       document.getElementById("backToServiceList").addEventListener("click",()=>renderServiceList(items,category,department));
     }
     async function openServiceSearch(category){
