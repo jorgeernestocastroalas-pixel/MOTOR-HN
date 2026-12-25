@@ -1324,7 +1324,8 @@
         myAdsResults.querySelectorAll("[data-edit-field]").forEach(b=>b.addEventListener("click",()=>{
           const row=b.closest("[data-field-row]"),key=b.dataset.editField;
           const value=row.querySelector("[data-field-value]");
-          const current=String(list[Number(b.closest("[data-ad-card]").dataset.adCard)][({marca:"MARCA",modelo:"MODELO",anio:"AÑO",precio_hnl:"PRECIO_HNL",descripcion:"DESCRIPCION",departamento:"DEPARTAMENTO",municipio:"MUNICIPIO",whatsapp:"WHATSAPP"})[key]]??"");
+          const selectedAd=list[Number(b.closest("[data-ad-card]").dataset.adCard)];
+          const current=String((key==="anio"?(selectedAd["AÑO"]??selectedAd.ANIO):selectedAd[({marca:"MARCA",modelo:"MODELO",precio_hnl:"PRECIO_HNL",descripcion:"DESCRIPCION",departamento:"DEPARTAMENTO",municipio:"MUNICIPIO",whatsapp:"WHATSAPP"})[key]])??"");
           const editor=key==="descripcion"?'<textarea data-field-editor rows="3" style="width:100%;min-width:0;padding:9px;border:1px solid #9aa8b8;border-radius:7px;font:inherit;color:#17212d;background:#fff">'+esc(current)+'</textarea>':'<input data-field-editor type="text" value="'+esc(current)+'" style="width:100%;min-width:0;padding:9px;border:1px solid #9aa8b8;border-radius:7px;font:inherit;color:#17212d;background:#fff">';
           value.innerHTML=editor;
           const actions=document.createElement("span");
@@ -1339,11 +1340,7 @@
           const card=b.closest("[data-ad-card]"),v=list[Number(card.dataset.adCard)],key=b.dataset.saveField;
           const input=card.querySelector("[data-field-editor]");
           const value=input.value.trim();
-          const fieldMap={marca:"MARCA",modelo:"MODELO",anio:"AÑO",precio_hnl:"PRECIO_HNL",descripcion:"DESCRIPCION",departamento:"DEPARTAMENTO",municipio:"MUNICIPIO",whatsapp:"WHATSAPP"};
           const payload={action:"vehicleEdit",id:v.ID_PUBLICACION,password};
-          payload.marca=v.MARCA??"";payload.modelo=v.MODELO??"";payload.anio=v["AÑO"]??v.ANIO??"";
-          payload.precio_hnl=String(v.PRECIO_HNL??"").replace(/,/g,"");payload.descripcion=v.DESCRIPCION??"";
-          payload.departamento=v.DEPARTAMENTO??"";payload.municipio=v.MUNICIPIO??"";payload.whatsapp=v.WHATSAPP??"";
           payload[key]=key==="precio_hnl"?value.replace(/,/g,""):value;
           b.disabled=true;b.textContent="Guardando…";
           try{
