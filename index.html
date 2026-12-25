@@ -1158,7 +1158,7 @@
     function renderServiceDetail(x,items,category,department){
       const name=serviceName(x),logo=serviceLogo(x),photos=servicePhotos(x),national=norm(x.COBERTURA)==="NACIONAL";
       const fields=[
-        ["Cobertura",x.COBERTURA],
+        ["Tipo de servicio",x.TIPO_SERVICIO],["Cobertura",x.COBERTURA],
         ["Departamento",national?"Los 18 departamentos":(x.DEPARTAMENTO||department)],
         ["Municipio",national?"Cobertura nacional":x.MUNICIPIO],
         ["Especialidades",x.ESPECIALIDADES],["Descripción",x.DESCRIPCION],
