@@ -1354,9 +1354,6 @@
             }
             payload[key]=key==="precio_hnl"?value.replace(/,/g,""):value;
           }
-          if(!payload.anio||!payload.precio_hnl){
-            message.style.color="#b4232f";message.textContent="Completa el año y el precio antes de guardar.";return;
-          }
           button.disabled=true;button.textContent="Guardando…";message.style.color="#17613a";message.textContent="Guardando los cambios…";
           try{
             const result=await apiPost(payload);
