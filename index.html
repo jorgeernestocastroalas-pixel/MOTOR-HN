@@ -835,7 +835,7 @@
     function showVehicles(items, target = grid) {
       if (!items.length) { target.innerHTML = '<div class="empty">Todavía no hay vehículos publicados y vigentes.</div>'; return; }
       target.innerHTML = items.map((v,index) => {
-        const photo = imageUrl(v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL);
+        const photo = imageUrl(v.FOTO_FRONTAL_URL || v.FOTO_PRINCIPAL_URL || v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL);
         const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).map(esc).join(" ");
         const price = v.PRECIO_HNL !== undefined && v.PRECIO_HNL !== null && String(v.PRECIO_HNL).trim() !== "" && Number(v.PRECIO_HNL) > 0 ? "L " + Number(v.PRECIO_HNL).toLocaleString("es-HN") : "Precio a convenir";
         const priceClass = price === "Precio a convenir" ? " price-negotiable" : "";
@@ -995,7 +995,7 @@
     document.getElementById("closeVehicleDetail").addEventListener("click",()=>{vehicleDetailModal.classList.remove("open");document.body.classList.remove("detail-open");if(window.location.pathname!=="/")history.replaceState(null,"","/");});
     function openVehicleDetail(v) {
       const title = [v.MARCA,v.MODELO,v["AÑO"] || v.ANIO].filter(Boolean).join(" ");
-      const photos = [v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL || v.FOTO_PRINCIPAL_URL,v.FOTO_FRONTAL_URL,v.FOTO_TRASERA_URL,v.FOTO_LATERAL_IZQUIERDA_URL || v.FOTO_IZQUIERDA_URL].filter((url,index,array)=>url && array.indexOf(url)===index);
+      const photos = [v.FOTO_FRONTAL_URL || v.FOTO_PRINCIPAL_URL,v.FOTO_LATERAL_DERECHA_URL || v.FOTO_DERECHA_URL,v.FOTO_TRASERA_URL,v.FOTO_LATERAL_IZQUIERDA_URL || v.FOTO_IZQUIERDA_URL].filter((url,index,array)=>url && array.indexOf(url)===index);
       const gallery = photos.length ? '<div class="detail-gallery">' + photos.map((url,i)=>'<img loading="lazy" src="'+esc(url)+'" alt="'+esc(title)+' · fotografía '+(i+1)+'">').join('') + '</div>' : '';
       const phone = String(v.WHATSAPP || v.TELEFONO_WHATSAPP || v.TELEFONO || '').replace(/[^0-9]/g,'');
       const whatsapp = phone ? '<a class="whatsapp-action" href="https://wa.me/'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp</a>' : '';
@@ -1298,7 +1298,7 @@
         if(!list.length){myAdsResults.innerHTML='<p>No hay anuncios asociados a esa contraseña.</p>';return;}
         myAdsResults.innerHTML=list.map((v,i)=>{
           const title=[v.MARCA,v.MODELO,v["AÑO"]||v.ANIO].filter(Boolean).join(" ");
-          const photo=imageUrl(v.FOTO_PRINCIPAL_URL||v.FOTO_LATERAL_DERECHA_URL||v.FOTO_DERECHA_URL);
+          const photo=imageUrl(v.FOTO_FRONTAL_URL||v.FOTO_PRINCIPAL_URL||v.FOTO_LATERAL_DERECHA_URL||v.FOTO_DERECHA_URL);
           const price=v.PRECIO_HNL!==undefined&&v.PRECIO_HNL!==null&&String(v.PRECIO_HNL).trim()!==""&&Number(v.PRECIO_HNL)>0?"L "+Number(v.PRECIO_HNL).toLocaleString("es-HN"):"Precio a convenir";
           const code=vehicleCode(v);
           const fields=[
