@@ -97,7 +97,7 @@ function createVehicle(d){
   try{
     var t=table(C.V,H.V),id=makeId('HN',t.r.map(function(r){return r[t.p.ID_PUBLICACION];})),now=new Date(),end=new Date(now.getTime()+C.DIAS*86400000),salt=Utilities.getUuid().replace(/-/g,'');
     var front=val(d.foto_frontal_url),rear=val(d.foto_trasera_url),left=val(d.foto_lateral_izquierda_url),right=val(d.foto_lateral_derecha_url);
-    var rec={ID_PUBLICACION:id,TIPO_VEHICULO:val(d.tipo_vehiculo),MARCA:val(d.marca),MODELO:val(d.modelo),'AÑO':year,PRECIO_HNL:price,DESCRIPCION:val(d.descripcion),FOTO_FRONTAL_URL:front,FOTO_TRASERA_URL:rear,FOTO_LATERAL_IZQUIERDA_URL:left,FOTO_LATERAL_DERECHA_URL:right,FOTO_PRINCIPAL_URL:left||right||front||rear,DEPARTAMENTO:val(d.departamento),MUNICIPIO:val(d.municipio),WHATSAPP:val(d.whatsapp),HASH_CONTRASENA:hash(val(d.password),salt),FECHA_PUBLICACION:now,FECHA_VENCIMIENTO:end,ESTADO:'ACTIVO',FECHA_ACTUALIZACION:now,OBSERVACIONES_ADMIN:''};
+    var rec={ID_PUBLICACION:id,TIPO_VEHICULO:val(d.tipo_vehiculo),MARCA:val(d.marca),MODELO:val(d.modelo),'AÑO':year,PRECIO_HNL:price,DESCRIPCION:val(d.descripcion),FOTO_FRONTAL_URL:front,FOTO_TRASERA_URL:rear,FOTO_LATERAL_IZQUIERDA_URL:left,FOTO_LATERAL_DERECHA_URL:right,FOTO_PRINCIPAL_URL:front||left||right||rear,DEPARTAMENTO:val(d.departamento),MUNICIPIO:val(d.municipio),WHATSAPP:val(d.whatsapp),HASH_CONTRASENA:hash(val(d.password),salt),FECHA_PUBLICACION:now,FECHA_VENCIMIENTO:end,ESTADO:'ACTIVO',FECHA_ACTUALIZACION:now,OBSERVACIONES_ADMIN:''};
     t.s.appendRow(t.h.map(function(k){return rec[k]===undefined?'':rec[k];}));
     return {success:true,id:id,fecha_publicacion:now.toISOString(),fecha_vencimiento:end.toISOString(),dias:C.DIAS};
   }finally{lock.releaseLock();}
