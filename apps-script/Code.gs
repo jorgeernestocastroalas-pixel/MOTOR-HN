@@ -87,12 +87,12 @@ function vehicle(e){
   return {success:true,vehicle:cleanVehicle(x)};
 }
 function createVehicle(d){
-  var fields=['tipo_vehiculo','marca','modelo','anio','precio_hnl','descripcion','foto_frontal_url','departamento','municipio','whatsapp','password'];
+  var fields=['tipo_vehiculo','marca','modelo','anio','descripcion','foto_frontal_url','departamento','municipio','whatsapp','password'];
   fields.forEach(function(k){if(val(d[k])==='')throw new Error('Falta el campo '+k);});
   if(d.acepta_30_dias!==true)throw new Error('Debes aceptar los 21 días de publicación');
   if(val(d.password).length<6)throw new Error('La contraseña debe tener al menos 6 caracteres');
   if(!/^https?:\/\//i.test(val(d.foto_frontal_url)))throw new Error('URL de foto inválida');
-  var price=Number(d.precio_hnl),year=Number(d.anio);if(!isFinite(price)||price<0)throw new Error('Precio inválido');if(!isFinite(year)||year<1900||year>new Date().getFullYear()+1)throw new Error('Año inválido');
+  var price=val(d.precio_hnl)===''?0:Number(d.precio_hnl),year=Number(d.anio);if(!isFinite(price)||price<0)throw new Error('Precio inválido');if(!isFinite(year)||year<1900||year>new Date().getFullYear()+1)throw new Error('Año inválido');
   var lock=LockService.getScriptLock();lock.waitLock(30000);
   try{
     var t=table(C.V,H.V),id=makeId('HN',t.r.map(function(r){return r[t.p.ID_PUBLICACION];})),now=new Date(),end=new Date(now.getTime()+C.DIAS*86400000),salt=Utilities.getUuid().replace(/-/g,'');
