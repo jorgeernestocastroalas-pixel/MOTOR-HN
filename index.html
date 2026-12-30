@@ -1249,8 +1249,11 @@
       form.append("file",file);
       form.append("upload_preset","motor_hn");
       const r = await fetch("https://api.cloudinary.com/v1_1/cpmi9siq/image/upload",{method:"POST",body:form});
-      const data = await r.json();
-      if (!r.ok || !data.secure_url) throw new Error("No se pudo subir una fotografía");
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.secure_url) {
+        const reason = data && data.error && data.error.message ? data.error.message : "respuesta HTTP " + r.status;
+        throw new Error("No se pudo subir " + (file.name || "la fotografía") + ": " + reason);
+      }
       return data.secure_url;
     }
     document.getElementById("vehicleForm").addEventListener("submit",async event => {
